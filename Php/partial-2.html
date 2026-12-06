@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partial II Revision</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: left rail of the six study stages, one panel at a time.
+   Three semantic colours that each mean something: blue is the subject,
+   amber is a trap PHP actually sets, green is a verified correct answer. */
+:root{
+  --paper:#FCFCFD; --surface:#FFFFFF; --surface-2:#F1F3F7;
+  --ink:#131722; --ink-2:#4A5365; --ink-3:#7C8699;
+  --line:#E3E6EC;
+  --accent:#1D4ED8; --accent-soft:#E7EDFD;
+  --trap:#B45309; --trap-soft:#FDF2E3;
+  --ok:#15803D; --ok-soft:#E6F5EC;
+  --bad:#B91C1C; --bad-soft:#FBEBEB;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:13px; --r-sm:7px;
+  --shadow:0 1px 2px rgba(19,23,34,.05),0 10px 26px -16px rgba(19,23,34,.25);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0F1218; --surface:#161A22; --surface-2:#1E232D;
+  --ink:#EBEEF4; --ink-2:#A6AEBE; --ink-3:#79839A;
+  --line:#272D39;
+  --accent:#7DA2FF; --accent-soft:#16233F;
+  --trap:#E0A961; --trap-soft:#33240F;
+  --ok:#6FD79A; --ok-soft:#10301F;
+  --bad:#F08A8A; --bad-soft:#331616;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0F1218; --surface:#161A22; --surface-2:#1E232D;
+  --ink:#EBEEF4; --ink-2:#A6AEBE; --ink-3:#79839A;
+  --line:#272D39;
+  --accent:#7DA2FF; --accent-soft:#16233F;
+  --trap:#E0A961; --trap-soft:#33240F;
+  --ok:#6FD79A; --ok-soft:#10301F;
+  --bad:#F08A8A; --bad-soft:#331616;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr)}
+
+.rail{border-right:1px solid var(--line);background:var(--surface);
+  padding-block:22px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;
+  position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto}
+.brand{font-family:var(--display);font-weight:700;font-size:18.5px;letter-spacing:-.02em;margin:0}
+.brand small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.countdown{margin-top:14px;background:var(--accent-soft);color:var(--accent);
+  border-radius:var(--r-sm);padding:9px 12px;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.railsec{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);margin:22px 0 6px}
+.rail a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-2);
+  font-size:14.5px;padding:8px 11px;border-radius:var(--r-sm);line-height:1.35}
+.rail a:hover{background:var(--surface-2);color:var(--ink)}
+.rail a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.rail a i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);flex:none;width:14px}
+.rail a.on i{color:var(--accent)}
+.themebtn{margin-top:24px;font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--line);
+  color:var(--ink-3);border-radius:999px;padding:6px 13px;cursor:pointer}
+.themebtn:hover{color:var(--ink);border-color:var(--ink-3)}
+
+main{padding-block:32px 90px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));max-width:880px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,5vw,38px);
+  letter-spacing:-.025em;line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(19px,3vw,24px);
+  letter-spacing:-.015em;margin:38px 0 10px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:17px;margin:24px 0 8px;text-wrap:balance}
+p{margin:0 0 13px;max-width:66ch}
+ul,ol{margin:0 0 13px;padding-left:21px;max-width:64ch}
+li{margin-bottom:5px}
+.lede{font-size:17px;color:var(--ink-2);max-width:60ch;margin-bottom:20px}
+code{font-family:var(--mono);font-size:.87em;background:var(--surface-2);padding:1.5px 5px;border-radius:5px}
+pre{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 15px;overflow-x:auto;margin:0 0 15px}
+pre code{background:none;padding:0;font-size:inherit}
+pre.out{background:var(--surface-2);border:0;border-left:3px solid var(--ink-3);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--ink-2)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.tag.a{background:var(--accent-soft);color:var(--accent)}
+.tag.t{background:var(--trap-soft);color:var(--trap)}
+.tag.o{background:var(--surface-2);color:var(--ink-3)}
+.trap{background:var(--trap-soft);border-radius:var(--r);padding:15px 18px;margin:0 0 18px}
+.trap b{color:var(--trap)}
+.trap p:last-child,.trap ul:last-child{margin-bottom:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--shadow);min-width:0;margin-bottom:15px}
+.card h3{margin:0 0 7px;font-size:15.5px}
+.card>:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px;margin-bottom:16px}
+.grid2 .card{margin-bottom:0}
+.tablewrap{overflow-x:auto;margin:0 0 17px;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:400px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td code{font-size:.87em}
+td.r{font-family:var(--mono);font-size:12.5px;color:var(--ok)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:17px 19px;margin:0 0 15px;box-shadow:var(--shadow)}
+.q .n{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px}
+.q h3{margin:0 0 8px}
+.q>:last-child{margin-bottom:0}
+details{border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
+summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ "}
+details[open] summary::before{content:"▾ "}
+details>:not(summary){margin-top:11px}
+.hint{font-size:13.5px;color:var(--ink-3)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.panel[hidden]{display:none}
+
+/* mock exam */
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:var(--r-sm);padding:9px 13px;margin-bottom:7px;cursor:pointer;
+  font-family:var(--body);font-size:14.5px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt .k{font-family:var(--mono);font-weight:600;color:var(--ink-3);margin-right:8px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.why{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-sm);
+  padding:10px 13px;margin-top:8px}
+.why b{color:var(--ink)}
+.tfrow{display:flex;gap:8px;margin-top:9px}
+.tfrow .opt{width:auto;flex:1;text-align:center;margin-bottom:0;font-family:var(--mono);
+  font-size:12.5px;font-weight:600;letter-spacing:.07em}
+.score{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow);margin-top:20px;
+  font-family:var(--mono);font-size:14px;font-weight:600;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.score b{color:var(--accent);font-size:17px}
+.score button{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink-3);
+  border-radius:999px;padding:6px 13px;cursor:pointer;margin-left:auto}
+.score button:hover{color:var(--ink);border-color:var(--ink-3)}
+.day{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:13px 0;
+  border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .d{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);
+  letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.day .b>:last-child{margin-bottom:0}
+.day h3{margin:0 0 5px;font-size:15.5px}
+
+@media (max-width:800px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);
+    padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .rail nav{display:flex;flex-wrap:wrap;gap:5px}
+  .rail a{padding:7px 12px;border:1px solid var(--line);font-size:13.5px}
+  .railsec{margin:15px 0 6px}
+  .day{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<aside class="rail">
+  <p class="brand">Partial II<small>MIT320 · Functions &amp; Arrays</small></p>
+  <div class="countdown" id="countdown">Thu 10 Dec · 12:30 · Room 526</div>
+
+  <div class="railsec">Understand</div>
+  <nav>
+    <a href="#start" data-v="start"><i>·</i>What is on the exam</a>
+    <a href="#ideas" data-v="ideas"><i>1</i>The ideas explained</a>
+    <a href="#cheatsheet" data-v="cheatsheet"><i>2</i>Cheat sheet</a>
+  </nav>
+
+  <div class="railsec">Practise</div>
+  <nav>
+    <a href="#solved" data-v="solved"><i>3</i>Solved problems</a>
+    <a href="#practice" data-v="practice"><i>4</i>Exercises</a>
+    <a href="#mock" data-v="mock"><i>5</i>Mock exam</a>
+  </nav>
+
+  <div class="railsec">Plan</div>
+  <nav>
+    <a href="#plan" data-v="plan"><i>6</i>Study plan</a>
+  </nav>
+
+  <button class="themebtn" id="themebtn" type="button">theme</button>
+</aside>
+
+<main>
+
+<!-- ============================ START ============================ -->
+<section class="panel" id="v-start">
+  <h1>Partial II</h1>
+  <p class="lede">Lesson 4 (Using Functions) and Lesson 5 (Arrays). Sixty minutes,
+    three sections. Everything on this site was run on PHP 8.2 before it was
+    written down — the outputs are real, not typed from memory.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Section 1 — Multiple choice</h3>
+      <p>Outputs of built-in string, math and array functions. User-defined
+        function syntax, parameter passing, array indexing rules.</p>
+    </div>
+    <div class="card">
+      <h3>Section 2 — True / False</h3>
+      <p>Variable scope. <code>explode</code> against <code>implode</code>.
+        Rounding behaviour of <code>ceil</code>, <code>floor</code>,
+        <code>round</code>. Associative array mechanics.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Section 3 — Two coding problems</h3>
+    <p><b>Problem 1 — String manipulation.</b> Clean, parse and format text with
+      the built-in string functions: length, <code>trim()</code>,
+      <code>explode()</code>, <code>substr()</code>, case formatting,
+      <code>htmlspecialchars()</code>.</p>
+    <p><b>Problem 2 — Array &amp; math.</b> Process an indexed array and an
+      associative array with <code>for</code> / <code>foreach</code>,
+      conditions, and math/array functions to get totals, averages, counts, and
+      maximum/minimum.</p>
+  </div>
+
+  <h2>His own pro-tip, which is three exam questions in disguise</h2>
+  <ol>
+    <li><b>Zero-based indexing</b> in strings and arrays —
+      <code>strpos()</code>, <code>substr()</code>.</li>
+    <li><b><code>explode()</code> is string → array. <code>implode()</code> is
+      array → string.</b></li>
+    <li><b>Handle edge cases cleanly</b> in both coding problems.</li>
+  </ol>
+  <p>Each one has its own panel here, because each one is where marks go.</p>
+
+  <div class="trap">
+    <p><b>Where these questions come from.</b> The questions on this site are
+      mine, written to the structure and function list his announcement sets
+      out, and checked against his Lesson 4 and Lesson 5 slides. <b>They are not
+      a past paper.</b> The one exception is <b>Exercise I</b> in Solved
+      problems, which is his own exercise, copied from the last slide of the
+      arrays deck.</p>
+  </div>
+</section>
+
+<!-- ============================ IDEAS ============================ -->
+<section class="panel" id="v-ideas">
+  <h1>The ideas explained</h1>
+  <p class="lede">Five ideas. Get these and most of Sections 1 and 2 answer
+    themselves.</p>
+
+  <h2>1 · Counting starts at zero — in strings too</h2>
+  <p>Everyone learns this for arrays and then forgets that a <b>string is also
+    a row of numbered boxes.</b></p>
+<pre><code>$text = "Hello World";
+//       H e l l o   W o r l d
+//       0 1 2 3 4 5 6 7 8 9 10</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>Code</th><th>Answer</th><th>Why</th></tr>
+    <tr><td><code>strlen($text)</code></td><td class="r">11</td><td>how many characters — counts from 1</td></tr>
+    <tr><td><code>strpos($text,"World")</code></td><td class="r">6</td><td>which box it starts in — counts from 0</td></tr>
+    <tr><td><code>substr($text,0,5)</code></td><td class="r">"Hello"</td><td>start at box 0, take 5</td></tr>
+    <tr><td><code>substr($text,6)</code></td><td class="r">"World"</td><td>start at box 6, take the rest</td></tr>
+    <tr><td><code>substr($text,-5)</code></td><td class="r">"World"</td><td>a minus counts from the <b>end</b></td></tr>
+  </table></div>
+  <p><b>The length is 11 but the last box is 10.</b> That one sentence is worth
+    two marks.</p>
+
+  <div class="trap">
+    <p><b>The trap his pro-tip is pointing at.</b> <code>strpos()</code> returns
+      <code>0</code> when the thing is found at the very start, and
+      <code>false</code> when it is not found at all. PHP thinks
+      <code>0</code> and <code>false</code> are equal:</p>
+<pre class="out"><code>strpos("Hello World", "Hello")           ->  int(0)
+strpos("Hello World", "Hello") == false  ->  bool(true)   WRONG
+strpos("Hello World", "Hello") === false ->  bool(false)  RIGHT</code></pre>
+    <p>So a check for "not found" must use <b>three</b> equals signs.
+      With two, finding a word at position 0 reads as not finding it.</p>
+  </div>
+
+  <h2>2 · explode and implode are opposites</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3><code>explode()</code> — string ➜ array</h3>
+<pre><code>$csv = "apple,banana,cherry";
+$fruits = explode(",", $csv);</code></pre>
+<pre class="out"><code>Array([0]=&gt;apple [1]=&gt;banana [2]=&gt;cherry)</code></pre>
+      <p>Cut it up. <b>eX</b>plode = e<b>X</b>pand into pieces.</p>
+    </div>
+    <div class="card">
+      <h3><code>implode()</code> — array ➜ string</h3>
+<pre><code>$parts = ["2026","10","29"];
+echo implode("-", $parts);</code></pre>
+<pre class="out"><code>2026-10-29</code></pre>
+      <p>Glue it back. The glue goes <b>first</b>, the array second.</p>
+    </div>
+  </div>
+  <p>Both take the separator as the <b>first</b> argument. That is the only part
+    people get backwards.</p>
+
+  <div class="trap">
+    <p><b>Two edge cases that cost marks.</b></p>
+<pre class="out"><code>explode(" ", "a  b")   two spaces
+   ->  Array([0]=&gt;"a" [1]=&gt;"" [2]=&gt;"b")      count = 3
+
+explode(" ", "")       empty string
+   ->  Array([0]=&gt;"")                         count = 1,  NOT 0</code></pre>
+    <p>A double space makes an <b>empty piece in the middle</b>, and exploding an
+      empty string still gives you an array of one. If you are counting words,
+      skip the empty pieces or the count is wrong.</p>
+  </div>
+
+  <h2>3 · ceil, floor and round</h2>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Does</th><th>4.2</th><th>4.8</th><th>−4.2</th><th>−4.8</th></tr>
+    <tr><td><code>ceil()</code></td><td><b>up</b>, towards +∞</td><td class="r">5</td><td class="r">5</td><td class="r">−4</td><td class="r">−4</td></tr>
+    <tr><td><code>floor()</code></td><td><b>down</b>, towards −∞</td><td class="r">4</td><td class="r">4</td><td class="r">−5</td><td class="r">−5</td></tr>
+    <tr><td><code>round()</code></td><td>nearest</td><td class="r">4</td><td class="r">5</td><td class="r">−4</td><td class="r">−5</td></tr>
+  </table></div>
+  <div class="trap">
+    <p><b>Negatives are where this is examined.</b> "Ceiling is up" means up the
+      number line, so <code>ceil(-4.2)</code> is <code>-4</code>, which looks
+      like rounding towards zero. <code>floor(-4.8)</code> is <code>-5</code>,
+      which looks like rounding away from zero. Draw the number line if you
+      need to — <code>-4</code> is <i>above</i> <code>-4.8</code>.</p>
+    <p>And all three return a <b>float</b>, not an int. <code>ceil(4.2)</code>
+      is <code>float(5)</code>.</p>
+  </div>
+  <p><code>round()</code> takes a second argument for decimal places:
+    <code>round(3.14159, 2)</code> is <code>3.14</code>. On an exact half PHP
+    rounds <b>away from zero</b> — <code>round(2.5)</code> is <code>3</code>
+    and <code>round(-2.5)</code> is <code>-3</code>.</p>
+
+  <h2>4 · By value and by reference</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>By value — the normal way</h3>
+<pre><code>function double($n){
+    $n = $n * 2;
+    return $n;
+}
+$val = 10;
+$out = double($val);
+echo $val." ".$out;</code></pre>
+<pre class="out"><code>10 20</code></pre>
+      <p>The function got a <b>copy</b>. <code>$val</code> never changed. The
+        answer escaped through <code>return</code>.</p>
+    </div>
+    <div class="card">
+      <h3>By reference — with <code>&amp;</code></h3>
+<pre><code>function triple(&amp;$n){
+    $n = $n * 3;
+}
+$val = 10;
+triple($val);
+echo $val;</code></pre>
+<pre class="out"><code>30</code></pre>
+      <p>The function got the <b>real variable</b>. No <code>return</code>
+        needed. The <code>&amp;</code> is the whole difference.</p>
+    </div>
+  </div>
+  <p><b>Scope:</b> a variable made inside a function does not exist outside it,
+    and the other way round. <code>global $val;</code> inside the function says
+    "use the outer one". Superglobals like <code>$_POST</code> are the exception
+    — they work inside a function with no <code>global</code>.</p>
+  <p><b>Default values:</b> <code>function greet($name = "guest")</code> lets
+    you call <code>greet()</code> with nothing.</p>
+
+  <h2>5 · The three kinds of array</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Kind</th><th>Keys</th><th>Made with</th><th>Walk it with</th></tr>
+    <tr><td><b>Indexed</b></td><td>0, 1, 2 — written for you</td><td><code>["Mon","Tue"]</code></td><td><code>for</code> or <code>foreach</code></td></tr>
+    <tr><td><b>Associative</b></td><td>names you choose</td><td><code>["name"=&gt;"Rana"]</code></td><td><code>foreach</code> only</td></tr>
+    <tr><td><b>Multidimensional</b></td><td>either — values are arrays</td><td><code>[[1,2],[3,4]]</code></td><td>nested loops</td></tr>
+  </table></div>
+  <p>Every PHP array is really <b>keys and values</b>. An indexed array is just
+    one whose keys happen to be numbers. That is why
+    <code>foreach ($a as $k =&gt; $v)</code> works on both.</p>
+
+  <div class="trap">
+    <p><b><code>unset()</code> leaves a hole.</b></p>
+<pre class="out"><code>$h = ["Mon","Tue","Wed"];
+unset($h[1]);
+   ->  Array([0]=&gt;Mon [2]=&gt;Wed)     count = 2, but there is no key 1
+
+array_values($h)
+   ->  Array([0]=&gt;Mon [1]=&gt;Wed)     renumbered</code></pre>
+    <p>After an <code>unset</code> a <code>for</code> loop counting
+      0, 1, 2 will hit a key that is not there. Use <code>foreach</code>, or
+      <code>array_values()</code> first.</p>
+  </div>
+</section>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<section class="panel" id="v-cheatsheet">
+  <h1>Cheat sheet</h1>
+  <p class="lede">Every function his announcement names, with what it really
+    returns on PHP 8.2. The <span style="color:var(--trap);font-weight:600">amber</span>
+    rows are the ones that catch people.</p>
+
+  <h2>String — length and searching</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>strlen("Hello World")</code></td><td class="r">int(11)</td></tr>
+    <tr><td><code>strpos("Hello World","World")</code></td><td class="r">int(6)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","Hello")</code></td><td class="r">int(0) — found at the start</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","zzz")</code></td><td class="r">bool(false) — use <code>===</code></td></tr>
+    <tr><td><code>str_contains($t,"World")</code></td><td class="r">bool(true)</td></tr>
+    <tr><td><code>str_starts_with($t,"Hel")</code></td><td class="r">bool(true)</td></tr>
+    <tr><td><code>str_ends_with($t,"ld")</code></td><td class="r">bool(true)</td></tr>
+  </table></div>
+
+  <h2>String — cutting and trimming</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>substr("Hello World",0,5)</code></td><td class="r">"Hello"</td></tr>
+    <tr><td><code>substr("Hello World",6)</code></td><td class="r">"World"</td></tr>
+    <tr><td><code>substr("Hello World",-5)</code></td><td class="r">"World" — from the end</td></tr>
+    <tr><td><code>trim("   hi   ")</code></td><td class="r">"hi" — both ends</td></tr>
+    <tr><td><code>ltrim("   hi   ")</code></td><td class="r">"hi   " — Left only</td></tr>
+    <tr><td><code>rtrim("   hi   ")</code></td><td class="r">"   hi" — Right only</td></tr>
+  </table></div>
+
+  <h2>String — case</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>strtolower("Hello World")</code></td><td class="r">"hello world"</td></tr>
+    <tr><td><code>strtoupper("hello world")</code></td><td class="r">"HELLO WORLD"</td></tr>
+    <tr><td><code>ucfirst("hello world")</code></td><td class="r">"Hello world" — first letter only</td></tr>
+    <tr><td><code>ucwords("hello world")</code></td><td class="r">"Hello World" — every word</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ucfirst("HELLO")</code></td><td class="r">"HELLO" — it never lowercases</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ucwords("al-helou")</code></td><td class="r">"Al-helou" — splits on spaces, not hyphens</td></tr>
+  </table></div>
+
+  <h2>String — splitting, joining, escaping</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>explode(",", "a,b,c")</code></td><td class="r">["a","b","c"] — string ➜ array</td></tr>
+    <tr><td><code>implode("-", ["a","b"])</code></td><td class="r">"a-b" — array ➜ string</td></tr>
+    <tr><td><code>str_split("Hello", 2)</code></td><td class="r">["He","ll","o"]</td></tr>
+    <tr><td><code>str_split("Hello")</code></td><td class="r">["H","e","l","l","o"]</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "a&nbsp;&nbsp;b")</code></td><td class="r">["a","","b"] — count 3</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "")</code></td><td class="r">[""] — count 1, not 0</td></tr>
+    <tr><td><code>htmlspecialchars("Tom &amp; Jerry")</code></td><td class="r">"Tom &amp;amp; Jerry"</td></tr>
+  </table></div>
+
+  <h2>Math</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>abs(-15.5)</code></td><td class="r">float(15.5)</td></tr>
+    <tr><td><code>abs(-7)</code></td><td class="r">int(7) — an int stays an int</td></tr>
+    <tr><td><code>pow(2, 3)</code></td><td class="r">int(8)</td></tr>
+    <tr><td><code>sqrt(64)</code></td><td class="r">float(8) — a float, not an int</td></tr>
+    <tr><td><code>fmod(5.7, 1.3)</code></td><td class="r">float(0.5) — remainder, decimals allowed</td></tr>
+    <tr><td><code>10 % 3</code></td><td class="r">int(1) — whole numbers only</td></tr>
+    <tr><td><code>round(3.14159, 2)</code></td><td class="r">float(3.14)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>round(2.5)</code></td><td class="r">float(3) — half rounds away from zero</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ceil(-4.2)</code></td><td class="r">float(-4)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>floor(-4.8)</code></td><td class="r">float(-5)</td></tr>
+    <tr><td><code>min(2, 8, -4, 10)</code></td><td class="r">int(-4) — loose numbers</td></tr>
+    <tr><td><code>max([10, 45, 23])</code></td><td class="r">int(45) — or an array</td></tr>
+  </table></div>
+
+  <h2>Array</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Call</th><th>Returns</th></tr>
+    <tr><td><code>count([25,75,80])</code></td><td class="r">int(3)</td></tr>
+    <tr><td><code>array_sum([25,75,80])</code></td><td class="r">int(180)</td></tr>
+    <tr><td><code>array_sum([])</code></td><td class="r">int(0) — safe on empty</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>in_array(80, $a)</code></td><td class="r">searches <b>values</b></td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_key_exists("n", $a)</code></td><td class="r">searches <b>keys</b></td></tr>
+    <tr><td><code>sort([30,10,20])</code></td><td class="r">[10,20,30] — low to high</td></tr>
+    <tr><td><code>rsort([30,10,20])</code></td><td class="r">[30,20,10] — reverse</td></tr>
+    <tr><td><code>asort($a)</code></td><td class="r">by value, <b>keys kept</b></td></tr>
+    <tr><td><code>ksort($a)</code></td><td class="r">by key</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>sort($assoc)</code></td><td class="r">destroys the keys — 0,1,2</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>sort($a)</code> returns</td><td class="r">bool(true) — it sorts in place</td></tr>
+    <tr><td><code>array_merge([1,2],[3,4])</code></td><td class="r">[1,2,3,4]</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_push($a, 4)</code> returns</td><td class="r">the new <b>count</b></td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_pop($a)</code> returns</td><td class="r">the <b>value</b> removed</td></tr>
+  </table></div>
+
+  <h2>The ten that catch everyone</h2>
+  <ol>
+    <li><code>strpos</code> can return <code>0</code>. Test with <code>===</code>.</li>
+    <li><code>strlen</code> is 11 but the last index is 10.</li>
+    <li><code>explode(" ", "")</code> has <b>count 1</b>, not 0.</li>
+    <li>A double space makes an <b>empty piece</b> in the middle.</li>
+    <li><code>ceil(-4.2)</code> is <code>-4</code>; <code>floor(-4.8)</code> is <code>-5</code>.</li>
+    <li><code>ceil</code>, <code>floor</code>, <code>round</code> all return <b>floats</b>.</li>
+    <li><code>sort()</code> on an associative array <b>throws the keys away</b>.</li>
+    <li><code>array_push</code> gives back a count, <code>array_pop</code> gives back a value.</li>
+    <li><code>unset()</code> leaves a <b>hole</b> in the numbering.</li>
+    <li><code>in_array</code> looks at values; <code>array_key_exists</code> at keys.</li>
+  </ol>
+</section>
+
+<!-- ============================ SOLVED ============================ -->
+<section class="panel" id="v-solved">
+  <h1>Solved problems</h1>
+  <p class="lede">Section 3 shape. Try each one before opening the answer.
+    Every output shown was produced by running the code.</p>
+
+  <div class="q">
+    <span class="n">Section 3 · Problem 1 — String manipulation</span>
+    <h3>Clean up a list of students</h3>
+    <p>Each line is <code>name,email</code> and the data is messy — stray
+      spaces, random capitals. For every line print the <b>tidied name</b>, the
+      <b>initials</b>, the <b>masked email</b> (first two letters, then
+      <code>***</code>, then the domain), and the email made <b>safe to put on
+      a page</b>.</p>
+    <p>Skip a line whose name is blank, and say so when an email has no
+      <code>@</code>.</p>
+<pre><code>$rows = array(
+    "   fatima  al-helou , FATIMA@mail.com  ",
+    "AHMAD nasser,Ahmad.N@Example.COM",
+    "  rana   khoury , rana&lt;script&gt;@x.com ",
+    "   ,   ",
+    "nobody,not-an-email"
+);</code></pre>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>&lt;?php
+
+function cleanName($raw){
+    $name = trim($raw);
+    $name = strtolower($name);
+    $name = ucwords($name);
+    return $name;
+}
+
+function initials($fullName){
+    $parts = explode(" ", $fullName);
+    $out = "";
+    for($i=0; $i&lt;count($parts); $i++){
+        if($parts[$i] != ""){
+            $out = $out . strtoupper(substr($parts[$i], 0, 1)) . ".";
+        }
+    }
+    return $out;
+}
+
+function maskEmail($email){
+    $at = strpos($email, "@");
+    if($at === false){ return "not an email"; }
+    $user = substr($email, 0, $at);
+    $domain = substr($email, $at);
+    return substr($user, 0, 2) . "***" . $domain;
+}
+
+foreach($rows as $row){
+    $bits = explode(",", $row);
+    if(count($bits) &lt; 2){ echo "bad row"; continue; }
+
+    $name = cleanName($bits[0]);
+    $email = strtolower(trim($bits[1]));
+
+    if($name == ""){ echo "(blank name skipped)"; continue; }
+
+    echo $name." | ".initials($name)." | ".maskEmail($email)
+       ." | ".htmlspecialchars($email);
+}</code></pre>
+      <span class="tag o">Prints</span>
+<pre class="out"><code>Fatima  Al-helou | F.A. | fa***@mail.com    | fatima@mail.com
+Ahmad Nasser     | A.N. | ah***@example.com | ahmad.n@example.com
+Rana   Khoury    | R.K. | ra***@x.com       | rana&amp;lt;script&amp;gt;@x.com
+(blank name skipped)
+Nobody           | N.   | not an email      | not-an-email</code></pre>
+
+      <p><b><code>if($at === false)</code> with three equals signs.</b> This is
+        his pro-tip, and it is the mark. An email starting with
+        <code>@</code> gives <code>strpos</code> a result of <code>0</code>,
+        and <code>0 == false</code> is true, so two equals signs would reject a
+        perfectly good address.</p>
+
+      <p><b>The double space survived.</b> Look at
+        <code>Fatima&nbsp;&nbsp;Al-helou</code> — <code>trim</code> only cleans
+        the two <i>ends</i>, never the middle. That is why
+        <code>initials()</code> checks <code>if($parts[$i] != "")</code>:
+        exploding on a double space hands back an empty piece, and without the
+        check the initials would come out <code>F..A.</code></p>
+
+      <div class="trap">
+        <p><b><code>ucwords</code> does not understand hyphens.</b>
+          <code>al-helou</code> became <code>Al-helou</code>, not
+          <code>Al-Helou</code>, because it only capitalises after a
+          <b>space</b>. Worth saying out loud in an answer — noticing it is
+          worth more than hiding it.</p>
+      </div>
+
+      <p><b><code>htmlspecialchars</code> last, not first.</b> It is for the
+        moment the text is printed. Escape early and the
+        <code>&amp;lt;</code> would get carried through the rest of the
+        processing as if it were real text.</p>
+
+      <p><b><code>strtolower</code> then <code>ucwords</code>, in that order.</b>
+        <code>ucwords</code> alone leaves <code>AHMAD</code> as
+        <code>AHMAD</code>, because it only ever makes letters bigger. Flatten
+        first, then capitalise.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Section 3 · Problem 2 — HIS OWN Exercise I</span>
+    <h3>Two arrays of grades</h3>
+    <p>This one is copied from the last slide of the arrays deck. <b>If a
+      question in Section 3 looks familiar, it will be this one.</b></p>
+    <p>Two arrays of grades out of 100 for the same five students:</p>
+<pre><code>$mathGrades    = [25, 75, 80, 60, 40];
+$scienceGrades = [55, 65, 82, 48, 90];</code></pre>
+    <ol>
+      <li><b>Total Score Array:</b> a new array where each element is the sum of
+        that student's two grades.</li>
+      <li><b>Maximum Grade:</b> the single highest grade in <i>either</i> subject.</li>
+      <li><b>Math Odd Count:</b> how many grades in <code>$mathGrades</code> are odd.</li>
+      <li><b>Overall Average:</b> the average of <code>$scienceGrades</code>.</li>
+      <li><b>Weighted Total Array:</b> each element is
+        <code>(math × 40%) + (science × 20%)</code>.</li>
+    </ol>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>&lt;?php
+
+$mathGrades    = array(25, 75, 80, 60, 40);
+$scienceGrades = array(55, 65, 82, 48, 90);
+$mathCoefficient    = 0.4;
+$scienceCoefficient = 0.2;
+
+$totalScores = array();
+for($i=0; $i&lt;count($mathGrades); $i++){
+    $totalScores[] = $mathGrades[$i] + $scienceGrades[$i];
+}
+echo "1. Total scores : ".implode(", ", $totalScores);
+
+$highest = max(max($mathGrades), max($scienceGrades));
+echo "2. Highest grade : ".$highest;
+
+$oddCount = 0;
+foreach($mathGrades as $grade){
+    if($grade % 2 != 0){ $oddCount++; }
+}
+echo "3. Odd math grades : ".$oddCount;
+
+$average = array_sum($scienceGrades) / count($scienceGrades);
+echo "4. Science average : ".$average;
+
+$weightedTotalScores = array();
+for($i=0; $i&lt;count($mathGrades); $i++){
+    $weightedTotalScores[] = round(($mathGrades[$i] * $mathCoefficient)
+                                 + ($scienceGrades[$i] * $scienceCoefficient), 2);
+}
+echo "5. Weighted totals : ".implode(", ", $weightedTotalScores);</code></pre>
+      <span class="tag o">Prints</span>
+<pre class="out"><code>1. Total scores     : 80, 140, 162, 108, 130
+2. Highest grade    : 90
+3. Odd math grades  : 2
+4. Science average  : 68
+5. Weighted totals  : 21, 43, 48.4, 33.6, 34</code></pre>
+
+      <p><b>Task 1 needs a <code>for</code>, not a <code>foreach</code>.</b> You
+        are reading <i>two</i> arrays at the same index at once. A
+        <code>foreach</code> over one of them does not give you a position to
+        look up in the other. This is the clearest example on the course of
+        when <code>for</code> beats <code>foreach</code>.</p>
+
+      <p><b>Task 2 nests <code>max</code> inside <code>max</code>.</b>
+        <code>max($array)</code> gives the biggest in one array, so
+        <code>max(max($a), max($b))</code> gives the biggest of both. The
+        announcement lists <code>max()</code> as examinable, so use it — this
+        is not a question that wants a hand-written loop.</p>
+
+      <p><b>Task 3: <code>% 2 != 0</code> means odd.</b> The remainder after
+        dividing by 2 is 0 for even and 1 for odd. Of
+        <code>25, 75, 80, 60, 40</code> only the first two are odd, so the
+        answer is <b>2</b>.</p>
+
+      <p><b>Task 4 is two functions, not a loop.</b>
+        <code>array_sum($a) / count($a)</code> is the whole answer, and both
+        are on his list.</p>
+
+      <div class="trap">
+        <p><b>Task 5 needs <code>round()</code>, and here is why.</b> Without
+          it, student three's weighted total prints as:</p>
+<pre class="out"><code>float(48.400000000000006)</code></pre>
+        <p>That is not a bug in your code — computers cannot hold
+          <code>0.4</code> exactly in binary, so the tiny error leaks out.
+          <code>round(..., 2)</code> at the moment of display fixes it.</p>
+      </div>
+
+      <div class="trap">
+        <p><b>His percentages do not add to 100.</b> Math 40% + science 20% =
+          <b>60%</b>. That is what the slide says, so that is what the code
+          does — do not "fix" it to 60/40 in the exam. If he asks, say you
+          followed the coefficients as given.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Section 3 · Problem 2 — associative variant</span>
+    <h3>A shop's takings</h3>
+    <p>An associative array of item ➜ price. Print each line, then the
+      <b>total</b>, the <b>average</b> to 2 decimals, <b>how many</b> items, the
+      <b>dearest</b> and the <b>cheapest</b>, and how many cost more than 10.</p>
+<pre><code>$prices = array("Pen"=&gt;3, "Book"=&gt;12, "Bag"=&gt;25, "Ruler"=&gt;2, "Lamp"=&gt;40);</code></pre>
+    <details>
+      <summary>Show the answer</summary>
+<pre><code>&lt;?php
+
+$prices = array("Pen"=&gt;3, "Book"=&gt;12, "Bag"=&gt;25, "Ruler"=&gt;2, "Lamp"=&gt;40);
+
+if(count($prices) == 0){
+    echo "No items.";
+} else {
+
+    foreach($prices as $item =&gt; $price){
+        echo $item." costs ".$price;
+    }
+
+    $total = array_sum($prices);
+    $average = round($total / count($prices), 2);
+    $dearest = max($prices);
+    $cheapest = min($prices);
+
+    $over10 = 0;
+    foreach($prices as $price){
+        if($price &gt; 10){ $over10++; }
+    }
+
+    echo "Total : ".$total;
+    echo "Average : ".$average;
+    echo "How many : ".count($prices);
+    echo "Dearest : ".$dearest;
+    echo "Cheapest : ".$cheapest;
+    echo "Over 10 : ".$over10;
+
+    echo "Is there a Bag? ";
+    if(array_key_exists("Bag", $prices)){ echo "yes"; } else { echo "no"; }
+}</code></pre>
+      <span class="tag o">Prints</span>
+<pre class="out"><code>Pen costs 3
+Book costs 12
+Bag costs 25
+Ruler costs 2
+Lamp costs 40
+Total : 82      Average : 16.4    How many : 5
+Dearest : 40    Cheapest : 2      Over 10 : 3
+Is there a Bag? yes</code></pre>
+
+      <p><b><code>max()</code> and <code>min()</code> work straight on an
+        associative array</b> — they look at the values and ignore the keys. No
+        loop needed.</p>
+
+      <p><b>The <code>count($prices) == 0</code> guard comes first.</b> An empty
+        array would make the average divide by zero, and <code>max()</code> of
+        an empty array is a fatal error. This is the "handle edge cases cleanly"
+        line in his pro-tip, and it is one <code>if</code>.</p>
+
+      <p><b><code>array_key_exists</code>, not <code>in_array</code>.</b>
+        "Bag" is a <b>key</b> here. <code>in_array("Bag", $prices)</code> would
+        search the prices — 3, 12, 25, 2, 40 — and come back false.</p>
+
+      <p><b>Counting needs its own loop</b>, because "how many cost more than
+        10" is a condition, and no built-in does that for you. Set the counter
+        to 0 <b>before</b> the loop.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ PRACTICE ============================ -->
+<section class="panel" id="v-practice">
+  <h1>Exercises</h1>
+  <p class="lede">No answers. Write them in VS Code, run them under XAMPP, and
+    check what actually comes out against what you expected.</p>
+
+  <h2>Strings</h2>
+  <div class="q"><span class="n">E1</span><h3>Word counter</h3>
+    <p>Take a sentence. Print how many words it has, the longest word, and the
+      sentence in Title Case.</p>
+    <p class="hint">Test it with a double space in the middle. If your count is
+      wrong, you have found the <code>explode</code> edge case.</p></div>
+  <div class="q"><span class="n">E2</span><h3>Username from an email</h3>
+    <p>Given <code>fatima.alhelou@university.edu</code>, print the part before
+      the <code>@</code>, the domain, and whether it ends in
+      <code>.edu</code>.</p>
+    <p class="hint">Three functions do all of it. Guard the case where there is
+      no <code>@</code> — with <code>===</code>.</p></div>
+  <div class="q"><span class="n">E3</span><h3>Initials and a safe greeting</h3>
+    <p>Write <code>initials($name)</code> returning <code>F.A.</code> for
+      <code>"fatima al-helou"</code>. Then print
+      <code>Welcome &lt;name&gt;</code> escaped so that a name containing
+      <code>&lt;b&gt;</code> shows as text rather than turning the page bold.</p></div>
+  <div class="q"><span class="n">E4</span><h3>CSV round trip</h3>
+    <p><code>explode</code> a comma list into an array, <code>trim</code> every
+      piece, drop any empty ones, sort them, then <code>implode</code> back with
+      <code>" | "</code>.</p>
+    <p class="hint">This is explode and implode in the same question, which is
+      exactly what Section 2 is testing.</p></div>
+
+  <h2>Arrays and math</h2>
+  <div class="q"><span class="n">E5</span><h3>Marks report</h3>
+    <p>An indexed array of eight marks out of 100. Print the total, the average
+      to 2 decimals, the highest, the lowest, how many passed (50+), and how
+      many were odd.</p>
+    <p class="hint">Four of those are one built-in each. Two need a loop. Know
+      which are which.</p></div>
+  <div class="q"><span class="n">E6</span><h3>Stock levels</h3>
+    <p>An associative array of product ➜ quantity. Print everything that is
+      below 5, the total stock, and answer "do we have a Mouse?" and "does any
+      item have exactly 0?"</p>
+    <p class="hint">One of those two questions is <code>array_key_exists</code>
+      and the other is <code>in_array</code>. Pick correctly.</p></div>
+  <div class="q"><span class="n">E7</span><h3>Two arrays side by side</h3>
+    <p>Arrays <code>$names</code> and <code>$scores</code>, same length. Print
+      each name with its score, then the name of the top scorer.</p>
+    <p class="hint">Reading two arrays at the same position needs a
+      <code>for</code>, not a <code>foreach</code>.</p></div>
+  <div class="q"><span class="n">E8</span><h3>Sorting, three ways</h3>
+    <p>Take <code>["Bag"=&gt;25,"Pen"=&gt;3,"Book"=&gt;12]</code> and print it
+      after <code>sort()</code>, after <code>asort()</code> and after
+      <code>ksort()</code>. Write down what happened to the keys each time.</p></div>
+  <div class="q"><span class="n">E9</span><h3>The rounding table</h3>
+    <p>For each of <code>4.2, 4.8, -4.2, -4.8, 2.5, -2.5</code> print
+      <code>ceil</code>, <code>floor</code> and <code>round</code> side by side.
+      Predict all eighteen answers first, then run it.</p></div>
+  <div class="q"><span class="n">E10</span><h3>His Exercise I, from blank</h3>
+    <p>Close the solved page and write all five tasks again from nothing. This
+      is the single highest-value hour on this site.</p></div>
+
+  <h2>Trace these — no computer</h2>
+  <div class="q"><span class="n">E11</span><h3>What does each print?</h3>
+<pre><code>$s = "PHP Exam";
+echo strlen($s) . " " . strpos($s, "Exam") . " " . substr($s, 4, 2);</code></pre>
+<pre><code>$a = [5, 10, 15];
+array_push($a, 20);
+echo array_pop($a) . " " . count($a) . " " . array_sum($a);</code></pre>
+<pre><code>function f($x){ $x[] = 9; return count($x); }
+$b = [1, 2];
+echo f($b) . " " . count($b);</code></pre>
+<pre><code>echo ceil(-2.1) . " " . floor(-2.1) . " " . round(-2.5);</code></pre>
+<pre><code>$c = ["x" =&gt; 1, "y" =&gt; 2];
+sort($c);
+print_r($c);</code></pre>
+  </div>
+</section>
+
+<!-- ============================ MOCK ============================ -->
+<section class="panel" id="v-mock">
+  <h1>Mock exam</h1>
+  <p class="lede">His three sections. Click an answer and it tells you straight
+    away. Sections 1 and 2 mark themselves; Section 3 you write on paper and
+    check against the model.</p>
+
+  <h2>Section 1 — Multiple choice</h2>
+  <div id="mcq"></div>
+
+  <h2>Section 2 — True or false</h2>
+  <div id="tf"></div>
+
+  <h2>Section 3 — The two coding problems</h2>
+  <div class="q">
+    <span class="n">Problem 1 — String manipulation</span>
+    <h3>Tidy a product line</h3>
+    <p>Each line is <code>code;name;price</code>, for example
+      <code>" bk-01 ; the GREAT gatsby ; 15.75 "</code>.</p>
+    <p>Print the code in CAPITALS, the name in Title Case, the price rounded to
+      a whole number, and whether the code starts with <code>BK</code>.
+      Handle a line that is missing a part.</p>
+    <details>
+      <summary>Show the model answer</summary>
+<pre><code>&lt;?php
+
+function tidyLine($line){
+    $bits = explode(";", $line);
+    if(count($bits) &lt; 3){ return "bad line"; }
+
+    $code  = strtoupper(trim($bits[0]));
+    $name  = ucwords(strtolower(trim($bits[1])));
+    $price = round(trim($bits[2]));
+
+    $out = $code." | ".$name." | ".$price;
+    if(str_starts_with($code, "BK")){ $out = $out." | book"; }
+    return $out;
+}
+
+echo tidyLine(" bk-01 ; the GREAT gatsby ; 15.75 ");
+echo tidyLine(" pn-02 ; blue PEN ; 2.40 ");
+echo tidyLine(" broken line ");</code></pre>
+<pre class="out"><code>BK-01 | The Great Gatsby | 16 | book
+PN-02 | Blue Pen | 2
+bad line</code></pre>
+      <p><code>trim</code> before anything else, <code>strtolower</code> before
+        <code>ucwords</code>, and <code>count($bits) &lt; 3</code> as the guard.
+        <code>round(15.75)</code> is 16 and <code>round(2.40)</code> is 2.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Problem 2 — Array &amp; math</span>
+    <h3>Class results</h3>
+    <p><code>$names = ["Rana","Sara","Lina","Nour"];</code> and
+      <code>$marks = [78, 45, 92, 61];</code></p>
+    <p>Print each name with its mark and PASS/FAIL (pass is 50). Then the class
+      total, the average to 2 decimals, the highest mark, the name of the
+      student who got it, and how many passed.</p>
+    <details>
+      <summary>Show the model answer</summary>
+<pre><code>&lt;?php
+
+$names = array("Rana","Sara","Lina","Nour");
+$marks = array(78, 45, 92, 61);
+
+if(count($marks) == 0){
+    echo "No marks.";
+} else {
+
+    $passed = 0;
+    $topIndex = 0;
+
+    for($i=0; $i&lt;count($names); $i++){
+        $result = "FAIL";
+        if($marks[$i] &gt;= 50){ $result = "PASS"; $passed++; }
+        echo $names[$i]." : ".$marks[$i]." ".$result;
+
+        if($marks[$i] &gt; $marks[$topIndex]){ $topIndex = $i; }
+    }
+
+    echo "Total : ".array_sum($marks);
+    echo "Average : ".round(array_sum($marks)/count($marks), 2);
+    echo "Highest : ".max($marks);
+    echo "Top student : ".$names[$topIndex];
+    echo "Passed : ".$passed." out of ".count($marks);
+}</code></pre>
+<pre class="out"><code>Rana : 78 PASS
+Sara : 45 FAIL
+Lina : 92 PASS
+Nour : 61 PASS
+Total : 276      Average : 69      Highest : 92
+Top student : Lina    Passed : 3 out of 4</code></pre>
+      <p><b>Keeping <code>$topIndex</code> rather than the top mark</b> is the
+        trick. <code>max($marks)</code> gives you 92 but cannot tell you it was
+        Lina's. Track the <i>position</i> and you can look up both arrays.</p>
+      <p><b>One <code>for</code> does three jobs</b> — prints the line, counts
+        the passes, and tracks the top. Three separate loops would also be
+        right, just longer.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ PLAN ============================ -->
+<section class="panel" id="v-plan">
+  <h1>Study plan</h1>
+  <p class="lede">Four days. About four hours in total, split so that the two
+    coding problems — which are most of the paper — get the most of it.</p>
+
+  <div class="card">
+    <h3>What NOT to revise</h3>
+    <p>Nothing from Partial I. No MySQL, no sessions, no cookies, no forms
+      validation, no flowcharts, no pseudocode. <b>This paper is two chapters
+      wide and that is all.</b></p>
+    <p>Section 3 is also <i>not</i> a form question — his wording says "write
+      functional PHP code", with the data given to you in arrays.</p>
+  </div>
+
+  <div class="day"><div class="d">Sun 6 Dec<br>45 min</div><div class="b">
+    <h3>Read, do not write</h3>
+    <p>Read <b>The ideas explained</b> end to end. Then read the
+      <b>Cheat sheet</b> once, slowly, out loud where it gives a result.</p>
+    <p>Finish on <b>the ten that catch everyone</b>. That list is most of
+      Sections 1 and 2.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Mon 7 Dec<br>60 min</div><div class="b">
+    <h3>The string problem</h3>
+    <p>Solved problem 1, then exercises <b>E1 to E4</b> in VS Code. Run every
+      one — do not just write them.</p>
+    <p>Before you stop, write down what <code>explode(" ", "")</code> gives and
+      why it is not zero.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Tue 8 Dec<br>60 min</div><div class="b">
+    <h3>The array problem — and Exercise I</h3>
+    <p><b>Exercise I is his own.</b> Do it from the page once, then
+      <b>E10</b>: close the page and write all five tasks from blank.</p>
+    <p>Then <b>E5 to E8</b>.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Wed 9 Dec<br>60 min</div><div class="b">
+    <h3>Mock exam, on the clock</h3>
+    <p>Sit the <b>Mock exam</b> in one go. Sections 1 and 2 first, then the two
+      coding problems on paper with no notes.</p>
+    <p>Mark it. Whatever you got wrong, re-read that row of the cheat sheet and
+      nothing else.</p>
+    <p>Then <b>E9 and E11</b> — the tracing ones — and bed.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Thu 10 Dec<br>15 min</div><div class="b">
+    <h3>Morning of</h3>
+    <p>Read <b>the ten that catch everyone</b> once. Write the Exercise I
+      skeleton on paper once. Stop.</p>
+    <p>Nothing new on the morning of an exam — it pushes out what is already in.</p>
+  </div></div>
+
+  <h2>In the room</h2>
+  <ul>
+    <li><b>Section 3 first.</b> It is two full problems and most of the marks.
+      Multiple choice will still be there in forty minutes; a half-written
+      coding problem will not write itself.</li>
+    <li>Roughly <b>35 minutes on Section 3</b>, 15 on Section 1, 7 on Section 2,
+      3 to check.</li>
+    <li>Write the <b>guard first</b> in both coding problems —
+      <code>count() == 0</code>, or <code>count($bits) &lt; 3</code>. It is a
+      mark, and it takes one line.</li>
+    <li>If a built-in exists, <b>use it</b>. This paper is about knowing
+      <code>array_sum</code>, <code>max</code>, <code>count</code>,
+      <code>trim</code> and <code>explode</code> — not about avoiding them.</li>
+    <li>Blanking on a whole problem? <b>Write the function signature and the
+      loop.</b> Structure scores even when the body is incomplete.</li>
+  </ul>
+</section>
+
+<footer>
+  Built from the MIT320 Lesson 4 and Lesson 5 slides and the Partial II
+  announcement. Every code example and every result was run on PHP 8.2 before
+  being written down. The questions are written to his announced structure —
+  they are not a past paper. Exercise I in Solved problems is his own.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var MCQ = [
+ {q:'What does <code>strlen("Hello World")</code> return?',
+  o:["int(10)","int(11)","string(11)","int(12)"],a:1,
+  w:'Eleven characters including the space. <b>The length is 11, but the last index is 10</b> — that gap is the thing to remember.'},
+ {q:'What does <code>strpos("Hello World", "Hello")</code> return?',
+  o:["int(1)","bool(true)","int(0)","bool(false)"],a:2,
+  w:'It is found at the very start, so the position is <b>0</b>. This is why a "not found" test needs <code>=== false</code>: <code>0 == false</code> is true.'},
+ {q:'What does <code>substr("Hello World", 6, 3)</code> return?',
+  o:['"Wor"','"World"','"orl"','"o W"'],a:0,
+  w:'Start at index 6 (the W) and take 3 characters.'},
+ {q:'What does <code>ceil(-4.2)</code> return?',
+  o:["float(-5)","float(-4)","int(-4)","float(4)"],a:1,
+  w:'Ceiling means <b>up the number line</b>, and −4 is above −4.2. It returns a <b>float</b>, not an int.'},
+ {q:'What does <code>round(2.5)</code> return?',
+  o:["float(2)","float(3)","int(3)","float(2.5)"],a:1,
+  w:'PHP rounds a half <b>away from zero</b>, so 2.5 goes to 3 and −2.5 goes to −3. It is not banker’s rounding.'},
+ {q:'What does <code>count(explode(" ", ""))</code> return?',
+  o:["int(0)","int(1)","bool(false)","NULL"],a:1,
+  w:'Exploding an empty string gives an array holding <b>one</b> empty string, so the count is 1. Catching this is the "edge cases" mark.'},
+ {q:'What does <code>array_push($a, 4)</code> return, where <code>$a = [1,2,3]</code>?',
+  o:["the array [1,2,3,4]","int(4) — the new count","bool(true)","int(3)"],a:1,
+  w:'<code>array_push</code> returns the <b>new number of elements</b>. <code>array_pop</code> is the one that returns a value — the element it removed.'},
+ {q:'After <code>$a = ["x"=>5, "y"=>1]; sort($a);</code> what is <code>$a</code>?',
+  o:['["x"=>1, "y"=>5]','["y"=>1, "x"=>5]','[0=>1, 1=>5]','[0=>5, 1=>1]'],a:2,
+  w:'<code>sort()</code> sorts the values and <b>throws the keys away</b>, renumbering from 0. <code>asort()</code> is the one that keeps each key with its value.'},
+ {q:'Which finds whether <code>"Bag"</code> is a KEY of an associative array?',
+  o:["in_array","array_key_exists","array_search","isset_key"],a:1,
+  w:'<code>array_key_exists</code> looks at keys; <code>in_array</code> looks at <b>values</b>. Mixing them up is a guaranteed wrong answer.'},
+ {q:'Given <code>function f(&$n){ $n = $n * 2; }</code> and <code>$v = 5; f($v);</code> what is <code>$v</code>?',
+  o:["5","10","NULL","an error — no return"],a:1,
+  w:'The <code>&</code> makes it <b>by reference</b>, so the function changed the real variable. No <code>return</code> is needed.'},
+ {q:'What does <code>implode("-", ["a","b","c"])</code> return?',
+  o:['["a","b","c"]','"a-b-c"','"abc"','"-a-b-c"'],a:1,
+  w:'<code>implode</code> is array ➜ string, and the glue goes <b>between</b> the pieces, not before the first one.'},
+ {q:'What does <code>max([10, 45, 23])</code> return?',
+  o:["int(45)","int(3)","array(45)","int(2) — the index"],a:0,
+  w:'<code>max</code> gives the biggest <b>value</b>, not its position. It takes either loose numbers or one array.'}
+];
+
+var TF = [
+ {q:'A variable created inside a function can be used after the function ends.',a:false,
+  w:'FALSE. Function variables live in their own scope. <code>global</code> inside the function is what joins them to the outside one.'},
+ {q:'<code>explode()</code> turns a string into an array.',a:true,
+  w:'TRUE. And <code>implode()</code> goes the other way, array into string.'},
+ {q:'<code>ceil(4.0)</code> returns 5.',a:false,
+  w:'FALSE. It is already a whole number, so it stays <b>4</b>. Ceiling only moves a number that has something after the point.'},
+ {q:'<code>floor(-4.8)</code> returns -4.',a:false,
+  w:'FALSE — it returns <b>-5</b>. Floor goes down the number line, and -5 is below -4.8.'},
+ {q:'<code>strpos()</code> returns <code>false</code> when the text is found at position 0.',a:false,
+  w:'FALSE. It returns <b>int(0)</b>. It returns <code>false</code> only when the text is not found at all — which is why you compare with <code>===</code>.'},
+ {q:'<code>sort()</code> on an associative array keeps each key with its value.',a:false,
+  w:'FALSE. <code>sort()</code> destroys the keys. <b><code>asort()</code></b> is the one that keeps them.'},
+ {q:'<code>array_sum([])</code> causes an error.',a:false,
+  w:'FALSE. It returns <b>int(0)</b>, safely. It is <code>max([])</code> and dividing by <code>count([])</code> that blow up.'},
+ {q:'After <code>unset($a[1])</code> the remaining keys renumber themselves.',a:false,
+  w:'FALSE. It leaves a <b>hole</b> — you get keys 0 and 2 with no 1. <code>array_values()</code> is what renumbers.'},
+ {q:'<code>ucfirst("hello world")</code> returns "Hello World".',a:false,
+  w:'FALSE — it returns <b>"Hello world"</b>. Only the very first letter. <code>ucwords()</code> does every word.'},
+ {q:'<code>trim()</code> removes spaces from the middle of a string as well as the ends.',a:false,
+  w:'FALSE. Only the two <b>ends</b>. A double space in the middle survives, which is why exploding on it gives an empty piece.'}
+];
+
+var state = {};
+
+function esc(s){ return s; }
+
+function renderMCQ(){
+  var box = document.getElementById("mcq"), html = "";
+  MCQ.forEach(function(item, i){
+    html += '<div class="q"><span class="n">Question ' + (i+1) + '</span>' +
+            '<p class="qtext">' + item.q + '</p>';
+    item.o.forEach(function(opt, j){
+      html += '<button class="opt" type="button" data-s="m" data-i="' + i + '" data-j="' + j + '">' +
+              '<span class="k">' + "abcd"[j] + ')</span>' + opt + '</button>';
+    });
+    html += '<div class="why" id="why-m-' + i + '" hidden></div></div>';
+  });
+  box.innerHTML = html;
+}
+
+function renderTF(){
+  var box = document.getElementById("tf"), html = "";
+  TF.forEach(function(item, i){
+    html += '<div class="q"><span class="n">Question ' + (i+1) + '</span>' +
+            '<p class="qtext">' + item.q + '</p><div class="tfrow">' +
+            '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="1">TRUE</button>' +
+            '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="0">FALSE</button>' +
+            '</div><div class="why" id="why-t-' + i + '" hidden></div></div>';
+  });
+  box.innerHTML = html;
+}
+
+/* A FALSE answer is a real answer, so answered-ness is tracked by key
+   presence, never by the truthiness of the stored value. */
+function answer(sec, i, j){
+  var key = sec + i;
+  if (Object.prototype.hasOwnProperty.call(state, key)) return;
+
+  var correct = (sec === "m") ? MCQ[i].a : (TF[i].a ? 1 : 0);
+  state[key] = (j === correct);
+
+  var buttons = document.querySelectorAll('[data-s="' + sec + '"][data-i="' + i + '"]');
+  Array.prototype.forEach.call(buttons, function(b){
+    var bj = parseInt(b.dataset.j, 10);
+    b.disabled = true;
+    if (bj === correct) b.classList.add("right");
+    else if (bj === j) b.classList.add("wrong");
+  });
+
+  var why = document.getElementById("why-" + sec + "-" + i);
+  why.innerHTML = (sec === "m") ? MCQ[i].w : TF[i].w;
+  why.hidden = false;
+  updateScore();
+}
+
+function updateScore(){
+  var done = 0, right = 0;
+  Object.keys(state).forEach(function(k){ done++; if (state[k]) right++; });
+  document.getElementById("sc").innerHTML =
+    "<b>" + right + "</b> right of " + done + " answered &nbsp;·&nbsp; " +
+    (MCQ.length + TF.length - done) + " left";
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button.opt") : null;
+  if (!b || b.disabled) return;
+  answer(b.dataset.s, parseInt(b.dataset.i, 10), parseInt(b.dataset.j, 10));
+});
+
+renderMCQ();
+renderTF();
+var bar = document.createElement("div");
+bar.className = "score";
+bar.innerHTML = '<span id="sc"></span><button type="button" id="resetbtn">Start again</button>';
+document.getElementById("v-mock").appendChild(bar);
+updateScore();
+document.getElementById("resetbtn").addEventListener("click", function(){
+  state = {}; renderMCQ(); renderTF(); updateScore(); window.scrollTo(0,0);
+});
+
+/* ---- routing ---- */
+var VIEWS = ["start","ideas","cheatsheet","solved","practice","mock","plan"];
+var links = Array.prototype.slice.call(document.querySelectorAll(".rail a[data-v]"));
+function show(name){
+  if (VIEWS.indexOf(name) === -1) name = "start";
+  VIEWS.forEach(function(v){
+    var el = document.getElementById("v-" + v);
+    if (el) el.hidden = (v !== name);
+  });
+  links.forEach(function(a){ a.classList.toggle("on", a.dataset.v === name); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", function(){ show((location.hash||"").replace(/^#/,"")); });
+show((location.hash||"").replace(/^#/,""));
+
+/* ---- days left ---- */
+(function(){
+  var exam = new Date(2026, 11, 10, 12, 30);
+  var days = Math.ceil((exam - new Date()) / 86400000);
+  var el = document.getElementById("countdown");
+  if (days > 1) el.textContent = days + " days · Thu 10 Dec 12:30 · Room 526";
+  else if (days === 1) el.textContent = "Tomorrow · 12:30 · Room 526";
+  else if (days === 0) el.textContent = "Today · 12:30 · Room 526";
+})();
+
+/* ---- theme ---- */
+var KEY = "p2_theme";
+try { var t = localStorage.getItem(KEY); if (t) document.documentElement.setAttribute("data-theme", t); } catch(e) {}
+document.getElementById("themebtn").addEventListener("click", function(){
+  var now = document.documentElement.getAttribute("data-theme")
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var next = now === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem(KEY, next); } catch(e) {}
+});
+})();
+</script>
+</body>
+</html>
