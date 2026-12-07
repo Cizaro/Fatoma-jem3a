@@ -150,6 +150,39 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);
   .rail a{padding:7px 12px;border:1px solid var(--line);font-size:13.5px}
   .railsec{margin:16px 0 6px}
 }
+/* array-function cards: the kid picture, then the code */
+.fnblock{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--arr);
+  border-radius:0 var(--r) var(--r) 0;padding:16px 19px;margin:0 0 15px;box-shadow:var(--shadow)}
+.fnblock h3{margin:0 0 3px;font-size:16.5px;font-family:var(--mono);font-weight:600;color:var(--arr)}
+.fnblock .says{font-size:14px;color:var(--ink-3);margin:0 0 10px}
+.fnblock .pic{background:var(--arr-soft);border-radius:var(--r-sm);padding:11px 14px;margin:0 0 11px;
+  font-size:14.5px}
+.fnblock .pic b{color:var(--arr)}
+.fnblock>:last-child{margin-bottom:0}
+
+/* mock exam */
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:var(--r-sm);padding:9px 13px;margin-bottom:7px;cursor:pointer;
+  font-family:var(--body);font-size:14.5px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--fn)}
+.opt:disabled{cursor:default}
+.opt .k{font-family:var(--mono);font-weight:600;color:var(--ink-3);margin-right:8px}
+.opt.right{background:var(--fn-soft);border-color:var(--fn);color:var(--fn);font-weight:600}
+.opt.wrong{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.why{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-sm);
+  padding:10px 13px;margin-top:8px}
+.why b{color:var(--ink)}
+.tfrow{display:flex;gap:8px;margin-top:9px}
+.tfrow .opt{width:auto;flex:1;text-align:center;margin-bottom:0;font-family:var(--mono);
+  font-size:12.5px;font-weight:600;letter-spacing:.07em}
+.scorebar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow);margin-top:20px;
+  font-family:var(--mono);font-size:14px;font-weight:600;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.scorebar b{color:var(--fn);font-size:17px}
+.scorebar button{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink-3);
+  border-radius:999px;padding:6px 13px;cursor:pointer;margin-left:auto}
+.scorebar button:hover{color:var(--ink);border-color:var(--ink-3)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -172,12 +205,14 @@ footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);
   <nav>
     <a href="#why-arrays" class="arr" data-v="why-arrays"><span class="d"></span>Why arrays?</a>
     <a href="#arrays" class="arr" data-v="arrays"><span class="d"></span>The lesson</a>
+    <a href="#arrayfuncs" class="arr" data-v="arrayfuncs"><span class="d"></span>Array functions</a>
   </nav>
 
   <div class="railsec">Questions</div>
   <nav>
     <a href="#solved" data-v="solved"><span class="d"></span>Solved, with reasons</a>
     <a href="#practice" data-v="practice"><span class="d"></span>Practice</a>
+    <a href="#mock" data-v="mock"><span class="d"></span>Mock exam</a>
   </nav>
 
   <button class="themebtn" id="themebtn" type="button">theme</button>
@@ -792,6 +827,340 @@ echo $products["pens"]["marker"];      // Markers</code></pre>
   </div>
 </section>
 
+<!-- ============ ARRAY FUNCTIONS ============ -->
+<section class="panel" id="v-arrayfuncs">
+  <span class="tag arr">Lesson 5</span>
+  <h1>Array functions</h1>
+  <p class="lede">Every one explained the way you would explain it to an
+    eleven-year-old first, then the code. Each output below was produced by
+    running it.</p>
+
+  <div class="warn">
+    <p><b>The one rule that makes the rest easy.</b> An array is a <b>box with
+      slots</b>. Some boxes have <b>numbered</b> slots (0, 1, 2…) and some have
+      slots with <b>name labels</b>. Every function below is just a different
+      thing you can do to that box: count the slots, add them up, add a slot,
+      take one away, or put them in order.</p>
+  </div>
+
+  <h2>Finding out about the box</h2>
+
+  <div class="fnblock">
+    <h3>count()</h3>
+    <p class="says">How many things are in the box?</p>
+    <div class="pic"><b>Think:</b> counting how many friends turned up to your
+      party. You point at each one and say a number.</div>
+<pre><code>$guests = array("Rana","Sara","Lina");
+echo count($guests);</code></pre>
+<pre class="out"><code>3</code></pre>
+    <p class="hint">Counting starts at <b>1</b> here — but the slots are
+      numbered from <b>0</b>. Three guests sit in slots 0, 1 and 2.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>array_sum()</h3>
+    <p class="says">Add up everything in the box.</p>
+    <div class="pic"><b>Think:</b> emptying your money box onto the bed and
+      adding up all the coins.</div>
+<pre><code>$coins = array(5, 10, 2, 1);
+echo array_sum($coins);</code></pre>
+<pre class="out"><code>18</code></pre>
+    <p class="hint"><code>array_sum(array())</code> on an empty box gives
+      <b>0</b>, not an error. Handy.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>max() and min()</h3>
+    <p class="says">The biggest one, and the smallest one.</p>
+    <div class="pic"><b>Think:</b> lining the class up against the wall to find
+      the tallest and the shortest.</div>
+<pre><code>$heights = array(142, 155, 138, 160);
+echo max($heights);
+echo min($heights);</code></pre>
+<pre class="out"><code>160
+138</code></pre>
+    <p class="hint">They give you the <b>value</b>, not where it was. If you
+      need to know <i>who</i> was tallest, you have to track the position
+      yourself.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>is_array()</h3>
+    <p class="says">Is this thing actually a box?</p>
+    <div class="pic"><b>Think:</b> someone hands you something and you check
+      whether it is a box of things or just one thing.</div>
+<pre><code>echo is_array(array(1,2));   // true
+echo is_array("hello");      // false</code></pre>
+  </div>
+
+  <h2>Looking for something</h2>
+
+  <div class="fnblock">
+    <h3>in_array()</h3>
+    <p class="says">Is this <b>thing</b> in the box?</p>
+    <div class="pic"><b>Think:</b> checking the shopping list to see if
+      chocolate is on it. You are looking at <i>what is written</i>.</div>
+<pre><code>$shopping = array("bread","milk","chocolate");
+echo in_array("chocolate", $shopping);   // true
+echo in_array("crisps", $shopping);      // false</code></pre>
+  </div>
+
+  <div class="fnblock">
+    <h3>array_key_exists()</h3>
+    <p class="says">Is there a slot with this <b>label</b>?</p>
+    <div class="pic"><b>Think:</b> the coat pegs at school all have names on
+      them. You are asking "is there a peg labelled Lina?" — not "is Lina
+      hanging on a peg?"</div>
+<pre><code>$register = array("Rana"=&gt;9, "Sara"=&gt;10, "Lina"=&gt;9);
+echo array_key_exists("Lina", $register);   // true
+echo in_array("Lina", $register);           // FALSE</code></pre>
+    <div class="warn">
+      <p><b>Read those two lines again.</b> <code>in_array("Lina", …)</code> is
+        <b>false</b>, because it looks at the <i>values</i> — 9, 10, 9 — and
+        "Lina" is not one of them. "Lina" is a <b>key</b>.</p>
+      <p><b>Keys are the labels. Values are what is inside.</b> Pick the wrong
+        function and you get a confident, wrong answer.</p>
+    </div>
+  </div>
+
+  <h2>Putting things in and taking them out</h2>
+
+  <div class="fnblock">
+    <h3>array_push() and array_pop()</h3>
+    <p class="says">Add on the <b>end</b>, or take off the <b>end</b>.</p>
+    <div class="pic"><b>Think:</b> a stack of plates. You put a new plate on
+      top, and when you need one you take the top one off. The last one on is
+      the first one off.</div>
+<pre><code>$plates = array("red","blue");
+array_push($plates, "green");   // red, blue, green
+echo array_pop($plates);        // green  (and it is gone)</code></pre>
+    <p class="hint"><b>What they hand back is different.</b>
+      <code>array_push</code> gives you the <b>new count</b> (3).
+      <code>array_pop</code> gives you the <b>thing it removed</b> ("green").
+      That difference is exam material.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>array_unshift() and array_shift()</h3>
+    <p class="says">Add at the <b>front</b>, or take from the <b>front</b>.</p>
+    <div class="pic"><b>Think:</b> a queue at the canteen. Someone pushes in at
+      the front, and the person at the front gets served and leaves.</div>
+<pre><code>$queue = array("Rana","Sara");
+array_unshift($queue, "Ahmad");   // Ahmad, Rana, Sara
+echo array_shift($queue);         // Ahmad</code></pre>
+    <p class="hint">The <b>sh</b>ort words work on the <b>front</b>:
+      <code>shift</code> and <code>unshift</code>. <code>push</code> and
+      <code>pop</code> work on the end.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>$array[] = and unset()</h3>
+    <p class="says">The quick way to add, and the way to delete.</p>
+    <div class="pic"><b>Think:</b> <code>$a[] =</code> is dropping something
+      into the next free slot without looking. <code>unset</code> is taking
+      something out and <b>leaving the slot empty</b>.</div>
+<pre><code>$kids = array("Rana","Sara","Lina");
+unset($kids[1]);
+print_r($kids);</code></pre>
+<pre class="out"><code>Array ( [0] =&gt; Rana [2] =&gt; Lina )</code></pre>
+    <div class="warn">
+      <p><b>Look at the slot numbers: 0 and 2. There is no 1.</b>
+        <code>unset</code> empties the slot but does <b>not</b> shuffle
+        everyone along. A <code>for</code> loop counting 0, 1, 2 would hit the
+        missing slot.</p>
+      <p><code>array_values($kids)</code> renumbers them back to 0 and 1.</p>
+    </div>
+  </div>
+
+  <div class="fnblock">
+    <h3>array_merge()</h3>
+    <p class="says">Tip two boxes into one.</p>
+    <div class="pic"><b>Think:</b> you and your friend each have a bag of
+      sweets, and you pour both into one bowl.</div>
+<pre><code>print_r(array_merge(array("a","b"), array("c")));</code></pre>
+<pre class="out"><code>Array ( [0] =&gt; a [1] =&gt; b [2] =&gt; c )</code></pre>
+  </div>
+
+  <h2>Putting them in order</h2>
+
+  <div class="fnblock">
+    <h3>sort() and rsort()</h3>
+    <p class="says">Smallest first, or biggest first.</p>
+    <div class="pic"><b>Think:</b> the class lining up by height for a photo —
+      shortest at the front. <code>rsort</code> is the same line turned round.</div>
+<pre><code>$line = array(142, 155, 138);
+sort($line);    // 138, 142, 155
+rsort($line);   // 155, 142, 138</code></pre>
+    <p class="hint">They change the box <b>itself</b> — they do not hand you a
+      new one. <code>$sorted = sort($line);</code> is a mistake: that puts
+      <code>true</code> in <code>$sorted</code>.</p>
+  </div>
+
+  <div class="fnblock">
+    <h3>asort() and ksort()</h3>
+    <p class="says">Sort a labelled box without losing the labels.</p>
+    <div class="pic"><b>Think:</b> a scoreboard. <code>asort</code> puts it in
+      <b>score</b> order with each name still stuck to its score.
+      <code>ksort</code> puts it in <b>name</b> order, alphabetically.</div>
+<pre><code>$scores = array("Rana"=&gt;7, "Sara"=&gt;10, "Lina"=&gt;4);
+
+asort($scores);   // Lina 4,  Rana 7,  Sara 10   - by score
+ksort($scores);   // Lina 4,  Rana 7,  Sara 10   - by name</code></pre>
+    <div class="warn">
+      <p><b>Never use plain <code>sort()</code> on a labelled box.</b> It keeps
+        the values, throws the labels in the bin, and numbers them 0, 1, 2
+        instead. The scoreboard becomes a list of numbers with nobody's name on
+        it.</p>
+    </div>
+  </div>
+
+  <h2>Cutting and turning round</h2>
+
+  <div class="fnblock">
+    <h3>array_slice()</h3>
+    <p class="says">Take a few out of the middle, without touching the rest.</p>
+    <div class="pic"><b>Think:</b> dealing two cards off the top of the deck.
+      The deck still has the others.</div>
+<pre><code>$cards = array("A","K","Q","J","10");
+print_r(array_slice($cards, 0, 2));   // A, K     - start at 0, take 2
+print_r(array_slice($cards, -2));     // J, 10    - the last two</code></pre>
+  </div>
+
+  <div class="fnblock">
+    <h3>array_reverse()</h3>
+    <p class="says">Back to front.</p>
+    <div class="pic"><b>Think:</b> the queue turns round and walks the other
+      way. Last becomes first.</div>
+<pre><code>print_r(array_reverse(array(1,2,3)));   // 3, 2, 1</code></pre>
+  </div>
+
+  <h2>Between strings and arrays</h2>
+
+  <div class="fnblock">
+    <h3>explode() and implode()</h3>
+    <p class="says">Cut a sentence into pieces, or glue pieces into a sentence.</p>
+    <div class="pic"><b>Think:</b> <code>explode</code> is cutting a chocolate
+      bar along the lines into squares. <code>implode</code> is sticking the
+      squares back together with glue in between.</div>
+<pre><code>print_r(explode(" ", "I like cats"));          // I, like, cats
+echo implode(" and ", array("Rana","Sara"));   // Rana and Sara</code></pre>
+    <p class="hint">The separator always comes <b>first</b> in both. That is
+      the only part people get backwards.</p>
+  </div>
+
+  <h2>The whole list, on one screen</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>In one sentence</th><th>Hands back</th></tr>
+    <tr><td><code>count($a)</code></td><td>how many</td><td>a number</td></tr>
+    <tr><td><code>array_sum($a)</code></td><td>add them all up</td><td>the total</td></tr>
+    <tr><td><code>max($a)</code> / <code>min($a)</code></td><td>biggest / smallest</td><td>the value</td></tr>
+    <tr><td><code>is_array($a)</code></td><td>is it a box?</td><td>true / false</td></tr>
+    <tr><td><code>in_array($v,$a)</code></td><td>is this <b>value</b> inside?</td><td>true / false</td></tr>
+    <tr><td><code>array_key_exists($k,$a)</code></td><td>is there a slot with this <b>label</b>?</td><td>true / false</td></tr>
+    <tr><td><code>$a[] = $v</code></td><td>drop into the next free slot</td><td>—</td></tr>
+    <tr><td><code>array_push($a,$v)</code></td><td>add on the end</td><td>the <b>new count</b></td></tr>
+    <tr><td><code>array_pop($a)</code></td><td>take off the end</td><td>the <b>value</b> removed</td></tr>
+    <tr><td><code>array_unshift($a,$v)</code></td><td>add at the front</td><td>the new count</td></tr>
+    <tr><td><code>array_shift($a)</code></td><td>take from the front</td><td>the value removed</td></tr>
+    <tr><td><code>unset($a[1])</code></td><td>delete slot 1, <b>leaving a hole</b></td><td>—</td></tr>
+    <tr><td><code>array_values($a)</code></td><td>renumber the slots 0,1,2…</td><td>a new array</td></tr>
+    <tr><td><code>array_merge($a,$b)</code></td><td>tip two boxes into one</td><td>a new array</td></tr>
+    <tr><td><code>sort($a)</code></td><td>smallest first — <b>labels lost</b></td><td>true</td></tr>
+    <tr><td><code>rsort($a)</code></td><td>biggest first — labels lost</td><td>true</td></tr>
+    <tr><td><code>asort($a)</code></td><td>by value, <b>labels kept</b></td><td>true</td></tr>
+    <tr><td><code>ksort($a)</code></td><td>by label</td><td>true</td></tr>
+    <tr><td><code>array_slice($a,0,2)</code></td><td>take a few out</td><td>a new array</td></tr>
+    <tr><td><code>array_reverse($a)</code></td><td>back to front</td><td>a new array</td></tr>
+    <tr><td><code>explode(" ",$s)</code></td><td>string ➜ array</td><td>an array</td></tr>
+    <tr><td><code>implode(" ",$a)</code></td><td>array ➜ string</td><td>a string</td></tr>
+  </table></div>
+
+  <h2>Little exercises, one per idea</h2>
+  <p>Each of these is five minutes. Do them in the order they are written.</p>
+
+  <div class="q">
+    <span class="n">A1 · count and array_sum</span>
+    <h3>Your week's pocket money</h3>
+    <p>An array of what you got each day: <code>3, 5, 0, 2, 10, 4, 1</code>.
+      Print how many days, the total, and the average.</p>
+    <p class="hint">The average is two functions divided by each other. No loop.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A2 · max and min</span>
+    <h3>Tallest and shortest</h3>
+    <p>An array of five heights. Print the tallest, the shortest, and the
+      difference between them.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A3 · in_array</span>
+    <h3>The shopping list</h3>
+    <p>A list of five items. Ask for one item and say <code>on the list</code>
+      or <code>not on the list</code>.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A4 · array_key_exists</span>
+    <h3>The coat pegs</h3>
+    <p>An associative array of five names ➜ peg numbers. Say whether there is a
+      peg for "Lina", and <b>also</b> try it with <code>in_array</code> and
+      write down why the two answers are different.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A5 · push, pop, shift, unshift</span>
+    <h3>The queue</h3>
+    <p>Start with three names. Add one to the back, add one to the front, serve
+      the person at the front, then print who is left and how many.</p>
+    <p class="hint">Print what <code>array_push</code> and
+      <code>array_pop</code> each hand back. They are not the same kind of
+      thing.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A6 · unset and array_values</span>
+    <h3>Somebody leaves</h3>
+    <p>Four names. <code>unset</code> the second one, then
+      <code>print_r</code>. Write down the slot numbers you see. Then
+      <code>array_values</code> it and print again.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A7 · the three sorts</span>
+    <h3>The scoreboard</h3>
+    <p><code>array("Rana"=&gt;7, "Sara"=&gt;10, "Lina"=&gt;4)</code>. Print it
+      after <code>sort</code>, after <code>asort</code> and after
+      <code>ksort</code>. Write one line under each saying what happened to
+      the names.</p>
+    <p class="hint">One of the three destroys them. Know which before the exam.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A8 · explode and implode</span>
+    <h3>There and back</h3>
+    <p>Take <code>"cat,dog,fish"</code>, explode it, print how many animals,
+      then implode it back with <code>" &amp; "</code> between them.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A9 · slice and reverse</span>
+    <h3>The deck of cards</h3>
+    <p><code>array("A","K","Q","J","10")</code>. Print the first two, the last
+      two, and the whole thing backwards.</p>
+  </div>
+
+  <div class="q">
+    <span class="n">A10 · all of it together</span>
+    <h3>The class scoreboard</h3>
+    <p>Six students with their marks in an associative array. Print the
+      scoreboard in score order with names, the class total, the average, the
+      top mark, and whether a student called "Nour" is in the class.</p>
+    <p class="hint">Six of the functions above, in one page. If you can write
+      this without looking, you are ready for the array question.</p>
+  </div>
+</section>
+
 <!-- ============ SOLVED ============ -->
 <section class="panel" id="v-solved">
   <h1>Solved, with reasons</h1>
@@ -1371,10 +1740,124 @@ echo f($c)." ".count($c);</code></pre>
   </div>
 </section>
 
+<!-- ============ MOCK ============ -->
+<section class="panel" id="v-mock">
+  <h1>Mock exam</h1>
+  <p class="lede">Twelve multiple choice, eight true or false, and two coding
+    problems. Click an answer and it tells you straight away why.</p>
+
+  <div class="warn">
+    <p><b>These questions are mine</b>, written to cover Lesson 4 and Lesson 5.
+      They are <b>not</b> a past paper. Every answer was checked by running it
+      on PHP 8.2.</p>
+  </div>
+
+  <h2>Part 1 — Multiple choice</h2>
+  <div id="mcq"></div>
+
+  <h2>Part 2 — True or false</h2>
+  <div id="tf"></div>
+
+  <h2>Part 3 — Write the code</h2>
+
+  <div class="q">
+    <span class="n">Coding 1 — functions</span>
+    <h3>A grade function, used four times</h3>
+    <p>Write <code>letterGrade($mark)</code> returning A for 90+, B for 80+,
+      C for 70+, D for 60+ and F below. Then use it on the marks
+      <code>95, 72, 55, 83</code>, printing each mark with its letter, and
+      finally the letter for the <b>average</b> of the four.</p>
+    <details>
+      <summary>Show the model answer</summary>
+<pre><code>&lt;?php
+
+function letterGrade($mark){
+    if($mark &gt;= 90){ return "A"; }
+    else if($mark &gt;= 80){ return "B"; }
+    else if($mark &gt;= 70){ return "C"; }
+    else if($mark &gt;= 60){ return "D"; }
+    return "F";
+}
+
+$marks = array(95, 72, 55, 83);
+
+foreach($marks as $mark){
+    echo $mark." = ".letterGrade($mark);
+}
+
+$average = array_sum($marks) / count($marks);
+echo "Average ".$average." = ".letterGrade($average);</code></pre>
+<pre class="out"><code>95 = A
+72 = C
+55 = F
+83 = B
+Average 76.25 = C</code></pre>
+      <p><b>The point of the question is the last line.</b> The same function
+        grades a single mark and grades an average, because it takes
+        <i>a number</i> — not "a student". A function named
+        <code>gradeStudent()</code> could not have been reused like that.</p>
+      <p><b>The ladder is right here</b> because the five grades are
+        alternatives: a mark gets exactly one of them.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Coding 2 — arrays</span>
+    <h3>The class scoreboard</h3>
+    <p><code>array("Rana"=&gt;7, "Sara"=&gt;10, "Lina"=&gt;4, "Nour"=&gt;9)</code></p>
+    <p>Print every name with its score, the total, the average, the top score,
+      the <b>name</b> of whoever got it, and how many scored 7 or more.</p>
+    <details class="arr">
+      <summary>Show the model answer</summary>
+<pre><code>&lt;?php
+
+$scores = array("Rana"=&gt;7, "Sara"=&gt;10, "Lina"=&gt;4, "Nour"=&gt;9);
+
+if(count($scores) == 0){
+    echo "Nobody in the class.";
+} else {
+
+    $topName = "";
+    $topScore = 0;
+    $sevenPlus = 0;
+
+    foreach($scores as $name =&gt; $score){
+        echo $name." : ".$score;
+        if($score &gt; $topScore){
+            $topScore = $score;
+            $topName = $name;
+        }
+        if($score &gt;= 7){ $sevenPlus++; }
+    }
+
+    echo "Total : ".array_sum($scores);
+    echo "Average : ".round(array_sum($scores)/count($scores), 2);
+    echo "Top score : ".max($scores);
+    echo "Top student : ".$topName;
+    echo "Seven or more : ".$sevenPlus;
+}</code></pre>
+<pre class="out"><code>Rana : 7
+Sara : 10
+Lina : 4
+Nour : 9
+Total : 30        Average : 7.5     Top score : 10
+Top student : Sara    Seven or more : 3</code></pre>
+      <p><b><code>max($scores)</code> gives you 10 but cannot tell you it was
+        Sara.</b> That is why the loop keeps <code>$topName</code> alongside.
+        Any question that asks <i>who</i> rather than <i>what</i> needs this.</p>
+      <p><b><code>foreach</code>, not <code>for</code></b> — the slots are
+        labelled with names, so there is no 0, 1, 2 to count through.</p>
+      <p><b>The <code>count() == 0</code> guard goes first.</b> An empty array
+        would divide by zero on the average.</p>
+    </details>
+  </div>
+</section>
+
 <footer>
   Built from the MIT320 Lesson 4 and Lesson 5 slides. Every code example was run
   on PHP 8.2 before being written down. Where a slide and the interpreter
-  disagree, both are shown and the disagreement is flagged.
+  disagree, both are shown and the disagreement is flagged. The mock exam
+  questions are written to cover these two lessons; they are not a past paper.
 </footer>
 
 </main>
@@ -1382,7 +1865,144 @@ echo f($c)." ".count($c);</code></pre>
 
 <script>
 (function(){
-  var VIEWS = ["start","why-functions","functions","why-arrays","arrays","solved","practice"];
+  var VIEWS = ["start","why-functions","functions","why-arrays","arrays",
+               "arrayfuncs","solved","practice","mock"];
+
+  /* ---------- mock exam ---------- */
+  var MCQ = [
+   {q:'What does <code>count(array("a","b","c"))</code> return?',
+    o:["2","3","4","true"],a:1,
+    w:'Three things in the box. Counting starts at <b>1</b> — but the slots are numbered 0, 1 and 2.'},
+   {q:'What does <code>array_sum(array(5,10,2))</code> return?',
+    o:["3","17","array(17)","52"],a:1,
+    w:'It adds the values together: 5 + 10 + 2 = <b>17</b>. <code>count</code> would have said 3.'},
+   {q:'After <code>$a = array(3,1,2); sort($a);</code> what is <code>$a[0]</code>?',
+    o:["3","1","2","true"],a:1,
+    w:'<code>sort</code> puts them smallest first, so slot 0 holds <b>1</b>.'},
+   {q:'In <code>$a = array("x","y");</code> what is <code>$a[0]</code>?',
+    o:['"y"','"x"','1','NULL'],a:1,
+    w:'Slots are numbered from <b>0</b>, so the first thing is <code>$a[0]</code>. This is the most common slip there is.'},
+   {q:'Which loop can walk an array whose keys are names, not numbers?',
+    o:["for only","foreach only","while only","any of them"],a:1,
+    w:'<code>foreach</code>. A <code>for</code> loop counts 0, 1, 2 — and with name keys there is nothing to count.'},
+   {q:'<code>$a = array("p"=>1,"q"=>2);</code> What does <code>in_array("p", $a)</code> return?',
+    o:["true","false","1","an error"],a:1,
+    w:'<b>false.</b> <code>in_array</code> looks at the <b>values</b> (1 and 2). "p" is a <b>key</b>, so the right function is <code>array_key_exists</code>.'},
+   {q:'What does <code>array_pop(array(1,2,3))</code> hand back?',
+    o:["the new count, 2","the value 3","true","array(1,2)"],a:1,
+    w:'<code>array_pop</code> hands back the <b>value it removed</b> — 3. <code>array_push</code> is the one that hands back a count.'},
+   {q:'What does <code>implode("+", array(1,2))</code> return?',
+    o:["array(1,2)",'"1+2"',"3",'"12"'],a:1,
+    w:'<code>implode</code> glues an array into a string with the glue between the pieces. Array ➜ string.'},
+   {q:'Given <code>function f($x = 5){ return $x * 2; }</code> what does <code>f()</code> return?',
+    o:["0","10","an error — no argument","5"],a:1,
+    w:'<code>$x = 5</code> is a <b>default value</b>, so calling it with nothing uses 5, and 5 × 2 = <b>10</b>.'},
+   {q:'Given <code>function g(&$n){ $n++; }</code> and <code>$v = 7; g($v);</code> what is <code>$v</code>?',
+    o:["7","8","NULL","an error — nothing returned"],a:1,
+    w:'The <code>&</code> means <b>by reference</b> — the function changed the real variable. No <code>return</code> needed.'},
+   {q:'A variable made inside a function, after that function ends, is:',
+    o:["still usable outside","gone — it was local","automatically global","copied to $_POST"],a:1,
+    w:'Gone. Function variables live in their own space. <code>global</code> inside the function is what joins it to an outside variable.'},
+   {q:'What does <code>count(array())</code> return?',
+    o:["NULL","0","1","an error"],a:1,
+    w:'<b>0</b>. An empty box has nothing in it. <code>array_sum(array())</code> is also safe and gives 0 — but <code>max(array())</code> is an error.'}
+  ];
+
+  var TF = [
+   {q:'The first thing in an array is <code>$a[1]</code>.',a:false,
+    w:'FALSE. It is <code>$a[0]</code>. Slots are numbered from zero.'},
+   {q:'<code>count()</code> on three items returns 3, even though the last slot is numbered 2.',a:true,
+    w:'TRUE. Counting starts at one, numbering starts at zero. Both are right at the same time.'},
+   {q:'<code>foreach</code> works on indexed arrays as well as associative ones.',a:true,
+    w:'TRUE. On an indexed array the keys just come out as 0, 1, 2. Every PHP array is keys and values underneath.'},
+   {q:'After <code>unset($a[0])</code> the remaining slots renumber themselves.',a:false,
+    w:'FALSE. It leaves a <b>hole</b> — you are left with slots 1 and 2 and no 0. <code>array_values()</code> is what renumbers.'},
+   {q:'<code>array_sum()</code> on an empty array causes an error.',a:false,
+    w:'FALSE. It returns <b>0</b>, safely. It is <code>max()</code> on an empty array, and dividing by <code>count()</code>, that break.'},
+   {q:'A function given a plain variable can change that variable.',a:false,
+    w:'FALSE — not by default. It gets a <b>copy</b>. It can only change the real one if the parameter was written with <code>&</code>.'},
+   {q:'<code>max()</code> can take a whole array as its only argument.',a:true,
+    w:'TRUE. <code>max(array(4,9,2))</code> gives 9. It also takes loose numbers: <code>max(4,9,2)</code>.'},
+   {q:'<code>sort()</code> on an associative array keeps each name with its value.',a:false,
+    w:'FALSE. <code>sort()</code> throws the names away and renumbers 0, 1, 2. <b><code>asort()</code></b> is the one that keeps them.'}
+  ];
+
+  var mockState = {};
+
+  function renderMCQ(){
+    var html = "";
+    MCQ.forEach(function(item, i){
+      html += '<div class="q"><span class="n">Question ' + (i+1) + '</span>' +
+              '<p>' + item.q + '</p>';
+      item.o.forEach(function(opt, j){
+        html += '<button class="opt" type="button" data-s="m" data-i="' + i + '" data-j="' + j + '">' +
+                '<span class="k">' + "abcd"[j] + ')</span>' + opt + '</button>';
+      });
+      html += '<div class="why" id="why-m-' + i + '" hidden></div></div>';
+    });
+    document.getElementById("mcq").innerHTML = html;
+  }
+
+  function renderTF(){
+    var html = "";
+    TF.forEach(function(item, i){
+      html += '<div class="q"><span class="n">Question ' + (i+1) + '</span>' +
+              '<p>' + item.q + '</p><div class="tfrow">' +
+              '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="1">TRUE</button>' +
+              '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="0">FALSE</button>' +
+              '</div><div class="why" id="why-t-' + i + '" hidden></div></div>';
+    });
+    document.getElementById("tf").innerHTML = html;
+  }
+
+  /* FALSE is a real answer, so answered-ness is tracked by key presence,
+     never by whether the stored value is truthy. */
+  function answerMock(sec, i, j){
+    var key = sec + i;
+    if (Object.prototype.hasOwnProperty.call(mockState, key)) return;
+
+    var correct = (sec === "m") ? MCQ[i].a : (TF[i].a ? 1 : 0);
+    mockState[key] = (j === correct);
+
+    var buttons = document.querySelectorAll('[data-s="' + sec + '"][data-i="' + i + '"]');
+    Array.prototype.forEach.call(buttons, function(b){
+      var bj = parseInt(b.dataset.j, 10);
+      b.disabled = true;
+      if (bj === correct) b.classList.add("right");
+      else if (bj === j) b.classList.add("wrong");
+    });
+
+    var why = document.getElementById("why-" + sec + "-" + i);
+    why.innerHTML = (sec === "m") ? MCQ[i].w : TF[i].w;
+    why.hidden = false;
+    updateScore();
+  }
+
+  function updateScore(){
+    var done = 0, right = 0;
+    Object.keys(mockState).forEach(function(k){ done++; if (mockState[k]) right++; });
+    document.getElementById("sc").innerHTML =
+      "<b>" + right + "</b> right of " + done + " answered &nbsp;·&nbsp; " +
+      (MCQ.length + TF.length - done) + " left";
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button.opt") : null;
+    if (!b || b.disabled) return;
+    answerMock(b.dataset.s, parseInt(b.dataset.i, 10), parseInt(b.dataset.j, 10));
+  });
+
+  renderMCQ();
+  renderTF();
+  var bar = document.createElement("div");
+  bar.className = "scorebar";
+  bar.innerHTML = '<span id="sc"></span><button type="button" id="resetbtn">Start again</button>';
+  document.getElementById("v-mock").appendChild(bar);
+  updateScore();
+  document.getElementById("resetbtn").addEventListener("click", function(){
+    mockState = {}; renderMCQ(); renderTF(); updateScore(); window.scrollTo(0,0);
+  });
+
   var links = Array.prototype.slice.call(document.querySelectorAll(".rail a[data-v]"));
 
   function show(name){
