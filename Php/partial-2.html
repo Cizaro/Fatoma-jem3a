@@ -409,90 +409,231 @@ array_values($h)
 <!-- ============================ CHEAT SHEET ============================ -->
 <section class="panel" id="v-cheatsheet">
   <h1>Cheat sheet</h1>
-  <p class="lede">Every function his announcement names, with what it really
-    returns on PHP 8.2. The <span style="color:var(--trap);font-weight:600">amber</span>
-    rows are the ones that catch people.</p>
+  <p class="lede">Every function his announcement names. Middle column is what
+    it is <i>for</i>, in plain words. Right column is what PHP 8.2 actually
+    hands back — all checked by running it. The
+    <span style="color:var(--trap);font-weight:600">amber</span> rows are the
+    ones that catch people.</p>
+
+  <h2>Functions you write yourself</h2>
+  <p>He finds this the hard part, so it goes first. A function is a
+    <b>recipe card</b>: write the steps once, give the card a name, then just
+    say the name whenever you want it done.</p>
+
+  <div class="tablewrap"><table>
+    <tr><th>Written like this</th><th>What it means</th><th>Example</th></tr>
+    <tr>
+      <td><code>function sayHi(){ }</code></td>
+      <td><b>Making</b> the card. <code>function</code>, a name, brackets, then the steps in <code>{ }</code>.</td>
+      <td class="r">—</td></tr>
+    <tr>
+      <td><code>sayHi();</code></td>
+      <td><b>Using</b> the card. Say its name with brackets and it runs.</td>
+      <td class="r">"Hi"</td></tr>
+    <tr>
+      <td><code>function greet($name)</code></td>
+      <td>A <b>parameter</b> — a blank on the card you fill in when you use it.</td>
+      <td class="r"><code>greet("Rana")</code> ➜ "Hello Rana"</td></tr>
+    <tr>
+      <td><code>function add($a, $b)</code></td>
+      <td>Two blanks. Fill them in the <b>same order</b> you wrote them.</td>
+      <td class="r"><code>add(3,4)</code> ➜ 7</td></tr>
+    <tr>
+      <td><code>function hello($name = "guest")</code></td>
+      <td>A <b>default</b>. If nobody fills the blank, it uses this.</td>
+      <td class="r"><code>hello()</code> ➜ "Hello guest"</td></tr>
+    <tr>
+      <td><code>return $x;</code></td>
+      <td><b>Hand the answer back</b> to whoever called. The function stops here.</td>
+      <td class="r">the value</td></tr>
+    <tr style="background:var(--trap-soft)">
+      <td>a function with no <code>return</code></td>
+      <td>It still runs — it just hands back <b>nothing</b>.</td>
+      <td class="r">NULL</td></tr>
+    <tr style="background:var(--trap-soft)">
+      <td><code>return "a"; return "b";</code></td>
+      <td><code>return</code> <b>leaves immediately</b>. The second line can never run.</td>
+      <td class="r">"a"</td></tr>
+    <tr>
+      <td><code>function f($n)</code></td>
+      <td><b>By value</b> — the function gets a <b>photocopy</b>. Your variable is safe.</td>
+      <td class="r">original unchanged</td></tr>
+    <tr style="background:var(--trap-soft)">
+      <td><code>function f(&amp;$n)</code></td>
+      <td><b>By reference</b> — it gets the <b>real thing</b> and can change it. That's all the <code>&amp;</code> does.</td>
+      <td class="r">original <b>changed</b></td></tr>
+    <tr>
+      <td><code>$x</code> made inside a function</td>
+      <td><b>Scope.</b> It lives and dies inside. Outside, it never existed.</td>
+      <td class="r">gone</td></tr>
+    <tr>
+      <td><code>global $counter;</code></td>
+      <td>"The <code>$counter</code> in here is the <b>same one</b> as out there."</td>
+      <td class="r">10 ➜ 15</td></tr>
+    <tr>
+      <td><code>function f(int $n): int</code></td>
+      <td><b>Type declaration.</b> "Only whole numbers in, whole number out."</td>
+      <td class="r"><code>f(4)</code> ➜ 8</td></tr>
+    <tr style="background:var(--trap-soft)">
+      <td><code>f("abc")</code> on <code>int $n</code></td>
+      <td>Text with no number in it <b>cannot</b> become an int.</td>
+      <td class="r">TypeError</td></tr>
+  </table></div>
+
+  <div class="trap">
+    <p><b>The two that get mixed up every single time.</b></p>
+    <p><b><code>echo</code> puts it on the screen. <code>return</code> hands it
+      back.</b> A function that <code>echo</code>s can only ever print. A
+      function that <code>return</code>s can be joined onto other text, stored
+      in a variable, or fed into another function.</p>
+<pre class="out"><code>function a(){ echo "Hi"; }      a() . " Rana"   ->  prints "Hi", then " Rana"
+function b(){ return "Hi"; }    b() . " Rana"   ->  "Hi Rana"</code></pre>
+    <p>In an exam, <b>write <code>return</code></b> unless the question says
+      "display".</p>
+  </div>
 
   <h2>String — length and searching</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>strlen("Hello World")</code></td><td class="r">int(11)</td></tr>
-    <tr><td><code>strpos("Hello World","World")</code></td><td class="r">int(6)</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","Hello")</code></td><td class="r">int(0) — found at the start</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","zzz")</code></td><td class="r">bool(false) — use <code>===</code></td></tr>
-    <tr><td><code>str_contains($t,"World")</code></td><td class="r">bool(true)</td></tr>
-    <tr><td><code>str_starts_with($t,"Hel")</code></td><td class="r">bool(true)</td></tr>
-    <tr><td><code>str_ends_with($t,"ld")</code></td><td class="r">bool(true)</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>strlen("Hello World")</code></td>
+      <td><b>Counts the letters.</b> Spaces count too.</td><td class="r">int(11)</td></tr>
+    <tr><td><code>strpos("Hello World","World")</code></td>
+      <td><b>Where does it start?</b> Which numbered box the word begins in.</td><td class="r">int(6)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","Hello")</code></td>
+      <td>Found right at the <b>front</b>, and the front is box <b>zero</b>.</td><td class="r">int(0)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>strpos("Hello World","zzz")</code></td>
+      <td><b>Not in there at all.</b> Test for this with <code>===</code>, never <code>==</code>.</td><td class="r">bool(false)</td></tr>
+    <tr><td><code>str_contains($t,"World")</code></td>
+      <td><b>Is this word in there — yes or no?</b> You don't care where.</td><td class="r">bool(true)</td></tr>
+    <tr><td><code>str_starts_with($t,"Hel")</code></td>
+      <td><b>Does it begin with this?</b> Like checking a name starts with "A".</td><td class="r">bool(true)</td></tr>
+    <tr><td><code>str_ends_with($t,"ld")</code></td>
+      <td><b>Does it finish with this?</b> Like checking a file ends ".pdf".</td><td class="r">bool(true)</td></tr>
   </table></div>
 
   <h2>String — cutting and trimming</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>substr("Hello World",0,5)</code></td><td class="r">"Hello"</td></tr>
-    <tr><td><code>substr("Hello World",6)</code></td><td class="r">"World"</td></tr>
-    <tr><td><code>substr("Hello World",-5)</code></td><td class="r">"World" — from the end</td></tr>
-    <tr><td><code>trim("   hi   ")</code></td><td class="r">"hi" — both ends</td></tr>
-    <tr><td><code>ltrim("   hi   ")</code></td><td class="r">"hi   " — Left only</td></tr>
-    <tr><td><code>rtrim("   hi   ")</code></td><td class="r">"   hi" — Right only</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>substr("Hello World",0,5)</code></td>
+      <td><b>Cut a piece out.</b> Start at box 0, take 5 letters.</td><td class="r">"Hello"</td></tr>
+    <tr><td><code>substr("Hello World",6)</code></td>
+      <td>Start at box 6 and <b>take everything left</b>.</td><td class="r">"World"</td></tr>
+    <tr><td><code>substr("Hello World",-5)</code></td>
+      <td>A minus means <b>count back from the end</b>. Last 5 letters.</td><td class="r">"World"</td></tr>
+    <tr><td><code>trim("   hi   ")</code></td>
+      <td><b>Shave the spaces off both ends.</b> Tidying what someone typed.</td><td class="r">"hi"</td></tr>
+    <tr><td><code>ltrim("   hi   ")</code></td>
+      <td><b>L</b>eft end only.</td><td class="r">"hi   "</td></tr>
+    <tr><td><code>rtrim("   hi   ")</code></td>
+      <td><b>R</b>ight end only.</td><td class="r">"   hi"</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>trim("  a  b  ")</code></td>
+      <td>Only the <b>ends</b>. A gap in the middle survives.</td><td class="r">"a  b"</td></tr>
   </table></div>
 
-  <h2>String — case</h2>
+  <h2>String — capital letters</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>strtolower("Hello World")</code></td><td class="r">"hello world"</td></tr>
-    <tr><td><code>strtoupper("hello world")</code></td><td class="r">"HELLO WORLD"</td></tr>
-    <tr><td><code>ucfirst("hello world")</code></td><td class="r">"Hello world" — first letter only</td></tr>
-    <tr><td><code>ucwords("hello world")</code></td><td class="r">"Hello World" — every word</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>ucfirst("HELLO")</code></td><td class="r">"HELLO" — it never lowercases</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>ucwords("al-helou")</code></td><td class="r">"Al-helou" — splits on spaces, not hyphens</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>strtolower("Hello World")</code></td>
+      <td><b>Everything small.</b> Good before comparing two things.</td><td class="r">"hello world"</td></tr>
+    <tr><td><code>strtoupper("hello world")</code></td>
+      <td><b>Everything SHOUTING.</b></td><td class="r">"HELLO WORLD"</td></tr>
+    <tr><td><code>ucfirst("hello world")</code></td>
+      <td><b>U</b>pper-<b>c</b>ase the <b>first</b> letter. Like starting a sentence.</td><td class="r">"Hello world"</td></tr>
+    <tr><td><code>ucwords("hello world")</code></td>
+      <td><b>U</b>pper-<b>c</b>ase every <b>word</b>. Like writing a name properly.</td><td class="r">"Hello World"</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ucfirst("HELLO")</code></td>
+      <td>It only ever makes letters <b>bigger</b>, never smaller. Use <code>strtolower</code> first.</td><td class="r">"HELLO"</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ucwords("al-helou")</code></td>
+      <td>It splits on <b>spaces</b>, so a hyphen doesn't start a new word.</td><td class="r">"Al-helou"</td></tr>
   </table></div>
 
-  <h2>String — splitting, joining, escaping</h2>
+  <h2>String — splitting, joining, making safe</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>explode(",", "a,b,c")</code></td><td class="r">["a","b","c"] — string ➜ array</td></tr>
-    <tr><td><code>implode("-", ["a","b"])</code></td><td class="r">"a-b" — array ➜ string</td></tr>
-    <tr><td><code>str_split("Hello", 2)</code></td><td class="r">["He","ll","o"]</td></tr>
-    <tr><td><code>str_split("Hello")</code></td><td class="r">["H","e","l","l","o"]</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "a&nbsp;&nbsp;b")</code></td><td class="r">["a","","b"] — count 3</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "")</code></td><td class="r">[""] — count 1, not 0</td></tr>
-    <tr><td><code>htmlspecialchars("Tom &amp; Jerry")</code></td><td class="r">"Tom &amp;amp; Jerry"</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>explode(",", "a,b,c")</code></td>
+      <td><b>Chop a string into a list</b>, cutting at every comma. <b>String ➜ array.</b></td><td class="r">["a","b","c"]</td></tr>
+    <tr><td><code>implode("-", ["a","b"])</code></td>
+      <td><b>Glue a list back into one string</b>, with this in between. <b>Array ➜ string.</b></td><td class="r">"a-b"</td></tr>
+    <tr><td><code>str_split("Hello", 2)</code></td>
+      <td>Chop into <b>equal chunks</b> of this size.</td><td class="r">["He","ll","o"]</td></tr>
+    <tr><td><code>str_split("Hello")</code></td>
+      <td>No size given, so <b>one letter each</b>.</td><td class="r">["H","e","l","l","o"]</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "a&nbsp;&nbsp;b")</code></td>
+      <td>Two spaces means an <b>empty piece in the middle</b>.</td><td class="r">["a","","b"] — count 3</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>explode(" ", "")</code></td>
+      <td>Nothing to chop still gives you a list of <b>one empty thing</b>.</td><td class="r">[""] — count 1, not 0</td></tr>
+    <tr><td><code>htmlspecialchars($x)</code></td>
+      <td><b>Defuses</b> typed-in text so <code>&lt;script&gt;</code> shows as letters instead of running.</td><td class="r">"Tom &amp;amp; Jerry"</td></tr>
   </table></div>
 
   <h2>Math</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>abs(-15.5)</code></td><td class="r">float(15.5)</td></tr>
-    <tr><td><code>abs(-7)</code></td><td class="r">int(7) — an int stays an int</td></tr>
-    <tr><td><code>pow(2, 3)</code></td><td class="r">int(8)</td></tr>
-    <tr><td><code>sqrt(64)</code></td><td class="r">float(8) — a float, not an int</td></tr>
-    <tr><td><code>fmod(5.7, 1.3)</code></td><td class="r">float(0.5) — remainder, decimals allowed</td></tr>
-    <tr><td><code>10 % 3</code></td><td class="r">int(1) — whole numbers only</td></tr>
-    <tr><td><code>round(3.14159, 2)</code></td><td class="r">float(3.14)</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>round(2.5)</code></td><td class="r">float(3) — half rounds away from zero</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>ceil(-4.2)</code></td><td class="r">float(-4)</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>floor(-4.8)</code></td><td class="r">float(-5)</td></tr>
-    <tr><td><code>min(2, 8, -4, 10)</code></td><td class="r">int(-4) — loose numbers</td></tr>
-    <tr><td><code>max([10, 45, 23])</code></td><td class="r">int(45) — or an array</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>abs(-15.5)</code></td>
+      <td><b>Drop the minus sign.</b> How far from zero, ignoring direction.</td><td class="r">float(15.5)</td></tr>
+    <tr><td><code>abs(-7)</code></td>
+      <td>A whole number in, a <b>whole number out</b>.</td><td class="r">int(7)</td></tr>
+    <tr><td><code>pow(2, 3)</code></td>
+      <td><b>2 times itself 3 times.</b> 2 × 2 × 2.</td><td class="r">int(8)</td></tr>
+    <tr><td><code>sqrt(64)</code></td>
+      <td><b>What times itself makes 64?</b></td><td class="r">float(8) — a float!</td></tr>
+    <tr><td><code>fmod(5.7, 1.3)</code></td>
+      <td><b>What's left over</b> after dividing. Decimals allowed.</td><td class="r">float(0.5)</td></tr>
+    <tr><td><code>10 % 3</code></td>
+      <td>Left over, but <b>whole numbers only</b>. Great for odd/even.</td><td class="r">int(1)</td></tr>
+    <tr><td><code>round(3.14159, 2)</code></td>
+      <td><b>Nearest</b>, keeping this many decimals. For money and averages.</td><td class="r">float(3.14)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>round(2.5)</code></td>
+      <td>An exact half goes <b>away from zero</b>, so up.</td><td class="r">float(3)</td></tr>
+    <tr><td><code>ceil(4.2)</code></td>
+      <td><b>Always up.</b> "How many buses do I need?" — 4.2 means 5.</td><td class="r">float(5)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>ceil(-4.2)</code></td>
+      <td>Up means <b>up the number line</b>, and −4 is above −4.2.</td><td class="r">float(-4)</td></tr>
+    <tr><td><code>floor(4.8)</code></td>
+      <td><b>Always down.</b> "How many whole boxes can I fill?"</td><td class="r">float(4)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>floor(-4.8)</code></td>
+      <td>Down means <b>down the number line</b>, so −5.</td><td class="r">float(-5)</td></tr>
+    <tr><td><code>min(2, 8, -4, 10)</code></td>
+      <td><b>The smallest.</b></td><td class="r">int(-4)</td></tr>
+    <tr><td><code>max([10, 45, 23])</code></td>
+      <td><b>The biggest.</b> Takes loose numbers <b>or</b> one array.</td><td class="r">int(45)</td></tr>
   </table></div>
 
   <h2>Array</h2>
   <div class="tablewrap"><table>
-    <tr><th>Call</th><th>Returns</th></tr>
-    <tr><td><code>count([25,75,80])</code></td><td class="r">int(3)</td></tr>
-    <tr><td><code>array_sum([25,75,80])</code></td><td class="r">int(180)</td></tr>
-    <tr><td><code>array_sum([])</code></td><td class="r">int(0) — safe on empty</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>in_array(80, $a)</code></td><td class="r">searches <b>values</b></td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>array_key_exists("n", $a)</code></td><td class="r">searches <b>keys</b></td></tr>
-    <tr><td><code>sort([30,10,20])</code></td><td class="r">[10,20,30] — low to high</td></tr>
-    <tr><td><code>rsort([30,10,20])</code></td><td class="r">[30,20,10] — reverse</td></tr>
-    <tr><td><code>asort($a)</code></td><td class="r">by value, <b>keys kept</b></td></tr>
-    <tr><td><code>ksort($a)</code></td><td class="r">by key</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>sort($assoc)</code></td><td class="r">destroys the keys — 0,1,2</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>sort($a)</code> returns</td><td class="r">bool(true) — it sorts in place</td></tr>
-    <tr><td><code>array_merge([1,2],[3,4])</code></td><td class="r">[1,2,3,4]</td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>array_push($a, 4)</code> returns</td><td class="r">the new <b>count</b></td></tr>
-    <tr style="background:var(--trap-soft)"><td><code>array_pop($a)</code> returns</td><td class="r">the <b>value</b> removed</td></tr>
+    <tr><th>Call</th><th>What it does</th><th>Gives back</th></tr>
+    <tr><td><code>count([25,75,80])</code></td>
+      <td><b>How many things are in the box?</b></td><td class="r">int(3)</td></tr>
+    <tr><td><code>array_sum([25,75,80])</code></td>
+      <td><b>Add them all up.</b> Emptying the money box and counting.</td><td class="r">int(180)</td></tr>
+    <tr><td><code>array_sum([])</code></td>
+      <td>An empty box is <b>safe</b> — no error.</td><td class="r">int(0)</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>in_array(80, $a)</code></td>
+      <td><b>Is this thing inside?</b> Looks at the <b>values</b>.</td><td class="r">bool</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_key_exists("n", $a)</code></td>
+      <td><b>Is there a slot with this label?</b> Looks at the <b>keys</b>.</td><td class="r">bool</td></tr>
+    <tr><td><code>sort([30,10,20])</code></td>
+      <td><b>Line up smallest first.</b> Changes the box itself.</td><td class="r">[10,20,30]</td></tr>
+    <tr><td><code>rsort([30,10,20])</code></td>
+      <td>Same line, <b>turned round</b>. Biggest first.</td><td class="r">[30,20,10]</td></tr>
+    <tr><td><code>asort($a)</code></td>
+      <td>Sort a <b>scoreboard</b> by score, with each name still attached.</td><td class="r">keys kept</td></tr>
+    <tr><td><code>ksort($a)</code></td>
+      <td>Sort by the <b>label</b> instead. Alphabetical register.</td><td class="r">keys sorted</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>sort($assoc)</code></td>
+      <td><b>Throws the names in the bin</b> and renumbers 0,1,2.</td><td class="r">keys lost</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>sort($a)</code> returns</td>
+      <td>It sorts <b>in place</b>, so don't write <code>$x = sort($a);</code></td><td class="r">bool(true)</td></tr>
+    <tr><td><code>array_merge([1,2],[3,4])</code></td>
+      <td><b>Tip two boxes into one.</b></td><td class="r">[1,2,3,4]</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_push($a, 4)</code></td>
+      <td>Put one on the <b>end</b> — and hand back <b>how many there are now</b>.</td><td class="r">the new count</td></tr>
+    <tr style="background:var(--trap-soft)"><td><code>array_pop($a)</code></td>
+      <td>Take the <b>last</b> one off — and hand back <b>the thing itself</b>.</td><td class="r">the value</td></tr>
+    <tr><td><code>unset($a[1])</code></td>
+      <td>Delete slot 1, <b>leaving the gap behind</b>.</td><td class="r">—</td></tr>
+    <tr><td><code>array_values($a)</code></td>
+      <td><b>Close the gaps</b> — renumber 0, 1, 2 again.</td><td class="r">a new array</td></tr>
   </table></div>
 
   <h2>The ten that catch everyone</h2>
@@ -506,7 +647,7 @@ array_values($h)
     <li><code>sort()</code> on an associative array <b>throws the keys away</b>.</li>
     <li><code>array_push</code> gives back a count, <code>array_pop</code> gives back a value.</li>
     <li><code>unset()</code> leaves a <b>hole</b> in the numbering.</li>
-    <li><code>in_array</code> looks at values; <code>array_key_exists</code> at keys.</li>
+    <li><code>echo</code> prints; <code>return</code> hands back. Not the same.</li>
   </ol>
 </section>
 
