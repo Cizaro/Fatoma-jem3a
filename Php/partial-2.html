@@ -192,7 +192,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-si
   <div class="railsec">Practise</div>
   <nav>
     <a href="#solved" data-v="solved"><i>3</i>Solved problems</a>
-    <a href="#practice" data-v="practice"><i>4</i>Exercises</a>
+    <a href="#practice" data-v="practice"><i>4</i>Exercises &mdash; the ladder</a>
     <a href="#mock" data-v="mock"><i>5</i>Mock exam</a>
   </nav>
 
@@ -926,65 +926,531 @@ Is there a Bag? yes</code></pre>
 <!-- ============================ PRACTICE ============================ -->
 <section class="panel" id="v-practice">
   <h1>Exercises</h1>
-  <p class="lede">No answers. Write them in VS Code, run them under XAMPP, and
-    check what actually comes out against what you expected.</p>
+  <p class="lede">Two ladders. Each rung adds <b>one</b> new function to what you
+    already have, and the last rung of each is a whole exam problem. Read Part A
+    first — it is solved for you. Then climb.</p>
 
-  <h2>Strings</h2>
-  <div class="q"><span class="n">E1</span><h3>Word counter</h3>
-    <p>Take a sentence. Print how many words it has, the longest word, and the
-      sentence in Title Case.</p>
-    <p class="hint">Test it with a double space in the middle. If your count is
-      wrong, you have found the <code>explode</code> edge case.</p></div>
-  <div class="q"><span class="n">E2</span><h3>Username from an email</h3>
-    <p>Given <code>fatima.alhelou@university.edu</code>, print the part before
-      the <code>@</code>, the domain, and whether it ends in
-      <code>.edu</code>.</p>
-    <p class="hint">Three functions do all of it. Guard the case where there is
-      no <code>@</code> — with <code>===</code>.</p></div>
-  <div class="q"><span class="n">E3</span><h3>Initials and a safe greeting</h3>
-    <p>Write <code>initials($name)</code> returning <code>F.A.</code> for
-      <code>"fatima al-helou"</code>. Then print
-      <code>Welcome &lt;name&gt;</code> escaped so that a name containing
-      <code>&lt;b&gt;</code> shows as text rather than turning the page bold.</p></div>
-  <div class="q"><span class="n">E4</span><h3>CSV round trip</h3>
-    <p><code>explode</code> a comma list into an array, <code>trim</code> every
-      piece, drop any empty ones, sort them, then <code>implode</code> back with
-      <code>" | "</code>.</p>
-    <p class="hint">This is explode and implode in the same question, which is
-      exactly what Section 2 is testing.</p></div>
+  <div class="card">
+    <h3>How to use this page</h3>
+    <ul>
+      <li><b>Part A</b> is already solved. <b>Read it.</b> Do not try to do
+        anything — just follow what happens.</li>
+      <li><b>Parts B and C</b> are yours. Each has a <b>Show the answer</b>
+        you can open when you are stuck, or afterwards to mark yourself.</li>
+      <li>Go <b>in order</b>. Rung 7 assumes you did rung 6.</li>
+      <li>Every output shown was produced by running the code on PHP 8.2.</li>
+    </ul>
+  </div>
 
-  <h2>Arrays and math</h2>
-  <div class="q"><span class="n">E5</span><h3>Marks report</h3>
-    <p>An indexed array of eight marks out of 100. Print the total, the average
-      to 2 decimals, the highest, the lowest, how many passed (50+), and how
-      many were odd.</p>
-    <p class="hint">Four of those are one built-in each. Two need a loop. Know
-      which are which.</p></div>
-  <div class="q"><span class="n">E6</span><h3>Stock levels</h3>
-    <p>An associative array of product ➜ quantity. Print everything that is
-      below 5, the total stock, and answer "do we have a Mouse?" and "does any
-      item have exactly 0?"</p>
-    <p class="hint">One of those two questions is <code>array_key_exists</code>
-      and the other is <code>in_array</code>. Pick correctly.</p></div>
-  <div class="q"><span class="n">E7</span><h3>Two arrays side by side</h3>
-    <p>Arrays <code>$names</code> and <code>$scores</code>, same length. Print
-      each name with its score, then the name of the top scorer.</p>
-    <p class="hint">Reading two arrays at the same position needs a
-      <code>for</code>, not a <code>foreach</code>.</p></div>
-  <div class="q"><span class="n">E8</span><h3>Sorting, three ways</h3>
-    <p>Take <code>["Bag"=&gt;25,"Pen"=&gt;3,"Book"=&gt;12]</code> and print it
-      after <code>sort()</code>, after <code>asort()</code> and after
-      <code>ksort()</code>. Write down what happened to the keys each time.</p></div>
-  <div class="q"><span class="n">E9</span><h3>The rounding table</h3>
-    <p>For each of <code>4.2, 4.8, -4.2, -4.8, 2.5, -2.5</code> print
-      <code>ceil</code>, <code>floor</code> and <code>round</code> side by side.
-      Predict all eighteen answers first, then run it.</p></div>
-  <div class="q"><span class="n">E10</span><h3>His Exercise I, from blank</h3>
-    <p>Close the solved page and write all five tasks again from nothing. This
-      is the single highest-value hour on this site.</p></div>
+  <h2>Part A — Read these. They are solved.</h2>
+
+  <div class="q">
+    <span class="n">Read 1 · the running total</span>
+    <h3>One pattern you will use all day</h3>
+    <p>Almost every array question is this shape. Learn it once.</p>
+<pre><code>$marks = array(10, 20, 30);
+$total = 0;                     &lt;- start empty, BEFORE the loop
+
+foreach($marks as $mark){
+    $total = $total + $mark;    &lt;- add one each turn
+}
+
+echo $total;                    &lt;- read it AFTER the loop</code></pre>
+<pre class="out"><code>$total starts  0
+turn 1  0 + 10  ->  10
+turn 2  10 + 20 ->  30
+turn 3  30 + 30 ->  60
+60</code></pre>
+    <p><b>Three places, three jobs.</b> Set it up <b>before</b>. Add to it
+      <b>inside</b>. Read it <b>after</b>. Put the <code>$total = 0</code>
+      inside the loop and it resets every turn; read it inside and you print
+      three times.</p>
+    <p>A <b>counter</b> is the same thing with <code>+ 1</code> instead:
+      <code>$passed = $passed + 1;</code>, or the short way
+      <code>$passed++;</code></p>
+  </div>
+
+  <div class="q">
+    <span class="n">Read 2 · the running string</span>
+    <h3>Exactly the same, but with text</h3>
+<pre><code>$words = array("PHP", "is", "fine");
+$out = "";                      &lt;- start empty
+
+foreach($words as $word){
+    $out = $out . $word . " ";  &lt;- glue one on each turn
+}
+
+echo $out;</code></pre>
+<pre class="out"><code>$out starts  ""
+turn 1  ""        . "PHP "  ->  "PHP "
+turn 2  "PHP "    . "is "   ->  "PHP is "
+turn 3  "PHP is " . "fine " ->  "PHP is fine "
+PHP is fine </code></pre>
+    <div class="trap">
+      <p><b>This is the same pattern as Read 1.</b> Numbers use
+        <code>+</code> and start at <code>0</code>. Text uses <code>.</code>
+        and starts at <code>""</code>. That is the only difference.</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="n">Read 3 · unpacking a nested line</span>
+    <h3>Read it inside-out</h3>
+    <p>When four functions sit inside each other, start in the middle:</p>
+<pre><code>$out = $out . strtoupper(substr($word, 0, 1)) . ".";</code></pre>
+    <div class="tablewrap"><table>
+      <tr><th>Step</th><th>Code</th><th>On "fatima"</th></tr>
+      <tr><td>1</td><td><code>$word</code></td><td class="r">"fatima"</td></tr>
+      <tr><td>2</td><td><code>substr(…, 0, 1)</code></td><td class="r">"f"</td></tr>
+      <tr><td>3</td><td><code>strtoupper(…)</code></td><td class="r">"F"</td></tr>
+      <tr><td>4</td><td><code>$out . … . "."</code></td><td class="r">"F."</td></tr>
+    </table></div>
+    <p><b>You never have to write it nested.</b> This is the same thing, and it
+      is worth the same marks:</p>
+<pre><code>$firstLetter = substr($word, 0, 1);
+$capital = strtoupper($firstLetter);
+$out = $out . $capital . ".";</code></pre>
+    <p><b>Write it unnested in the exam.</b> If you get stuck halfway you can
+      see exactly where you are, and the marker can too.</p>
+  </div>
+
+  <h2>Part B — The string ladder</h2>
+  <p>Nine rungs. Start with this messy line and keep it next to you — every
+    rung uses it:</p>
+<pre><code>$raw = "   fatima AL helou   ";</code></pre>
+
+  <div class="q">
+    <span class="n">B1 · trim</span>
+    <h3>Clean the ends</h3>
+    <p>Print <code>$raw</code> between two pipes, then the trimmed version
+      between two pipes, so you can see the spaces go.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$raw = "   fatima AL helou   ";
+$clean = trim($raw);
+echo "|".$raw."|";
+echo "|".$clean."|";</code></pre>
+<pre class="out"><code>|   fatima AL helou   |
+|fatima AL helou|</code></pre>
+    <p><b>Both ends only.</b> The gaps between the words are untouched — that
+      matters later.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B2 · + strlen</span>
+    <h3>How much did trim remove?</h3>
+    <p>Print the length before and the length after, and the difference.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>echo strlen($raw);             // 21
+echo strlen($clean);           // 15
+echo strlen($raw) - strlen($clean);   // 6</code></pre>
+<pre class="out"><code>21
+15
+6</code></pre>
+    <p>Six spaces gone — three from each end. <b><code>strlen</code> counts
+      spaces</b> like any other character.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B3 · + strtolower and ucwords</span>
+    <h3>Fix the capitals</h3>
+    <p><code>"fatima AL helou"</code> should come out as
+      <code>"Fatima Al Helou"</code>. Two functions, in the right order.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$lower = strtolower($clean);
+$name  = ucwords($lower);
+echo $name;</code></pre>
+<pre class="out"><code>fatima al helou
+Fatima Al Helou</code></pre>
+    <div class="trap">
+      <p><b>The order is the whole question.</b> <code>ucwords</code> alone
+        leaves the <code>AL</code> shouting, because it only ever makes letters
+        <b>bigger</b>. Flatten everything first with
+        <code>strtolower</code>, then capitalise.</p>
+    </div>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B4 · + explode</span>
+    <h3>Cut it into words</h3>
+    <p>Turn <code>"Fatima Al Helou"</code> into an array and
+      <code>print_r</code> it.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$parts = explode(" ", $name);
+print_r($parts);</code></pre>
+<pre class="out"><code>Array ( [0] =&gt; Fatima [1] =&gt; Al [2] =&gt; Helou )</code></pre>
+    <p><b>String ➜ array.</b> The separator goes first. You now have a box of
+      three words, numbered from 0.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B5 · + count</span>
+    <h3>How many names?</h3>
+    <p>Print how many parts the name has, and say whether that is 2 or 3.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>echo count($parts);
+
+if(count($parts) == 3){ echo "three names"; }
+else { echo "not three"; }</code></pre>
+<pre class="out"><code>3
+three names</code></pre>
+    <p><b><code>count</code> on an array is <code>strlen</code> on a
+      string</b> — "how many things in here". Three parts, numbered 0, 1, 2.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B6 · + substr and a loop</span>
+    <h3>The initials</h3>
+    <p>Turn the three parts into <code>F.A.H.</code> — write it
+      <b>unnested</b>, like Read 3.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$out = "";
+
+for($i=0; $i&lt;count($parts); $i++){
+    $word = $parts[$i];
+    $firstLetter = substr($word, 0, 1);
+    $capital = strtoupper($firstLetter);
+    $out = $out . $capital . ".";
+}
+
+echo $out;</code></pre>
+<pre class="out"><code>$out = ""      -> "F."     after Fatima
+$out = "F."    -> "F.A."   after Al
+$out = "F.A."  -> "F.A.H." after Helou
+F.A.H.</code></pre>
+    <p>This is <b>Read 2</b> — a running string — with
+      <code>substr</code> and <code>strtoupper</code> choosing what to glue on.
+      <code>substr($word, 0, 1)</code> means <i>start at box 0, take 1
+      letter</i>.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B7 · + strpos</span>
+    <h3>Split an email at the @</h3>
+    <p>Take <code>"  FATIMA@Mail.com  "</code>. Tidy it, then print the part
+      before the <code>@</code>, the part after, and a masked version
+      <code>fa***@mail.com</code>.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$email = strtolower(trim("  FATIMA@Mail.com  "));
+$at = strpos($email, "@");
+
+echo $email;                          // fatima@mail.com
+echo $at;                             // 6
+echo substr($email, 0, $at);          // fatima
+echo substr($email, $at + 1);         // mail.com
+echo substr($email, 0, 2)."***".substr($email, $at);</code></pre>
+<pre class="out"><code>fatima@mail.com
+6
+fatima
+mail.com
+fa***@mail.com</code></pre>
+    <p><b><code>strpos</code> finds the spot, <code>substr</code> does the
+      cutting.</b> They come as a pair. <code>$at</code> is 6, so boxes 0 to 5
+      are the name and box 6 is the <code>@</code> itself —
+      <code>$at + 1</code> skips over it.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B8 · + the === guard and htmlspecialchars</span>
+    <h3>Handle a bad email, and a dangerous one</h3>
+    <p>Write <code>safeEmail($email)</code> that returns
+      <code>"not an email"</code> if there is no <code>@</code>, and otherwise
+      returns the email made safe to print.</p>
+    <p class="hint">Test it with <code>"nope"</code> and with
+      <code>"rana&lt;b&gt;@x.com"</code>.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>function safeEmail($email){
+    $email = strtolower(trim($email));
+    $at = strpos($email, "@");
+
+    if($at === false){ return "not an email"; }
+
+    return htmlspecialchars($email);
+}
+
+echo safeEmail("nope");
+echo safeEmail("rana&lt;b&gt;@x.com");</code></pre>
+<pre class="out"><code>not an email
+rana&amp;lt;b&amp;gt;@x.com</code></pre>
+    <div class="trap">
+      <p><b>Three equals signs, not two.</b> An email starting with
+        <code>@</code> gives <code>strpos</code> a result of <code>0</code>,
+        and <code>0 == false</code> is <b>true</b> — so two equals signs would
+        throw away a valid address. This is his pro-tip, and it is a mark.</p>
+    </div>
+    <p><code>htmlspecialchars</code> turned <code>&lt;b&gt;</code> into
+      harmless letters, so it shows on the page instead of making it bold.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">B9 · ALL OF THEM — the exam problem</span>
+    <h3>Clean a whole list</h3>
+    <p>Each row is <code>name,email</code>. For every row print the <b>tidy
+      name</b>, the <b>initials</b>, the <b>masked email</b> and the
+      <b>length of the name</b>. Say <code>"bad row"</code> if a comma is
+      missing, <code>"no name"</code> if the name is blank, and
+      <code>"no email"</code> if there is no <code>@</code>.</p>
+<pre><code>$rows = array(
+    "  fatima AL helou , FATIMA@Mail.com ",
+    "ahmad nasser,A.N@x.com",
+    "rana khoury,nope",
+    " , a@b.com",
+    "just one bit"
+);</code></pre>
+    <p class="hint">Every rung B1 to B8 is in here. Build it from the pieces
+      you already wrote.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>function tidyRow($row){
+    $bits = explode(",", $row);
+    if(count($bits) &lt; 2){ return "bad row"; }
+
+    $name = ucwords(strtolower(trim($bits[0])));
+    if($name == ""){ return "no name"; }
+
+    $email = strtolower(trim($bits[1]));
+    $at = strpos($email, "@");
+    if($at === false){ return $name." | no email"; }
+
+    $parts = explode(" ", $name);
+    $ini = "";
+    for($i=0; $i&lt;count($parts); $i++){
+        if($parts[$i] != ""){
+            $ini = $ini . strtoupper(substr($parts[$i], 0, 1)) . ".";
+        }
+    }
+
+    $masked = substr($email, 0, 2)."***".substr($email, $at);
+    return $name." | ".$ini." | ".$masked." | ".strlen($name);
+}
+
+foreach($rows as $row){
+    echo tidyRow($row);
+}</code></pre>
+<pre class="out"><code>Fatima Al Helou | F.A.H. | fa***@mail.com | 15
+Ahmad Nasser | A.N. | a.***@x.com | 12
+Rana Khoury | no email
+no name
+bad row</code></pre>
+    <p><b>Every guard returns early.</b> Check the worst case first and leave
+      straight away, so the good path below has nothing left to worry about.
+      Three guards, three <code>return</code>s, in order of how broken the row
+      is.</p>
+    <p><b>Row 2 shows a real quirk.</b> <code>a.***@x.com</code> — the first
+      two characters of <code>a.n</code> are <code>a</code> and the dot. The
+      code is right; the data was short. Worth saying in an answer.</p>
+    </details>
+  </div>
+
+  <h2>Part C — The array ladder</h2>
+  <p>Nine rungs. Keep these two next to you:</p>
+<pre><code>$names = array("Rana","Sara","Lina","Nour","Omar");
+$marks = array(78, 45, 92, 61, 50);</code></pre>
+
+  <div class="q">
+    <span class="n">C1 · count</span>
+    <h3>How many students?</h3>
+    <details><summary>Show the answer</summary>
+<pre><code>echo count($marks);</code></pre>
+<pre class="out"><code>5</code></pre>
+    <p>Five marks, in slots 0 to 4.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C2 · + array_sum</span>
+    <h3>The class total</h3>
+    <details><summary>Show the answer</summary>
+<pre><code>echo array_sum($marks);</code></pre>
+<pre class="out"><code>326</code></pre>
+    <p>One function instead of the whole running-total loop from Read 1. <b>Use
+      the built-in</b> — this exam is about knowing they exist.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C3 · + the average</span>
+    <h3>Two functions divided</h3>
+    <p>Print the average, then the average rounded to 2 decimals.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>echo array_sum($marks) / count($marks);
+echo round(array_sum($marks) / count($marks), 2);</code></pre>
+<pre class="out"><code>65.2
+65.2</code></pre>
+    <p><b>Average is never its own function.</b> It is always
+      <code>array_sum</code> over <code>count</code>. Wrap it in
+      <code>round(…, 2)</code> whenever the answer could go long.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C4 · + max and min</span>
+    <h3>Best, worst, and the gap</h3>
+    <details><summary>Show the answer</summary>
+<pre><code>echo max($marks);               // 92
+echo min($marks);               // 45
+echo max($marks) - min($marks); // 47</code></pre>
+<pre class="out"><code>92
+45
+47</code></pre>
+    <p>They give you the <b>value</b>, never who it belonged to. That is rung
+      C6.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C5 · + a loop with a counter</span>
+    <h3>How many passed?</h3>
+    <p>Pass is 50 or more. No built-in does this — you need a counter.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$passed = 0;
+
+foreach($marks as $mark){
+    if($mark &gt;= 50){ $passed++; }
+}
+
+echo $passed;</code></pre>
+<pre class="out"><code>4</code></pre>
+    <p>This is <b>Read 1</b> with <code>+ 1</code> instead of
+      <code>+ $mark</code>. 50 counts as a pass because the test is
+      <code>&gt;=</code> — read the boundary in the question carefully.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C6 · + tracking WHO</span>
+    <h3>Not the top mark — the top student</h3>
+    <p>Print the name of whoever scored highest.</p>
+    <p class="hint"><code>max()</code> cannot help you here. Track the
+      <b>position</b> instead.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$topIndex = 0;
+
+for($i=0; $i&lt;count($marks); $i++){
+    if($marks[$i] &gt; $marks[$topIndex]){ $topIndex = $i; }
+}
+
+echo $names[$topIndex];     // Lina
+echo $marks[$topIndex];     // 92</code></pre>
+<pre class="out"><code>Lina
+92</code></pre>
+    <p><b>The trick is keeping the index, not the value.</b> Once you know the
+      winner is at position 2, you can look up <i>both</i> arrays at position 2
+      and get the name and the mark.</p>
+    <p>It has to be a <code>for</code>, not a <code>foreach</code> — you are
+      reading two arrays at the same position.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C7 · + associative arrays</span>
+    <h3>Name ➜ mark, and the two searches</h3>
+    <p>Use <code>array("Rana"=&gt;78, "Sara"=&gt;45, "Lina"=&gt;92)</code>.
+      Print everyone with a <code>foreach</code>, then answer "is there a Lina?"
+      and "did anyone get 92?"</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$book = array("Rana"=&gt;78, "Sara"=&gt;45, "Lina"=&gt;92);
+
+foreach($book as $name =&gt; $mark){
+    echo $name." got ".$mark;
+}
+
+echo array_key_exists("Lina", $book);   // true  - Lina is a KEY
+echo in_array(92, $book);               // true  - 92 is a VALUE
+echo in_array("Lina", $book);           // FALSE - Lina is not a value</code></pre>
+<pre class="out"><code>Rana got 78
+Sara got 45
+Lina got 92
+true
+true
+false</code></pre>
+    <div class="trap">
+      <p><b>Read the last two lines again.</b> "Is there a Lina?" is
+        <code>array_key_exists</code>, because Lina is a <b>label</b>. "Did
+        anyone get 92?" is <code>in_array</code>, because 92 is a
+        <b>value</b>. Swap them and you get a confident wrong answer.</p>
+    </div>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C8 · + sorting</span>
+    <h3>Three sorts, three different results</h3>
+    <p>Print <code>$book</code> after <code>asort</code>, after
+      <code>ksort</code>, and after <code>sort</code>. Write one line under
+      each saying what happened to the names.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>$a = $book; asort($a);   print_r($a);
+$b = $book; ksort($b);   print_r($b);
+$c = $book; sort($c);    print_r($c);</code></pre>
+<pre class="out"><code>asort  Array ( [Sara] =&gt; 45 [Rana] =&gt; 78 [Lina] =&gt; 92 )
+       by mark, names kept
+
+ksort  Array ( [Lina] =&gt; 92 [Rana] =&gt; 78 [Sara] =&gt; 45 )
+       by name, alphabetical
+
+sort   Array ( [0] =&gt; 45 [1] =&gt; 78 [2] =&gt; 92 )
+       names GONE</code></pre>
+    <p><b>Copy the array first</b> (<code>$a = $book;</code>). These functions
+      change the array itself, so without copies the second sort would be
+      working on the result of the first.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">C9 · ALL OF THEM — the exam problem</span>
+    <h3>The full class report</h3>
+    <p>From <code>array("Rana"=&gt;78, "Sara"=&gt;45, "Lina"=&gt;92, "Nour"=&gt;61)</code>
+      print every student with PASS or FAIL, then the total, the average to 2
+      decimals, the highest mark <b>and who got it</b>, the lowest, and how many
+      passed. Print <code>"No students."</code> if the array is empty.</p>
+    <p class="hint">Every rung C1 to C8 is in here.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>function report($book){
+
+    if(count($book) == 0){ return "No students."; }
+
+    $passed = 0;
+    $topName = "";
+    $topMark = 0;
+
+    foreach($book as $name =&gt; $mark){
+        $result = "FAIL";
+        if($mark &gt;= 50){ $result = "PASS"; $passed++; }
+        echo $name." ".$mark." ".$result;
+
+        if($mark &gt; $topMark){ $topMark = $mark; $topName = $name; }
+    }
+
+    echo "Total ".array_sum($book);
+    echo "Average ".round(array_sum($book)/count($book), 2);
+    echo "Highest ".max($book)." by ".$topName;
+    echo "Lowest ".min($book);
+    echo "Passed ".$passed." of ".count($book);
+}</code></pre>
+<pre class="out"><code>Rana 78 PASS
+Sara 45 FAIL
+Lina 92 PASS
+Nour 61 PASS
+Total 276      Average 69      Highest 92 by Lina
+Lowest 45      Passed 3 of 4</code></pre>
+    <p><b>One loop does three jobs</b> — prints the line, counts the passes,
+      and tracks the top name. Three separate loops would also be correct, just
+      longer.</p>
+    <p><b>The empty guard is the first line.</b> An empty array would divide by
+      zero on the average and crash <code>max()</code>. One
+      <code>if</code>, one mark.</p>
+    </details>
+  </div>
 
   <h2>Trace these — no computer</h2>
-  <div class="q"><span class="n">E11</span><h3>What does each print?</h3>
+  <div class="q"><span class="n">T1 to T5</span><h3>What does each print?</h3>
 <pre><code>$s = "PHP Exam";
 echo strlen($s) . " " . strpos($s, "Exam") . " " . substr($s, 4, 2);</code></pre>
 <pre><code>$a = [5, 10, 15];
@@ -997,6 +1463,21 @@ echo f($b) . " " . count($b);</code></pre>
 <pre><code>$c = ["x" =&gt; 1, "y" =&gt; 2];
 sort($c);
 print_r($c);</code></pre>
+    <details><summary>Show the answers</summary>
+<pre class="out"><code>T1   8 4 Ex
+T2   20 3 30
+T3   3 2
+T4   -2 -3 -3
+T5   Array ( [0] =&gt; 1 [1] =&gt; 2 )</code></pre>
+    <p><b>T1</b> — 8 letters, "Exam" starts at box 4, and boxes 4 and 5 are
+      "Ex".</p>
+    <p><b>T3</b> is the sneaky one: <code>f</code> got a <b>copy</b> of the
+      array, so it counted 3 while the original still has 2. Arrays follow the
+      by-value rule just like numbers.</p>
+    <p><b>T4</b> — ceiling goes up the number line (−2), floor goes down (−3),
+      and a half rounds away from zero (−3).</p>
+    <p><b>T5</b> — <code>sort</code> threw the "x" and "y" away.</p>
+    </details>
   </div>
 </section>
 
