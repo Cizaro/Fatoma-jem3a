@@ -218,7 +218,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-si
     <div class="card">
       <h3>Section 1 — Multiple choice</h3>
       <p>Outputs of built-in string, math and array functions. User-defined
-        function syntax, parameter passing, array indexing rules.</p>
+        function syntax, parameter passing, array indexing rules. Some give you
+        several lines of code and ask for the one output they print.</p>
     </div>
     <div class="card">
       <h3>Section 2 — True / False</h3>
@@ -922,6 +923,193 @@ Is there a Bag? yes</code></pre>
         to 0 <b>before</b> the loop.</p>
     </details>
   </div>
+
+  <h2>What does it print? &mdash; eight of them</h2>
+  <p class="lede">He asks these in Section 1, and he hides them inside Section 3
+    as "show the expected output". Read the code, write the output on paper,
+    <b>then</b> open the answer. Every output below came out of PHP&nbsp;8.2.</p>
+
+  <div class="q">
+    <span class="n">W1 &middot; trim, explode, strtoupper</span>
+    <h3>What does this print?</h3>
+<pre><code>$line = "  BK-01 ; The Great Gatsby ; 16  ";
+$f = explode(";", trim($line));
+echo "Code = ".trim($f[0])."&lt;br&gt;";
+echo "Title = ".strtoupper(trim($f[1]))."&lt;br&gt;";
+echo "Price = ".(trim($f[2]) * 2)."&lt;br&gt;";
+echo "Fields = ".count($f);</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>Code = BK-01
+Title = THE GREAT GATSBY
+Price = 32
+Fields = 3</code></pre>
+    <p><b>The trap is the spaces.</b> <code>trim()</code> on the whole line only
+      cleans the two ends. The pieces in the middle &mdash;
+      <code>" The Great Gatsby "</code> &mdash; still carry their own spaces, so
+      every piece needs its <b>own</b> <code>trim()</code>.</p>
+    <p><code>trim($f[2]) * 2</code> is <code>"16" * 2</code>. PHP turns the
+      string into a number by itself, so it is 32, not <code>"1616"</code>.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W2 &middot; strtolower, strpos, substr</span>
+    <h3>What does this print?</h3>
+<pre><code>$email = "RANA.KHOURY@Mail.COM";
+$low = strtolower($email);
+$at = strpos($low, "@");
+echo "User = ".substr($low, 0, $at)."&lt;br&gt;";
+echo "Site = ".substr($low, $at + 1)."&lt;br&gt;";
+echo "Hidden = ".substr($low, 0, 2)
+    .str_repeat("*", 3).substr($low, $at);</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>User = rana.khoury
+Site = mail.com
+Hidden = ra***@mail.com</code></pre>
+    <p><code>substr($low, 0, $at)</code> takes <b>$at characters</b> starting at
+      box 0 &mdash; everything before the @, and never the @ itself, because
+      the @ sits in box <code>$at</code>.</p>
+    <p><code>substr($low, $at + 1)</code> with <b>no third number</b> means
+      "from there to the end".</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W3 &middot; foreach, count, array_sum, max, min</span>
+    <h3>What does this print?</h3>
+<pre><code>$t = array(12, 19, 25, 19, 8);
+$count = 0;
+foreach($t as $v){
+    if($v &gt; 15){ $count = $count + 1; }
+}
+echo "How many = ".count($t)."&lt;br&gt;";
+echo "Above 15 = ".$count."&lt;br&gt;";
+echo "Average = "
+    .round(array_sum($t)/count($t), 2)."&lt;br&gt;";
+echo "Spread = ".(max($t) - min($t));</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>How many = 5
+Above 15 = 3
+Average = 16.6
+Spread = 17</code></pre>
+    <p><b>Above 15 is 3, not 2.</b> 19 appears twice and both count. A repeated
+      value is two separate boxes.</p>
+    <p>83 &divide; 5 is exactly 16.6, so <code>round(..., 2)</code> prints
+      <code>16.6</code> and not <code>16.60</code>. PHP never pads zeros.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W4 &middot; associative foreach, array_keys</span>
+    <h3>What does this print?</h3>
+<pre><code>$p = array("Pen"=&gt;3, "Book"=&gt;8, "Bag"=&gt;25);
+foreach($p as $item =&gt; $price){
+    if($price &gt;= 8){
+        echo $item." is ".($price * 0.9)."&lt;br&gt;";
+    }
+}
+echo "Keys = ".implode(", ", array_keys($p))."&lt;br&gt;";
+echo "Total = ".array_sum($p);</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>Book is 7.2
+Bag is 22.5
+Keys = Pen, Book, Bag
+Total = 36</code></pre>
+    <p><b>Pen never prints.</b> The test is <code>&gt;= 8</code>, and 3 fails
+      it. Book prints because 8 passes <code>&gt;=</code> &mdash; it would fail
+      a plain <code>&gt;</code>. Read the operator, not the word "more".</p>
+    <p><code>array_keys()</code> gives the <b>names</b> as a new indexed array,
+      which <code>implode</code> can then join.
+      <code>array_sum()</code> adds the <b>values</b> and ignores the names.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W5 &middot; your own function with an if inside</span>
+    <h3>What does this print?</h3>
+<pre><code>function shorten($text, $n){
+    if(strlen($text) &lt;= $n){ return $text; }
+    return substr($text, 0, $n)."...";
+}
+echo shorten("PHP", 5)."&lt;br&gt;";
+echo shorten("Information Systems", 11)."&lt;br&gt;";
+echo strlen(shorten("Information Systems", 11));</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>PHP
+Information...
+14</code></pre>
+    <p><b>14, not 11.</b> The three dots are characters too &mdash; 11 cut from
+      the text plus 3 dots. This is exactly the sort of edge case his pro-tip
+      means.</p>
+    <p><code>return</code> leaves the function immediately. When the text is
+      short, the second <code>return</code> never runs, so there is no need for
+      an <code>else</code>.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W6 &middot; scope, and &amp; by reference</span>
+    <h3>What does this print?</h3>
+<pre><code>$x = 5;
+function grow(){ $x = 100; return $x; }
+echo grow()." ".$x."&lt;br&gt;";
+
+function growRef(&amp;$y){ $y = $y * 3; }
+growRef($x);
+echo $x;</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>100 5
+15</code></pre>
+    <p><b>The two <code>$x</code> are different variables.</b> The one inside
+      <code>grow()</code> is born and dies there; the outside one is still 5.
+      That is why the first line is <code>100 5</code>.</p>
+    <p><code>&amp;$y</code> changes everything. The function now holds the
+      <b>same box</b>, so 5 &times; 3 = 15 is written into the real
+      <code>$x</code>. One ampersand is the whole difference.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W7 &middot; for, building a new array, round</span>
+    <h3>What does this print?</h3>
+<pre><code>$marks = array(45, 88, 62);
+$result = array();
+for($i = 0; $i &lt; count($marks); $i++){
+    $result[] = round($marks[$i] * 1.05, 2);
+}
+echo implode(" | ", $result)."&lt;br&gt;";
+echo count($result)." ".max($result);</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>47.25 | 92.4 | 65.1
+3 92.4</code></pre>
+    <p><code>$result[]</code> with empty brackets means "add on the end". You
+      never write the index yourself, and you must create the empty
+      <code>array()</code> before the loop.</p>
+    <p>88 &times; 1.05 is 92.4 exactly, so only one decimal shows. Again, PHP
+      does not pad.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">W8 &middot; explode, ucwords, str_replace</span>
+    <h3>What does this print?</h3>
+<pre><code>$s = "one two three";
+echo count(explode(" ", $s))."&lt;br&gt;";
+echo ucwords($s)."&lt;br&gt;";
+echo str_replace(" ", "", $s)."&lt;br&gt;";
+echo strlen(str_replace(" ", "", $s));</code></pre>
+    <details><summary>Show the answer</summary>
+<pre class="out"><code>3
+One Two Three
+onetwothree
+11</code></pre>
+    <p><b>Counting words = <code>count(explode(" ", $s))</code>.</b> Three
+      words, two spaces &mdash; always one more word than spaces.</p>
+    <p>13 characters with the spaces, 11 without. <code>str_replace</code>
+      takes out spaces <b>anywhere</b>, which is the one thing
+      <code>trim()</code> will not do.</p>
+    </details>
+  </div>
 </section>
 
 <!-- ============================ PRACTICE ============================ -->
@@ -1491,6 +1679,11 @@ T5   Array ( [0] =&gt; 1 [1] =&gt; 2 )</code></pre>
 
   <h2>Section 1 — Multiple choice</h2>
   <div id="mcq"></div>
+
+  <h2>Section 1B — What does this print?</h2>
+  <p class="lede">Same section, harder shape: several lines of code, one output.
+    Work it out on paper first, then pick. These mark themselves too.</p>
+  <div id="out"></div>
 
   <h2>Section 2 — True or false</h2>
   <div id="tf"></div>
@@ -2170,6 +2363,33 @@ var MCQ = [
   w:'<code>max</code> gives the biggest <b>value</b>, not its position. It takes either loose numbers or one array.'}
 ];
 
+var OUT = [
+ {q:'<pre><code>$s = "  Fatima Al Helou  ";\n$t = trim($s);\necho strlen($s)." ".strlen($t)." "\n    .strtoupper(substr($t, 0, 6));</code></pre>',
+  o:["19 15 FATIMA","15 15 FATIMA","19 19 FATIMA","19 15 Fatima"],a:0,
+  w:'The two spaces at each end are <b>4 characters</b>, so the raw string is 19 and the trimmed one is 15. <code>strlen</code> does not ignore spaces. <code>substr($t,0,6)</code> takes 6 characters from box 0 — "Fatima" — and <code>strtoupper</code> shouts it.'},
+ {q:'<pre><code>$name = "fatima.al-helou@mail.com";\n$at = strpos($name, "@");\necho $at." ".substr($name, $at + 1);</code></pre>',
+  o:["16 mail.com","15 mail.com","15 @mail.com","15 mail"],a:1,
+  w:'Count from <b>zero</b>: f=0, a=1 … the @ lands in box <b>15</b>. <code>$at + 1</code> steps past the @, and with no third number <code>substr</code> runs to the end.'},
+ {q:'<pre><code>$parts = explode(",", "Pen, Book ,Bag");\necho count($parts)." [".$parts[1]."]";</code></pre>',
+  o:['3 [Book]','3 [ Book ]','2 [ Book ]','3 [Pen]'],a:1,
+  w:'<code>explode</code> cuts <b>only</b> at the comma and keeps every space beside it, so piece 1 is <code>" Book "</code>. The brackets in the question are there to show them. Each piece needs its own <code>trim()</code>. And <code>$parts[1]</code> is the <b>second</b> piece, because counting starts at 0.'},
+ {q:'<pre><code>$a = array(4, 8, 15);\n$a[] = 16;\necho count($a)." ".array_sum($a)." ".max($a);</code></pre>',
+  o:["3 27 15","4 43 16","4 43 15","4 27 16"],a:1,
+  w:'<code>$a[] = 16</code> adds a fourth box. So 4 boxes, 4+8+15+16 = 43, and the biggest value is 16. <code>max</code> gives the <b>value</b>, never the index.'},
+ {q:'<pre><code>function addBonus($marks){\n    $marks[0] = $marks[0] + 10;\n    return $marks[0];\n}\n$m = array(50, 60);\necho addBonus($m)." ".$m[0];</code></pre>',
+  o:["60 60","60 50","50 60","60 behind an error"],a:1,
+  w:'The function got a <b>copy</b> of the array, so it returns 60 while the real <code>$m[0]</code> is still 50. Arrays are passed <b>by value</b> like numbers. Only <code>&amp;$marks</code> would change the original.'},
+ {q:'<pre><code>$g = array("Rana"=>78, "Lina"=>92);\n$g["Sara"] = 45;\necho count($g)." ".array_sum($g)." ".max($g);</code></pre>',
+  o:["3 215 92","2 170 92","3 215 Lina","3 215 45"],a:0,
+  w:'Writing to a key that does not exist <b>creates</b> it, so there are 3 pairs. <code>array_sum</code> and <code>max</code> both look at the <b>values</b> and ignore the names — <code>max</code> returns 92, not "Lina".'},
+ {q:'<pre><code>echo ceil(7/2)." ".floor(7/2)." ".round(7/2);</code></pre>',
+  o:["4 3 3","3 4 4","4 3 4","4 4 4"],a:2,
+  w:'7/2 is 3.5. Ceiling goes <b>up</b> to 4, floor goes <b>down</b> to 3, and <code>round</code> on an exact half goes <b>away from zero</b> — 4. These three in one line is a favourite question.'},
+ {q:'<pre><code>$words = explode(" ", "I love PHP");\necho implode("-", $words)." ".count($words);</code></pre>',
+  o:["I love PHP 3","I-love-PHP 3","I-love-PHP 2","Ilove PHP 3"],a:1,
+  w:'<code>explode</code> is string → array, <code>implode</code> is array → string. They are opposites, and the glue you join with does not have to be the thing you split on.'},
+];
+
 var TF = [
  {q:'A variable created inside a function can be used after the function ends.',a:false,
   w:'FALSE. Function variables live in their own scope. <code>global</code> inside the function is what joins them to the outside one.'},
@@ -2211,6 +2431,20 @@ function renderMCQ(){
   box.innerHTML = html;
 }
 
+function renderOUT(){
+  var box = document.getElementById("out"), html = "";
+  OUT.forEach(function(item, i){
+    html += '<div class="q"><span class="n">Output ' + (i+1) + '</span>' +
+            '<div class="qtext">' + item.q + '</div>';
+    item.o.forEach(function(opt, j){
+      html += '<button class="opt" type="button" data-s="o" data-i="' + i + '" data-j="' + j + '">' +
+              '<span class="k">' + "abcd"[j] + ')</span><code>' + opt + '</code></button>';
+    });
+    html += '<div class="why" id="why-o-' + i + '" hidden></div></div>';
+  });
+  box.innerHTML = html;
+}
+
 function renderTF(){
   var box = document.getElementById("tf"), html = "";
   TF.forEach(function(item, i){
@@ -2229,7 +2463,8 @@ function answer(sec, i, j){
   var key = sec + i;
   if (Object.prototype.hasOwnProperty.call(state, key)) return;
 
-  var correct = (sec === "m") ? MCQ[i].a : (TF[i].a ? 1 : 0);
+  var item = (sec === "m") ? MCQ[i] : (sec === "o") ? OUT[i] : TF[i];
+  var correct = (sec === "t") ? (item.a ? 1 : 0) : item.a;
   state[key] = (j === correct);
 
   var buttons = document.querySelectorAll('[data-s="' + sec + '"][data-i="' + i + '"]');
@@ -2241,7 +2476,7 @@ function answer(sec, i, j){
   });
 
   var why = document.getElementById("why-" + sec + "-" + i);
-  why.innerHTML = (sec === "m") ? MCQ[i].w : TF[i].w;
+  why.innerHTML = item.w;
   why.hidden = false;
   updateScore();
 }
@@ -2251,7 +2486,7 @@ function updateScore(){
   Object.keys(state).forEach(function(k){ done++; if (state[k]) right++; });
   document.getElementById("sc").innerHTML =
     "<b>" + right + "</b> right of " + done + " answered &nbsp;·&nbsp; " +
-    (MCQ.length + TF.length - done) + " left";
+    (MCQ.length + OUT.length + TF.length - done) + " left";
 }
 
 document.addEventListener("click", function(e){
@@ -2261,6 +2496,7 @@ document.addEventListener("click", function(e){
 });
 
 renderMCQ();
+renderOUT();
 renderTF();
 var bar = document.createElement("div");
 bar.className = "score";
@@ -2268,7 +2504,7 @@ bar.innerHTML = '<span id="sc"></span><button type="button" id="resetbtn">Start 
 document.getElementById("v-mock").appendChild(bar);
 updateScore();
 document.getElementById("resetbtn").addEventListener("click", function(){
-  state = {}; renderMCQ(); renderTF(); updateScore(); window.scrollTo(0,0);
+  state = {}; renderMCQ(); renderOUT(); renderTF(); updateScore(); window.scrollTo(0,0);
 });
 
 /* ---- routing ---- */
