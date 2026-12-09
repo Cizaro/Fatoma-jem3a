@@ -1786,12 +1786,44 @@ Top student : Lina    Passed : 3 out of 4</code></pre>
     wording. Every output below was produced by running the code on PHP&nbsp;8.2.</p>
 
   <div class="q">
-    <span class="n">His own example &mdash; answered</span>
-    <h3>If this is the exam, these are the numbers</h3>
+    <span class="n">His own example &mdash; the question</span>
+    <h3>Round scores with two coefficients</h3>
+    <p><b>Context.</b> A competition stores each player's score for two rounds in
+      two indexed arrays. Round&nbsp;1 counts for <b>30%</b> of the final score
+      and Round&nbsp;2 counts for <b>70%</b>.</p>
 <pre><code>$round1Scores = array(32, 85, 70, 49, 90);
 $round2Scores = array(60, 74, 88, 55, 64);
 $round1Coefficient = 0.3;
 $round2Coefficient = 0.7;</code></pre>
+    <p><b>Write a PHP script that prints:</b></p>
+    <ol>
+      <li><b>Total Score Array</b> &mdash; a new array holding each player's
+        Round&nbsp;1 score <b>added to</b> their Round&nbsp;2 score, printed on
+        one line separated by commas.</li>
+      <li><b>Minimum Score</b> &mdash; the lowest single score found in
+        <b>either</b> round.</li>
+      <li><b>Round 1 Even Count</b> &mdash; how many scores in Round&nbsp;1 are
+        <b>even numbers</b>.</li>
+      <li><b>Overall Average</b> &mdash; the average of the Round&nbsp;2 scores,
+        rounded to <b>2 decimals</b>.</li>
+      <li><b>Weighted Total Array</b> &mdash; a new array where each value is
+        <code>(round 1 &times; 0.3) + (round 2 &times; 0.7)</code>, each one
+        rounded to <b>2 decimals</b>, printed separated by commas.</li>
+    </ol>
+    <p>Write your answer on paper first. The numbers are underneath.</p>
+
+    <div class="trap">
+      <p><b>Task 4 says "Overall" but his own code averages Round 2 only.</b>
+        341 &divide; 5 = 68.2. The task list here matches <b>what his code
+        does</b>, because that is what he marks against. If the wording is
+        ambiguous in the exam, follow the example's printed numbers.</p>
+      <p><b>Task 2 needs <code>min</code> twice</b> &mdash;
+        <code>min(min($round1Scores), min($round2Scores))</code> &mdash; because
+        <code>min</code> takes one array at a time. It is the only tricky line
+        in the whole question.</p>
+    </div>
+
+    <h3>The answers</h3>
     <div class="tablewrap"><table>
       <tr><th>Task</th><th>Answer</th></tr>
       <tr><td>1. Total Score Array</td><td class="r">92, 159, 158, 104, 154</td></tr>
