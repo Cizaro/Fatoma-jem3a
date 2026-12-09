@@ -1,0 +1,398 @@
+﻿===============================================================================
+MIT320 - PARTIAL II - ANSWER KEY
+Every answer below was run on PHP 8.2. The output shown is the real output.
+===============================================================================
+
+
+===============================================================================
+THE PROFESSOR'S OWN EXAMPLE - ANSWERED
+===============================================================================
+
+    $round1Scores = array(32, 85, 70, 49, 90);
+    $round2Scores = array(60, 74, 88, 55, 64);
+    $round1Coefficient = 0.3;
+    $round2Coefficient = 0.7;
+
+    1. Total Score Array      92, 159, 158, 104, 154
+    2. Minimum Score          32
+    3. Round 1 Even Count     3
+    4. Overall Average        68.2
+    5. Weighted Total Array   51.6, 77.3, 82.6, 53.2, 71.8
+
+Note the coefficients on the new sheet are 30% and 70%. The older arrays deck
+showed 40% and 20%. Use 30 and 70.
+
+-------------------------------------------------------------------------------
+
+<?php
+$round1Scores = array(32, 85, 70, 49, 90);
+$round2Scores = array(60, 74, 88, 55, 64);
+$round1Coefficient = 0.3;
+$round2Coefficient = 0.7;
+$totalScores = array();
+for($i=0; $i<count($round1Scores); $i++){
+    $totalScores[] = $round1Scores[$i] + $round2Scores[$i];
+}
+echo "1. Total Scores = ".implode(", ", $totalScores)."<br>";
+echo "2. Minimum Score = ".min(min($round1Scores), min($round2Scores))."<br>";
+$EvenCount = 0;
+foreach($round1Scores as $score){
+    if($score % 2 == 0){ $EvenCount = $EvenCount + 1; }
+}
+echo "3. Round 1 Even Count = ".$EvenCount."<br>";
+echo "4. Overall Average = ".round(array_sum($round2Scores)/count($round2Scores), 2)."<br>";
+$weightedTotalScores = array();
+for($i=0; $i<count($round1Scores); $i++){
+    $weightedTotalScores[] = round(($round1Scores[$i]*$round1Coefficient)
+                                 + ($round2Scores[$i]*$round2Coefficient), 2);
+}
+echo "5. Weighted Total Scores = ".implode(", ", $weightedTotalScores)."<br>";
+
+
+===============================================================================
+PART 1 - STRINGS - WARM-UP ANSWERS
+===============================================================================
+
+-------------------------------------------------------------------------------
+S1 - Measure and Format
+-------------------------------------------------------------------------------
+
+<?php
+$rawTitle = "   the LITTLE prince   ";
+$cleanTitle = trim($rawTitle);
+echo "Raw Length = ".strlen($rawTitle)."<br>";
+echo "Clean Length = ".strlen($cleanTitle)."<br>";
+echo "Upper Case = ".strtoupper($cleanTitle)."<br>";
+echo "Proper Case = ".ucwords(strtolower($cleanTitle))."<br>";
+
+OUTPUT
+    Raw Length = 23
+    Clean Length = 17
+    Upper Case = THE LITTLE PRINCE
+    Proper Case = The Little Prince
+
+TEACHING POINT
+    strtolower must come BEFORE ucwords. ucwords only raises letters, it never
+    lowers them. Flatten the text first, then raise the first letters.
+
+
+-------------------------------------------------------------------------------
+S2 - Split and Cut
+-------------------------------------------------------------------------------
+
+<?php
+$line = "Fatima Al-Helou,MIT320,Beirut";
+$fields = explode(",", $line);
+echo "Number of Fields = ".count($fields)."<br>";
+if(count($fields) < 3){
+    echo "The line is not complete.";
+} else {
+    echo "The Student = ".$fields[0]."<br>";
+    echo "The Course = ".$fields[1]."<br>";
+    echo "The City = ".$fields[2]."<br>";
+    echo "The Course Prefix = ".substr($fields[1], 0, 3)."<br>";
+    echo "The Course Number = ".substr($fields[1], 3)."<br>";
+}
+
+OUTPUT
+    Number of Fields = 3
+    The Student = Fatima Al-Helou
+    The Course = MIT320
+    The City = Beirut
+    The Course Prefix = MIT
+    The Course Number = 320
+
+TEACHING POINT
+    substr($s, 3) with no third number means "from position 3 to the end".
+    That is how you take the rest of a string without counting it.
+
+
+-------------------------------------------------------------------------------
+S3 - Find and Protect
+-------------------------------------------------------------------------------
+
+<?php
+function getDomain($email){
+    $at = strpos($email, "@");
+    if($at === false){
+        return "Not a valid email";
+    }
+    return substr($email, $at + 1);
+}
+echo "Domain = ".getDomain("fatima@mail.com")."<br>";
+echo "Domain = ".getDomain("@mail.com")."<br>";
+echo "Domain = ".getDomain("fatima.mail.com")."<br>";
+$comment = "<b>Hello</b> & welcome";
+echo "Raw = ".$comment."<br>";
+echo "Safe = ".htmlspecialchars($comment)."<br>";
+
+OUTPUT
+    Domain = mail.com
+    Domain = mail.com
+    Domain = Not a valid email
+    Raw = <b>Hello</b> & welcome
+    Safe = &lt;b&gt;Hello&lt;/b&gt; &amp; welcome
+
+TEACHING POINT - THE BIG ONE
+    The second test is "@mail.com". The @ sits at position 0, so strpos gives
+    back the number 0. In PHP, 0 == false is TRUE. Writing two equals signs
+    would reject a perfectly good address.
+
+        if($at == false)    WRONG, rejects @mail.com
+        if($at === false)   RIGHT
+
+    Three equals signs means "the same value AND the same type". The number 0
+    is not the same type as false, so the guard passes correctly.
+
+
+===============================================================================
+PART 2 - ARRAYS - WARM-UP ANSWERS
+===============================================================================
+
+-------------------------------------------------------------------------------
+A1 - The Array Functions
+-------------------------------------------------------------------------------
+
+<?php
+$temperatures = array(18, 25, 31, 22, 29, 15);
+echo "How Many Days = ".count($temperatures)."<br>";
+echo "The Sum = ".array_sum($temperatures)."<br>";
+echo "The Average = ".round(array_sum($temperatures)/count($temperatures), 2)."<br>";
+echo "The Hottest = ".max($temperatures)."<br>";
+echo "The Coldest = ".min($temperatures)."<br>";
+
+OUTPUT
+    How Many Days = 6
+    The Sum = 140
+    The Average = 23.33
+    The Hottest = 31
+    The Coldest = 15
+
+TEACHING POINT
+    140 divided by 6 is 23.333333... Once you divide, round() is not optional.
+
+
+-------------------------------------------------------------------------------
+A2 - Counting With a Loop
+-------------------------------------------------------------------------------
+
+<?php
+$temperatures = array(18, 25, 31, 22, 29, 15);
+$Hot = 0;
+$Cold = 0;
+$Even = 0;
+foreach($temperatures as $temp){
+    if($temp >= 25){
+        $Hot = $Hot + 1;
+    } else {
+        $Cold = $Cold + 1;
+    }
+    if($temp % 2 == 0){
+        $Even = $Even + 1;
+    }
+}
+echo "Hot Days = ".$Hot."<br>";
+echo "Cold Days = ".$Cold."<br>";
+echo "Even Temperatures = ".$Even."<br>";
+
+OUTPUT
+    Hot Days = 3
+    Cold Days = 3
+    Even Temperatures = 2
+
+TEACHING POINT
+    Every counter is set to 0 BEFORE the loop starts. Inside the loop it only
+    grows. That is the whole pattern for any question that asks "how many".
+
+        % 2 == 0    even
+        % 2 != 0    odd
+
+
+-------------------------------------------------------------------------------
+A3 - Two Arrays Together
+-------------------------------------------------------------------------------
+
+<?php
+$morning = array(18, 25, 31, 22);
+$evening = array(12, 19, 24, 16);
+$differences = array();
+for($i=0; $i<count($morning); $i++){
+    $differences[] = $morning[$i] - $evening[$i];
+}
+echo "The Differences = ".implode(", ", $differences)."<br>";
+$Biggest = 0;
+for($i=0; $i<count($differences); $i++){
+    if($differences[$i] > $differences[$Biggest]){
+        $Biggest = $i;
+    }
+}
+echo "The Biggest Drop was on Day ".($Biggest + 1)." with "
+    .$differences[$Biggest]." degrees<br>";
+echo "The Highest Temperature Overall = ".max(max($morning), max($evening))."<br>";
+
+OUTPUT
+    The Differences = 6, 6, 7, 6
+    The Biggest Drop was on Day 3 with 7 degrees
+    The Highest Temperature Overall = 31
+
+TEACHING POINT - THIS IS THE EXAM IN MINIATURE
+
+    How many ............. foreach plus a counter
+    WHICH one ............ for plus the index $i
+    Two arrays together .. for, always
+
+    max() gives back the VALUE, never the POSITION. To name the day you have
+    to carry the index yourself.
+
+    max(max($a), max($b)) is the biggest of one array, the biggest of the
+    other, then the bigger of those two.
+
+    Note the day number is $Biggest + 1 because arrays start counting at 0.
+
+
+===============================================================================
+PART 3 - THE TWO FULL PROBLEMS - ANSWERS
+===============================================================================
+
+-------------------------------------------------------------------------------
+PROBLEM 1 - STRING MANIPULATION
+-------------------------------------------------------------------------------
+
+<?php
+function cleanName($raw){
+    return ucwords(strtolower(trim($raw)));
+}
+function getUsername($email){
+    $at = strpos($email, "@");
+    if($at === false){
+        return "Not a valid email";
+    }
+    return substr($email, 0, $at);
+}
+$studentNames = array("  fatima AL-helou  ", "AHMAD nasser", "  rana KHOURY ");
+$studentEmails = array("FATIMA@Mail.com", "Ahmad.N@Example.COM", "rana<b>@x.com");
+$cleanNames = array();
+for($i=0; $i<count($studentNames); $i++){
+    $cleanNames[] = cleanName($studentNames[$i]);
+}
+echo "1. Clean Names = ".implode(", ", $cleanNames)."<br>";
+$Longest = 0;
+for($i=0; $i<count($cleanNames); $i++){
+    if(strlen($cleanNames[$i]) > strlen($cleanNames[$Longest])){
+        $Longest = $i;
+    }
+}
+echo "2. Longest Name = ".$cleanNames[$Longest]." with "
+    .strlen($cleanNames[$Longest])." characters<br>";
+$usernames = array();
+for($i=0; $i<count($studentEmails); $i++){
+    $usernames[] = getUsername(strtolower($studentEmails[$i]));
+}
+echo "3. Usernames = ".implode(", ", $usernames)."<br>";
+$TwoWords = 0;
+foreach($cleanNames as $name){
+    if(count(explode(" ", $name)) == 2){ $TwoWords = $TwoWords + 1; }
+}
+echo "4. Names With Two Words = ".$TwoWords."<br>";
+echo "5. Safe Emails = <br>";
+for($i=0; $i<count($studentEmails); $i++){
+    echo htmlspecialchars(strtolower($studentEmails[$i]))."<br>";
+}
+
+OUTPUT
+    1. Clean Names = Fatima Al-helou, Ahmad Nasser, Rana Khoury
+    2. Longest Name = Fatima Al-helou with 15 characters
+    3. Usernames = fatima, ahmad.n, rana<b>
+    4. Names With Two Words = 3
+    5. Safe Emails =
+       fatima@mail.com
+       ahmad.n@example.com
+       rana&lt;b&gt;@x.com
+
+MARKING NOTES
+    Al-helou, not Al-Helou. ucwords capitalises after SPACES, not after
+    hyphens. This is not a mistake in her code. If she says it out loud, that
+    is worth more than hiding it.
+
+    Task 4 counts words by splitting on the space and counting the pieces:
+    count(explode(" ", $name)). All three names are two words, so 3.
+
+    Task 2 needs the index, same as warm-up A3. strlen() gives the length, it
+    does not tell you which name owns it.
+
+
+-------------------------------------------------------------------------------
+PROBLEM 2 - ARRAY AND MATH OPERATIONS
+-------------------------------------------------------------------------------
+
+<?php
+$semester1Grades = array(45, 88, 62, 77, 54);
+$semester2Grades = array(70, 91, 58, 66, 80);
+$semester1Coefficient = 0.4;
+$semester2Coefficient = 0.6;
+$totalGrades = array();
+for($i=0; $i<count($semester1Grades); $i++){
+    $totalGrades[] = $semester1Grades[$i] + $semester2Grades[$i];
+}
+echo "1. Total Grades = ".implode(", ", $totalGrades)."<br>";
+echo "2. Maximum Grade = ".max(max($semester1Grades), max($semester2Grades))."<br>";
+$OddCount = 0;
+foreach($semester2Grades as $grade){
+    if($grade % 2 != 0){ $OddCount = $OddCount + 1; }
+}
+echo "3. Semester 2 Odd Count = ".$OddCount."<br>";
+echo "4. Overall Average = "
+    .round(array_sum($semester1Grades)/count($semester1Grades), 2)."<br>";
+$finalGrades = array();
+for($i=0; $i<count($semester1Grades); $i++){
+    $finalGrades[] = round(($semester1Grades[$i]*$semester1Coefficient)
+                         + ($semester2Grades[$i]*$semester2Coefficient), 2);
+}
+echo "5. Final Grades = ".implode(", ", $finalGrades)."<br>";
+$PassCount = 0;
+foreach($finalGrades as $grade){
+    if($grade >= 60){ $PassCount = $PassCount + 1; }
+}
+echo "6. Number Passed = ".$PassCount."<br>";
+
+OUTPUT
+    1. Total Grades = 115, 179, 120, 143, 134
+    2. Maximum Grade = 91
+    3. Semester 2 Odd Count = 1
+    4. Overall Average = 65.2
+    5. Final Grades = 60, 89.8, 59.6, 70.4, 69.6
+    6. Number Passed = 4
+
+MARKING NOTES
+    Task 3 is 1. Only 91 is odd in semester 2. If she answers 2 or 3 she ran
+    the loop over the wrong array. Watch for this.
+
+    Task 6 is the trap. Student three lands on 59.6 and fails by 0.4. If she
+    answers 5 instead of 4, she either used the wrong comparison or rounded
+    too early.
+
+    Task 5 needs round(). Without it the floats print with a long tail, the
+    same artefact as 48.400000000000006 in the professor's own example. The
+    computer cannot hold 0.4 exactly in binary. Round at the moment of
+    display.
+
+
+===============================================================================
+THE FIVE THINGS THAT CARRY THE MARKS
+===============================================================================
+
+  1. === false after strpos. Three equals signs. Not two.
+
+  2. strtolower BEFORE ucwords.
+
+  3. foreach to COUNT, for to find WHICH or to walk TWO arrays.
+
+  4. round(..., 2) on anything that has been divided or multiplied by a
+     decimal.
+
+  5. htmlspecialchars LAST, at the moment the text is printed. Never first.
+
+
+===============================================================================
+END OF ANSWER KEY
+===============================================================================

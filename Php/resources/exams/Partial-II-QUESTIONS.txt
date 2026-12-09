@@ -1,0 +1,209 @@
+﻿===============================================================================
+MIT320 - PARTIAL II - PRACTICE QUESTIONS
+Section 3: Problem 1 (Strings) and Problem 2 (Arrays)
+===============================================================================
+
+HOW TO USE THIS SHEET
+
+  Part 1 and Part 2 are warm-ups. Six short questions, three on strings and
+  three on arrays. Do them in order.
+
+  Part 3 holds the two full problems. They are written in the same shape as
+  the example the professor showed in class.
+
+  Save your work in  C:\xampp\htdocs\partial2\  and open XAMPP, press Start
+  on Apache, then go to  localhost/partial2/
+
+
+===============================================================================
+PART 1 - STRINGS - THREE WARM-UPS
+===============================================================================
+
+-------------------------------------------------------------------------------
+S1 - Measure and Format
+-------------------------------------------------------------------------------
+
+Define a variable $rawTitle holding a book title with extra spaces at both
+ends.
+
+  1. Print the length of the raw title.
+  2. Print the length of the title after the spaces are removed.
+  3. Print the title in UPPER CASE.
+  4. Print the title in Proper Case.
+
+Use this value:
+
+    $rawTitle = "   the LITTLE prince   ";
+
+
+-------------------------------------------------------------------------------
+S2 - Split and Cut
+-------------------------------------------------------------------------------
+
+A single line of text holds three fields separated by commas:
+name, course code, city.
+
+  1. Split the line into its fields and print how many fields there are.
+  2. Print a message if the line does not hold three fields.
+  3. Print the student, the course and the city, each on its own line.
+  4. Print the letters of the course code on their own.
+  5. Print the number of the course code on its own.
+
+Use this value:
+
+    $line = "Fatima Al-Helou,MIT320,Beirut";
+
+
+-------------------------------------------------------------------------------
+S3 - Find and Protect
+-------------------------------------------------------------------------------
+
+  1. Write a function getDomain($email) that returns everything that comes
+     after the @ symbol.
+  2. The function must return the message "Not a valid email" when the
+     address holds no @ symbol.
+  3. Call the function on these three addresses and print each result:
+
+         fatima@mail.com
+         @mail.com
+         fatima.mail.com
+
+  4. Print the comment below twice: once as it is, and once in a form that
+     is safe to place inside an HTML page.
+
+         $comment = "<b>Hello</b> & welcome";
+
+
+===============================================================================
+PART 2 - ARRAYS - THREE WARM-UPS
+===============================================================================
+
+-------------------------------------------------------------------------------
+A1 - The Array Functions
+-------------------------------------------------------------------------------
+
+An array holds the temperature recorded on six days.
+
+  1. Print how many days are in the array.
+  2. Print the sum of all the temperatures.
+  3. Print the average temperature, rounded to 2 decimal places.
+  4. Print the hottest temperature.
+  5. Print the coldest temperature.
+
+Use this array:
+
+    $temperatures = array(18, 25, 31, 22, 29, 15);
+
+
+-------------------------------------------------------------------------------
+A2 - Counting With a Loop
+-------------------------------------------------------------------------------
+
+Using the same array of temperatures:
+
+  1. Print how many days were hot, meaning 25 degrees or more.
+  2. Print how many days were cold, meaning under 25 degrees.
+  3. Print how many of the temperatures are even numbers.
+
+  Constraint: use a foreach loop and counter variables.
+  Do not use array functions for this question.
+
+
+-------------------------------------------------------------------------------
+A3 - Two Arrays Together
+-------------------------------------------------------------------------------
+
+Two arrays hold the morning and the evening temperature for four days. The
+element at each index belongs to the same day.
+
+    $morning = array(18, 25, 31, 22);
+    $evening = array(12, 19, 24, 16);
+
+  1. Create a new array $differences where each element is the morning
+     temperature minus the evening temperature for that day.
+  2. Print the differences.
+  3. Print which day had the biggest drop, and how many degrees it was.
+  4. Print the highest temperature found in either array.
+
+
+===============================================================================
+PART 3 - THE TWO FULL PROBLEMS
+===============================================================================
+
+-------------------------------------------------------------------------------
+PROBLEM 1 - STRING MANIPULATION
+-------------------------------------------------------------------------------
+
+You are given two arrays representing the raw names and the raw email
+addresses for a group of students. The arrays are of the same length (ex: 3),
+where the element at each index corresponds to the same student.
+
+Example:
+
+    $studentNames  = array("  fatima AL-helou  ", "AHMAD nasser", "  rana KHOURY ");
+    $studentEmails = array("FATIMA@Mail.com", "Ahmad.N@Example.COM", "rana<b>@x.com");
+
+Your task is to write PHP code to perform the following operations:
+
+  1. Clean Name Array: Create a new array, $cleanNames, where each element is
+     the corresponding name with the extra spaces removed and formatted in
+     proper case.
+     Ex: $cleanNames[0] = "Fatima Al-helou"
+
+  2. Longest Name: Determine and print the single longest name in the cleaned
+     array, together with its number of characters.
+
+  3. Username Array: Create a new array, $usernames, where each element is the
+     part of the email address before the @ symbol, in lower case. Print a
+     message instead if an address contains no @ symbol.
+
+  4. Two-Word Count: Calculate and print the total number of cleaned names
+     that consist of exactly two words.
+
+  5. Safe Output: Print every email address in a form that is safe to place
+     inside an HTML page.
+
+
+-------------------------------------------------------------------------------
+PROBLEM 2 - ARRAY AND MATH OPERATIONS
+-------------------------------------------------------------------------------
+
+You are given two arrays representing the grades (out of 100) for a group of
+students in two different semesters: $semester1Grades and $semester2Grades.
+The arrays are of the same length (ex: 5), where the element at each index
+corresponds to the same student.
+
+Example:
+
+    $semester1Grades = array(45, 88, 62, 77, 54);
+    $semester2Grades = array(70, 91, 58, 66, 80);
+
+Your task is to write PHP code to perform the following operations:
+
+  1. Total Grade Array (Addition): Create a new array, $totalGrades, where
+     each element is the sum of the corresponding Semester 1 and Semester 2
+     grade for each student.
+     Ex: $totalGrades[0] = 45 + 70 = 115
+
+  2. Maximum Grade: Determine and print the single highest grade achieved by
+     any student in either Semester 1 or Semester 2.
+
+  3. Semester 2 Odd Count: Calculate and print the total number of odd grades
+     present in the $semester2Grades array.
+
+  4. Overall Average: Calculate and print the average grade of all elements
+     across the $semester1Grades array.
+
+  5. Final Grade Array: Create a new array, $finalGrades, where each element
+     is the sum of the weighted Semester 1 grade [40%] and the weighted
+     Semester 2 grade [60%] for each student.
+     Hint: $finalGrades = ($semester1Grade * $semester1Coefficient)
+                        + ($semester2Grade * $semester2Coefficient)
+
+  6. Pass Count: Calculate and print how many students have a final grade of
+     60 or above.
+
+
+===============================================================================
+END OF QUESTIONS
+===============================================================================
