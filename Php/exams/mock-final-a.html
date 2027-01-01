@@ -359,37 +359,44 @@ dollars via an HTML <code>&lt;form method="POST"&gt;</code>.</p>
   <b>green</b> text and the lowest price in <b>red</b> text.</li>
 </ul>
 <p class="meta">This one is his, word for word, from PHP Problems &ndash; Set I.</p>
-<details><summary>Model answer</summary><pre><code>&lt;!-- prices.html --&gt;
-&lt;form action="prices.php" method="POST"&gt;
-  &lt;fieldset&gt; &lt;legend&gt; Five Prices&lt;/legend&gt;
-    &lt;p&gt;&lt;input type="number" step="any" name="p1" required&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;input type="number" step="any" name="p2" required&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;input type="number" step="any" name="p3" required&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;input type="number" step="any" name="p4" required&gt;&lt;/p&gt;
-    &lt;p&gt;&lt;input type="number" step="any" name="p5" required&gt;&lt;/p&gt;
-    &lt;input type="submit" value="filter"&gt;
-  &lt;/fieldset&gt;
+<details><summary>Model answer</summary><pre><code>&lt;!-- his Set I problems use a plain self-posting form:
+     no action, no fieldset, text fields, a named submit button --&gt;
+
+&lt;form method="POST"&gt;
+    Price 1: &lt;input type="text" name="p1"&gt;&lt;br&gt;
+    Price 2: &lt;input type="text" name="p2"&gt;&lt;br&gt;
+    Price 3: &lt;input type="text" name="p3"&gt;&lt;br&gt;
+    Price 4: &lt;input type="text" name="p4"&gt;&lt;br&gt;
+    Price 5: &lt;input type="text" name="p5"&gt;&lt;br&gt;
+    &lt;input type="submit" name="submit" value="Submit"&gt;
 &lt;/form&gt;
 
-&lt;?php   // prices.php
-$prices = array($_POST['p1'], $_POST['p2'], $_POST['p3'],
-                $_POST['p4'], $_POST['p5']);
+&lt;?php
+if (isset($_POST['submit'])) {
 
-// start from the first one, then compare the rest -- no min() or max()
-$low  = $prices[0];
-$high = $prices[0];
+    $p1 = $_POST['p1'];
+    $p2 = $_POST['p2'];
+    $p3 = $_POST['p3'];
+    $p4 = $_POST['p4'];
+    $p5 = $_POST['p5'];
 
-for ($i = 1; $i &lt; count($prices); $i++) {
-    if ($prices[$i] &lt; $low) {
-        $low = $prices[$i];
-    }
-    if ($prices[$i] &gt; $high) {
-        $high = $prices[$i];
-    }
+    // start from the first price, then compare the rest.
+    // only if and &gt; &lt; , as the constraint demands.
+    $max = $p1;
+    if ($p2 &gt; $max) $max = $p2;
+    if ($p3 &gt; $max) $max = $p3;
+    if ($p4 &gt; $max) $max = $p4;
+    if ($p5 &gt; $max) $max = $p5;
+
+    $min = $p1;
+    if ($p2 &lt; $min) $min = $p2;
+    if ($p3 &lt; $min) $min = $p3;
+    if ($p4 &lt; $min) $min = $p4;
+    if ($p5 &lt; $min) $min = $p5;
+
+    echo "&lt;p style='color:green'&gt;Max = $" . $max . "&lt;/p&gt;";
+    echo "&lt;p style='color:red'&gt;Min = $" . $min . "&lt;/p&gt;";
 }
-
-echo "&lt;p style='color:green'&gt; Highest price = $" . $high . "&lt;/p&gt;";
-echo "&lt;p style='color:red'&gt;   Lowest price  = $" . $low  . "&lt;/p&gt;";
 ?&gt;</code></pre></details>
 <details><summary>Where the marks are</summary><ul>
 <li><b>Obey the constraint.</b> Using <code>min()</code> here throws away the
@@ -401,9 +408,18 @@ echo "&lt;p style='color:red'&gt;   Lowest price  = $" . $low  . "&lt;/p&gt;";
   value can be neither the new highest nor the new lowest.</li>
 <li>The colours are part of the question. <code>style='color:green'</code>
   inline is enough; he asks for "dynamic CSS styling", not a stylesheet.</li>
-<li>Putting the five fields in an array first makes the loop possible. Five
-  separate variables and a ladder of ifs also works, but it is longer and
-  easier to get wrong under time.</li>
+<li><b>He writes two different form styles, and both are his.</b> In
+  <i>Problems Set I</i> the form is plain and self-posting:
+  <code>&lt;form method="POST"&gt;</code> with no <code>action</code>, plain
+  <code>type="text"</code> fields, <code>&lt;br&gt;</code> between them, and a
+  <b>named</b> submit button guarded by <code>isset($_POST['submit'])</code>.
+  In <i>Lesson 07</i> the Login form is dressed up, with
+  <code>action</code>, <code>&lt;fieldset&gt;&lt;legend&gt;</code>,
+  <code>&lt;label&gt;</code> and <code>required</code>. Either will be
+  accepted &mdash; match whichever the question looks like.</li>
+<li>A ladder of single-line <code>if</code>s is the shape this constraint
+  asks for. An array and a loop also works, but the ladder is what the
+  wording points at and it is harder to get wrong under time.</li>
 </ul></details></div>
 </div>
 <div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
