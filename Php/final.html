@@ -593,7 +593,35 @@ Desk Lamp      Furniture          8    45.50</code></pre>
       line.</p>
   </div>
 
-  <h2>3 &middot; PHP talking to MySQL &mdash; his <code>db.php</code></h2>
+  <h2>3 &middot; His Database Connection Algorithm</h2>
+  <p>Straight off his slide. <b>Whatever API you use, the steps are the
+    same</b>, and writing them down the margin before you start is how you
+    never drop one under time pressure.</p>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Step</th><th>What that looks like</th></tr>
+    <tr><td class="r">1</td><td>Connect to the database</td>
+        <td><code>mysqli_connect(...)</code> or
+            <code>new mysqli(...)</code></td></tr>
+    <tr><td class="r">2</td><td>Handle connection errors</td>
+        <td><code>if(!$conn)</code> or
+            <code>if($con-&gt;connect_error)</code> then
+            <code>die(...)</code></td></tr>
+    <tr><td class="r">3</td><td>Execute the SQL query</td>
+        <td><code>mysqli_query()</code> / <code>prepare()</code> +
+            <code>execute()</code></td></tr>
+    <tr><td class="r">4</td><td>Process the results</td>
+        <td><code>while($row = ...fetch_assoc())</code></td></tr>
+    <tr><td class="r">5</td><td>Free resources and close</td>
+        <td><code>mysqli_close($conn)</code></td></tr>
+  </table></div>
+  <p class="note">He also names the three APIs: the old <b>mysql</b>
+    extension (dead, do not use), <b>mysqli</b> &mdash; MySQL Improved, which
+    has <b>both</b> a procedural and an object-oriented form &mdash; and
+    <b>PDO</b>, which works with other databases too but cannot use every
+    MySQL feature. And three ways to manage the database itself: the
+    <b>command line</b>, <b>phpMyAdmin</b> and <b>MySQL Workbench</b>.</p>
+
+  <h2>4 &middot; PHP talking to MySQL &mdash; her <code>db.php</code></h2>
 <pre><code>&lt;?php
 // db.php - database connection
 $host   = "localhost";
@@ -609,7 +637,7 @@ if (!$conn) {
     <b>empty string</b>. That file is then pulled into every page with
     <code>require "db.php";</code>.</p>
 
-  <h2>4 &middot; Fetch the rows into a multidimensional array</h2>
+  <h2>5 &middot; Fetch the rows into a multidimensional array</h2>
   <p>His project requires this exact shape: <b>store all fetched records in
     an array before rendering the table</b>.</p>
 <pre><code>$sql = "SELECT name, category, quantity, price FROM items
@@ -642,6 +670,155 @@ echo $inventory[1]["name"];      // row 1, column "name"</code></pre>
   <p class="note">The three lines to memorise, in order:
     <b>connect &rarr; query &rarr; while fetch</b>. Every database question
     hangs off those three.</p>
+
+  <h2>6 &middot; The way he writes it in Lab 01 &mdash; the arrows</h2>
+  <p><b>Careful: his own lab does not use <code>mysqli_connect</code>.</b> It
+    uses the <b>object-oriented</b> form of the same extension. Same work,
+    different spelling, and you must not mix the two in one answer.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Procedural &mdash; pass the thing in</th>
+        <th>Object-oriented &mdash; hang it off the thing</th></tr>
+    <tr><td><code>mysqli_connect($h,$u,$p,$db)</code></td>
+        <td><code>new mysqli($h,$u,$p,$db)</code></td></tr>
+    <tr><td><code>mysqli_connect_error()</code></td>
+        <td><code>$con-&gt;connect_error</code></td></tr>
+    <tr><td><code>mysqli_query($conn,$sql)</code></td>
+        <td><code>$con-&gt;query($sql)</code></td></tr>
+    <tr><td><code>mysqli_num_rows($result)</code></td>
+        <td><code>$result-&gt;num_rows</code></td></tr>
+    <tr><td><code>mysqli_fetch_assoc($result)</code></td>
+        <td><code>$result-&gt;fetch_assoc()</code></td></tr>
+  </table></div>
+
+  <p>His Lab 01 &mdash; <i>create a login form, connect to the phpMyAdmin
+    database, and say valid or invalid</i> &mdash; solved his way:</p>
+<pre><code>&lt;?php
+$email    = $_POST['email'];
+$password = $_POST['password'];
+
+// Database connection here
+$con = new mysqli("localhost", "root", "", "database2");
+if ($con-&gt;connect_error){
+    die("Failed to connect".$con-&gt;connect_error);
+}else{
+    $st = $con-&gt;prepare("select * from registration where email=?");
+    $st-&gt;bind_param("s", $email);
+    $st-&gt;execute();
+    $st_result = $st-&gt;get_result();
+
+    if($st_result-&gt;num_rows &gt; 0){
+        $data = $st_result-&gt;fetch_assoc();
+        if($data['password'] === $password){
+            echo "&lt;h2&gt; Login Successfully&lt;/h2&gt;";
+        }else {
+            echo "&lt;h2&gt; Invalid Email or password &lt;/h2&gt;";
+        }
+    }else{
+        echo "&lt;h2&gt; Invalid Email and Password &lt;/h2&gt;";
+    }
+}
+?&gt;</code></pre>
+  <p>and the form that feeds it:</p>
+<pre><code>&lt;form action="login.php" method="post"&gt;
+  &lt;fieldset&gt; &lt;legend&gt; Login Form&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="email"&gt; Email&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label for="password"&gt; password&lt;/label&gt;
+    &lt;input type="password" name="password" required&gt;&lt;/p&gt;
+    &lt;input type="submit" value="login"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>What to copy from him</th><th>Why</th></tr>
+    <tr><td><b>Two different messages</b> &mdash; "Invalid Email or password"
+      when the email exists but the password is wrong, "Invalid Email and
+      Password" when the email is not there at all</td>
+      <td>It shows you understood that <code>num_rows</code> and the password
+        test answer two different questions</td></tr>
+    <tr><td><code>num_rows &gt; 0</code> <b>before</b> touching
+      <code>$data</code></td><td>Reading a row that was never found is how
+        you get a blank page</td></tr>
+    <tr><td><code>===</code> on the password</td>
+      <td>Identical, not merely equal &mdash; no type juggling on a
+        credential</td></tr>
+    <tr><td>The commented-out <code>//echo $email;</code></td>
+      <td>His own debugging habit: print the variable to prove it arrived
+        before you blame the database</td></tr>
+  </table></div>
+
+  <h2>7 &middot; SQL injection, and his two defences</h2>
+  <p>Pasting what the user typed straight into a query is the commonest
+    attack on the web. His deck gives exactly two defences:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Defence</th><th>How</th></tr>
+    <tr><td>Sanitise the input</td>
+        <td><code>mysqli_real_escape_string($conn, $email)</code> strips the
+          special characters</td></tr>
+    <tr><td><b>Prepared statements</b></td>
+        <td>The query and the values travel <b>separately</b>, so a value can
+          never become SQL. This is the better one, and it is what he
+          uses.</td></tr>
+  </table></div>
+<pre><code>$sql = "SELECT Title, CopyrightYear FROM Books WHERE ID=?";
+if ($statement = mysqli_prepare($connection, $sql)) {
+    mysqli_stmt_bind_param($statement, 'i', $id);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_bind_result($statement, $title, $year);
+    while (mysqli_stmt_fetch($statement)) {
+        echo $title . '-' . $year . '&lt;br/&gt;';
+    }
+}</code></pre>
+  <p class="note">The <code>?</code> is a <b>placeholder</b>. The letter in
+    <code>bind_param</code> is the type of the value going into it:
+    <b>s</b> string, <b>i</b> integer, <b>d</b> double, <b>b</b> blob &mdash;
+    one letter per <code>?</code>, in order.</p>
+
+  <h2>8 &middot; His assignment table, and what he asks of it</h2>
+  <p>This is the table he builds and queries in the MySQL videos. The
+    <a href="#trace">tracing panel</a> has eight questions on it, all run for
+    real.</p>
+<pre><code>CREATE TABLE employees (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    full_name  VARCHAR(50) NOT NULL,
+    department VARCHAR(50) NOT NULL,
+    salary     INT(11)     NOT NULL
+);
+
+INSERT INTO employees (full_name, department, salary)
+VALUES
+('John Smith', 'Sales', 55000),
+('Sarah Jones', 'Marketing', 72000),
+('Mike Brown', 'Sales', 48000),
+('Emily Davis', 'IT', 85000),
+('Jessica Wilson', 'Marketing', 68000);</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>His task</th><th>The query</th></tr>
+    <tr><td>4 &mdash; names and salaries only, no asterisk</td>
+        <td><code>SELECT full_name, salary FROM employees;</code></td></tr>
+    <tr><td>5 &mdash; only the Sales department</td>
+        <td><code>SELECT * FROM employees WHERE department = 'Sales';</code></td></tr>
+    <tr><td>6 &mdash; names starting with J</td>
+        <td><code>SELECT * FROM employees WHERE full_name LIKE 'J%';</code></td></tr>
+    <tr><td>7 &mdash; the top 2 earners</td>
+        <td><code>SELECT * FROM employees ORDER BY salary DESC LIMIT 2;</code></td></tr>
+    <tr><td>8 &mdash; promote employee 3</td>
+        <td><code>UPDATE employees SET department = 'Management',
+          salary = 60000 WHERE id = 3;</code></td></tr>
+    <tr><td>9 &mdash; employee 1 has left</td>
+        <td><code>DELETE FROM employees WHERE id = 1;</code></td></tr>
+  </table></div>
+  <div class="trap">
+    <p><b>His own words on Task 8:</b> include the condition
+      <code>WHERE id = 3</code> <b>so only his record is changed</b>. On Task
+      9: you <b>must</b> use <code>WHERE id = 1</code> to ensure safety.
+      He says it twice in one assignment. It will be on the paper.</p>
+    <p><b>Two wildcards, not one.</b> <code>%</code> is any number of
+      characters, <code>_</code> is exactly one. <code>'J%'</code> starts with
+      J &mdash; and it catches <b>Jessica as well as John</b>.</p>
+    <p><b>Deleting does not renumber.</b> After Task 9 the ids are 2, 3, 4, 5
+      and the next insert is 6. PHP's <code>array_shift()</code> renumbers;
+      <code>AUTO_INCREMENT</code> never does.</p>
+  </div>
 
   <div class="trap">
     <p><b>About <code>if(!$conn)</code>.</b> Write it &mdash; it is in his own
@@ -811,6 +988,22 @@ DELETE FROM items WHERE id = 5;                -- never without WHERE</code></pr
       one each time a line changes it. Never hold a loop in your head &mdash;
       three turns in, everyone loses it.</p>
   </div>
+
+  <h2>What does this query return?</h2>
+  <p class="lede">Eight of them, on <b>his own table</b> &mdash; the one he
+    builds and queries in the MySQL videos. Tasks 4 to 9 of his assignment are
+    in here. Every answer was produced by running the query.</p>
+  <div class="tablewrap"><table>
+    <tr><th>id</th><th>full_name</th><th>department</th><th>salary</th></tr>
+    <tr><td>1</td><td>John Smith</td><td>Sales</td><td class="r">55000</td></tr>
+    <tr><td>2</td><td>Sarah Jones</td><td>Marketing</td><td class="r">72000</td></tr>
+    <tr><td>3</td><td>Mike Brown</td><td>Sales</td><td class="r">48000</td></tr>
+    <tr><td>4</td><td>Emily Davis</td><td>IT</td><td class="r">85000</td></tr>
+    <tr><td>5</td><td>Jessica Wilson</td><td>Marketing</td><td class="r">68000</td></tr>
+  </table></div>
+  <p class="note">Each query below starts from <b>this</b> table, not from
+    what the query before it left behind.</p>
+  <div id="sqlq"></div>
 </section>
 
 <!-- ============================ MOCK ============================ -->
@@ -1426,6 +1619,116 @@ var MCQ = [
   ],
   "a": 1,
   "w": "<b>One row per call</b>, keyed by column name &mdash; which is why it lives inside <code>while($row = mysqli_fetch_assoc($result))</code>. When the rows run out it returns <code>null</code> and the loop stops."
+ },
+ {
+  "q": "In his Database Connection Algorithm, what comes <b>straight after</b> \"Connect to the database\"?",
+  "o": [
+   "Execute the SQL query",
+   "Handle connection errors",
+   "Process the results",
+   "Close the connection"
+  ],
+  "a": 1,
+  "w": "His five steps, in order: <b>1 connect &middot; 2 handle connection errors &middot; 3 execute the query &middot; 4 process the results &middot; 5 free resources and close</b>. Writing them in this order is how you never forget a step under pressure."
+ },
+ {
+  "q": "Which API does he use in the Lab 01 login, <code>$con = new mysqli(...)</code>?",
+  "o": [
+   "the old mysql extension",
+   "mysqli, object-oriented",
+   "mysqli, procedural",
+   "PDO"
+  ],
+  "a": 1,
+  "w": "<b>mysqli object-oriented.</b> <code>new mysqli(...)</code> then arrows: <code>$con-&gt;connect_error</code>, <code>$con-&gt;prepare()</code>. The procedural form of the same thing is <code>mysqli_connect()</code> and <code>mysqli_query()</code>. His deck teaches both; his lab uses the arrows."
+ },
+ {
+  "q": "The object-oriented way to write <code>mysqli_fetch_assoc($result)</code> is:",
+  "o": [
+   "<code>$result::fetch_assoc()</code>",
+   "<code>$result-&gt;fetch_assoc()</code>",
+   "<code>fetch_assoc($result)</code>",
+   "<code>$result.fetch_assoc()</code>"
+  ],
+  "a": 1,
+  "w": "Procedural passes the thing in as the first argument; object-oriented hangs it off the thing with <code>-&gt;</code>. Same function, two spellings. <b>Never mix them in one answer.</b>"
+ },
+ {
+  "q": "<code>SELECT * FROM employees WHERE full_name LIKE 'J%';</code> &mdash; what does <code>%</code> mean?",
+  "o": [
+   "exactly one character",
+   "any number of characters, including none",
+   "a percentage",
+   "a comment"
+  ],
+  "a": 1,
+  "w": "<code>%</code> is \"anything, any length\". <code>'J%'</code> means <b>starts with J</b>. <code>_</code> is the one that means exactly one character. <code>'%J%'</code> would mean \"has a J anywhere\"."
+ },
+ {
+  "q": "After <code>DELETE FROM employees WHERE id = 1;</code> the remaining ids are 2, 3, 4, 5. What happens to id 1?",
+  "o": [
+   "the rows renumber to 1, 2, 3, 4",
+   "the gap stays; the next insert carries on from 6",
+   "id 2 becomes id 1",
+   "an error, ids must be continuous"
+  ],
+  "a": 1,
+  "w": "<b>The gap stays.</b> <code>AUTO_INCREMENT</code> never goes backwards and never renumbers. This is the opposite of <code>array_shift()</code> in PHP, which does renumber &mdash; a favourite pair of questions."
+ },
+ {
+  "q": "A prepared statement protects you from:",
+  "o": [
+   "XSS",
+   "SQL injection",
+   "slow pages",
+   "wrong passwords"
+  ],
+  "a": 1,
+  "w": "It sends the <b>query</b> and the <b>values</b> separately, so a value can never turn into SQL. <code>htmlspecialchars()</code> is the one that stops XSS. His deck lists two defences: <b>sanitise the input</b> (<code>mysqli_real_escape_string()</code>) or <b>use prepared statements</b>."
+ },
+ {
+  "q": "In <code>$st-&gt;bind_param(\"s\", $email)</code>, what is the <code>\"s\"</code>?",
+  "o": [
+   "the name of the column",
+   "the type of the value &mdash; string",
+   "silent mode",
+   "the table alias"
+  ],
+  "a": 1,
+  "w": "The type letters are <b>s</b> string, <b>i</b> integer, <b>d</b> double, <b>b</b> blob. One letter per <code>?</code>, in the same order: two placeholders, an integer then a string, is <code>\"is\"</code>."
+ },
+ {
+  "q": "<code>$st_result-&gt;num_rows</code> is used to:",
+  "o": [
+   "count the columns",
+   "check whether the query found anything at all",
+   "close the result",
+   "number the rows for printing"
+  ],
+  "a": 1,
+  "w": "It is the guard in his lab: <code>if($st_result-&gt;num_rows &gt; 0)</code> means \"we found the user\"; the <code>else</code> prints <i>Invalid Email and Password</i>. Without it you print an empty table and say nothing."
+ },
+ {
+  "q": "Which is <b>not</b> a way to manage a MySQL database in his deck?",
+  "o": [
+   "the command line interface",
+   "phpMyAdmin",
+   "MySQL Workbench",
+   "Visual Studio Code"
+  ],
+  "a": 3,
+  "w": "He lists three management tools: <b>CLI, phpMyAdmin, MySQL Workbench</b>. VS Code is where you write the PHP, not where you manage the database."
+ },
+ {
+  "q": "Why does his deck say not to hard-code the connection details in every page?",
+  "o": [
+   "they are slow",
+   "they change from development to testing to production",
+   "MySQL forbids it",
+   "they take up memory"
+  ],
+  "a": 1,
+  "w": "Put them in one central file &mdash; <code>db.php</code> &mdash; and <code>require</code> it. When the host or password changes you edit <b>one</b> line, not twenty."
  }
 ];
 
@@ -1499,6 +1802,36 @@ var TF = [
   "q": "<code>mysqli_query()</code> on its own prints the rows it found.",
   "a": false,
   "w": "<b>False.</b> It hands back a <b>result</b>. You still have to walk it with <code>mysqli_fetch_assoc()</code> and <code>echo</code> the values yourself."
+ },
+ {
+  "q": "<code>mysqli_query()</code> and <code>$con-&gt;query()</code> do the same job.",
+  "a": true,
+  "w": "True. One is the procedural spelling, the other object-oriented. Pick one style and keep it for the whole answer."
+ },
+ {
+  "q": "<code>LIKE 'J%'</code> finds names that <b>end</b> with J.",
+  "a": false,
+  "w": "<b>False &mdash; it finds names that START with J.</b> The <code>%</code> stands for whatever follows. <code>'%J'</code> is the one that means \"ends with J\"."
+ },
+ {
+  "q": "A <code>SELECT</code> with no matching rows causes an error.",
+  "a": false,
+  "w": "<b>False.</b> It returns an <b>empty result</b>, which is why you test <code>num_rows &gt; 0</code> before you print."
+ },
+ {
+  "q": "<code>mysqli_real_escape_string()</code> is one of the two defences against SQL injection in his deck.",
+  "a": true,
+  "w": "True. His two are: sanitise the user input with <code>mysqli_real_escape_string()</code>, or use prepared statements. Prepared statements are the better one."
+ },
+ {
+  "q": "In <code>UPDATE employees SET salary = 60000 WHERE id = 3;</code> the <code>WHERE</code> is optional.",
+  "a": false,
+  "w": "<b>False.</b> Drop it and every employee gets 60000. His assignment says it word for word: include <code>WHERE id = 3</code> <b>so only his record is changed</b>."
+ },
+ {
+  "q": "You must close the connection with <code>mysqli_close()</code> or the data is lost.",
+  "a": false,
+  "w": "<b>False.</b> PHP closes it by itself when the script ends, and the data was already saved. Closing is step 5 of his algorithm &mdash; good manners and good marks, not a rescue."
  }
 ];
 
@@ -1612,6 +1945,163 @@ var TRACE = [
   ],
   "a": 1,
   "w": "Two commas in a row make an <b>empty piece</b> &mdash; <code>explode</code> never throws it away. So 4 pieces, and the join shows the gap. <code>$parts[3]</code> is the fourth: bag."
+ },
+ {
+  "code": "$con = new mysqli(\"localhost\", \"root\", \"\", \"company_db\");\nif ($con->connect_error){\n    die(\"Failed to connect\".$con->connect_error);\n}else{\n    echo \"Connected\";\n}",
+  "o": [
+   "Connected",
+   "Failed to connect",
+   "nothing",
+   "Connected twice"
+  ],
+  "a": 0,
+  "w": "His Lab 01 shape exactly. <code>connect_error</code> is <b>empty</b> when all is well, so the <code>if</code> is false and the <code>else</code> runs. Note the arrows: this is the <b>object-oriented</b> mysqli, <code>new mysqli(...)</code>, not <code>mysqli_connect(...)</code>."
+ },
+ {
+  "code": "$sql = \"SELECT * FROM employees ORDER BY full_name\";\nif ($result = mysqli_query($connection, $sql)) {\n    while($row = mysqli_fetch_assoc($result))\n    {\n        echo $row['full_name'];\n        echo \"<br/>\";\n    }\n}",
+  "o": [
+   "John, Sarah, Mike, Emily, Jessica",
+   "Emily, Jessica, John, Mike, Sarah",
+   "Emily, Jessica, John, Mike, Sarah, then an error",
+   "Sarah, Mike, John, Jessica, Emily"
+  ],
+  "a": 1,
+  "w": "<code>ORDER BY</code> on text is <b>alphabetical</b>, not the order you typed them in. And <b>Jessica comes before John</b> &mdash; both start \"J\", so MySQL compares the second letter, and e is before o."
+ },
+ {
+  "code": "$st = $con->prepare(\"select * from employees where department=?\");\n$dept = \"Marketing\";\n$st->bind_param(\"s\", $dept);\n$st->execute();\n$st_result = $st->get_result();\necho $st_result->num_rows;",
+  "o": [
+   "1",
+   "2",
+   "5",
+   "0"
+  ],
+  "a": 1,
+  "w": "Sarah Jones and Jessica Wilson are the two in Marketing. The chain is always the same four lines: <b>prepare &rarr; bind_param &rarr; execute &rarr; get_result</b>, and only then can you ask for <code>num_rows</code>."
+ },
+ {
+  "code": "$result = mysqli_query($conn, \"SELECT * FROM employees WHERE id = 99\");\nif($result){\n    echo \"A\";\n}\nif(mysqli_num_rows($result) > 0){\n    echo \"B\";\n}\necho \"C\";",
+  "o": [
+   "ABC",
+   "AC",
+   "C",
+   "BC"
+  ],
+  "a": 1,
+  "w": "<b>The trap that costs marks.</b> A query that finds nothing still <b>succeeds</b>, so <code>$result</code> is truthy and \"A\" prints. Only <code>num_rows</code> tells you whether anything was found, so \"B\" does not. \"Did it run\" and \"did it find something\" are two different questions."
+ },
+ {
+  "code": "$row = mysqli_fetch_assoc($result);\necho $row[\"full_name\"];\necho $row[0];",
+  "o": [
+   "the name, then the name again",
+   "the name, then a warning and nothing",
+   "the name, then the id",
+   "two warnings"
+  ],
+  "a": 1,
+  "w": "<code>fetch_assoc</code> gives keys that are the <b>column names only</b> &mdash; there is no <code>[0]</code>. That is <code>fetch_row</code>, which gives numbers instead. <code>fetch_array</code> gives both."
+ },
+ {
+  "code": "$total = 0;\nwhile($row = mysqli_fetch_assoc($result)){\n    $total = $total + $row[\"salary\"];\n}\necho $total;\nwhile($row = mysqli_fetch_assoc($result)){\n    echo \"again\";\n}",
+  "o": [
+   "328000, then \"again\" five times",
+   "328000, and nothing more",
+   "0, then \"again\" five times",
+   "an error on the second loop"
+  ],
+  "a": 1,
+  "w": "<b>A result set can only be walked once.</b> The pointer is sitting at the end after the first loop, so the second one never starts. This is exactly why his project says to copy the rows into an array first &mdash; then you can use them as often as you like."
+ }
+];
+
+var SQLQ = [
+ {
+  "code": "SELECT full_name, salary FROM employees;",
+  "o": [
+   "all 5 rows, all 4 columns",
+   "all 5 rows, 2 columns",
+   "2 rows",
+   "an error, no WHERE"
+  ],
+  "a": 1,
+  "w": "His <b>Task 4</b>: naming the columns instead of <code>*</code> hides the ones you did not ask for. Every row still comes back &mdash; columns and rows are chosen by two different parts of the query."
+ },
+ {
+  "code": "SELECT * FROM employees WHERE department = 'Sales';",
+  "o": [
+   "John Smith and Mike Brown",
+   "John Smith only",
+   "Mike Brown only",
+   "all 5"
+  ],
+  "a": 0,
+  "w": "His <b>Task 5</b>. Two people work in Sales. Note the <b>single quotes</b> round the text &mdash; numbers take none."
+ },
+ {
+  "code": "SELECT * FROM employees WHERE full_name LIKE 'J%';",
+  "o": [
+   "John Smith only",
+   "John Smith and Jessica Wilson",
+   "nobody",
+   "all 5"
+  ],
+  "a": 1,
+  "w": "His <b>Task 6</b>, and the trap in it: <b>Jessica</b> starts with J too. Everyone writes John and stops. Read every row before you answer a LIKE question."
+ },
+ {
+  "code": "SELECT * FROM employees ORDER BY salary DESC LIMIT 2;",
+  "o": [
+   "Mike Brown and John Smith",
+   "Emily Davis and Sarah Jones",
+   "Emily Davis only",
+   "Sarah Jones and Jessica Wilson"
+  ],
+  "a": 1,
+  "w": "His <b>Task 7</b>: \"the top 2 highest earners\". <code>DESC</code> puts the biggest first (85000, 72000) and <code>LIMIT 2</code> keeps the first two of that order. Without <code>DESC</code> you would get the two <b>lowest</b>."
+ },
+ {
+  "code": "UPDATE employees\nSET department = 'Management', salary = 60000\nWHERE id = 3;",
+  "o": [
+   "every employee is changed",
+   "only Mike Brown is changed",
+   "an error, two columns at once",
+   "only the salary changes"
+  ],
+  "a": 1,
+  "w": "His <b>Task 8</b>. One <code>SET</code> can change as many columns as you like, separated by commas. His own sheet says why the <code>WHERE</code> is there: <b>so only his record is changed</b>."
+ },
+ {
+  "code": "UPDATE employees SET salary = 1;",
+  "o": [
+   "nothing, it is invalid",
+   "every row gets salary 1",
+   "only row 1",
+   "an error about the missing WHERE"
+  ],
+  "a": 1,
+  "w": "<b>MySQL does not stop you.</b> We ran it on a throwaway copy and all five salaries became 1. There is no warning and no undo. This is his pro-tip, and it is worth a whole question."
+ },
+ {
+  "code": "DELETE FROM employees WHERE id = 1;\nSELECT COUNT(*) FROM employees;",
+  "o": [
+   "5",
+   "4",
+   "1",
+   "0"
+  ],
+  "a": 1,
+  "w": "His <b>Task 9</b>: John Smith leaves, four remain. <code>COUNT(*)</code> counts rows, and the ids left are <b>2, 3, 4, 5</b> &mdash; the gap where 1 was never closes up."
+ },
+ {
+  "code": "SELECT full_name FROM employees WHERE full_name LIKE '_a%';",
+  "o": [
+   "Sarah Jones",
+   "Sarah Jones and Emily Davis",
+   "nobody",
+   "all the names with an a"
+  ],
+  "a": 0,
+  "w": "<code>_</code> is <b>exactly one</b> character, so this means \"any first letter, then an a\". <b>S-a</b>rah qualifies; Emily Davis has an a but not in second place. Mixing up <code>_</code> and <code>%</code> is the classic LIKE mistake."
  }
 ];
 
@@ -1640,7 +2130,7 @@ function block(box, list, sec, label){
       item.o.forEach(function(opt, j){
         html += '<button class="opt" type="button" data-s="' + sec + '" data-i="' + i +
                 '" data-j="' + j + '"><span class="k">' + "abcd"[j] + ')</span>' +
-                (sec === "r" ? '<code>' + opt + '</code>' : opt) + '</button>';
+                (sec === "r" || sec === "q" ? '<code>' + opt + '</code>' : opt) + '</button>';
       });
     }
     html += '<div class="why" id="why-' + sec + '-' + i + '" hidden></div></div>';
@@ -1648,12 +2138,15 @@ function block(box, list, sec, label){
   document.getElementById(box).innerHTML = html;
 }
 
-function setOf(sec){ return sec === "m" ? MCQ : sec === "t" ? TF : TRACE; }
+function setOf(sec){
+  return sec === "m" ? MCQ : sec === "t" ? TF : sec === "q" ? SQLQ : TRACE;
+}
 
 function renderAll(){
   block("mcq",   MCQ,   "m", "Question");
   block("tf",    TF,    "t", "Question");
   block("trace", TRACE, "r", "Snippet");
+  block("sqlq",  SQLQ,  "q", "Query");
 }
 
 /* A FALSE answer is a real answer, so answered-ness is tracked by key
@@ -1683,7 +2176,7 @@ function answer(sec, i, j){
 function updateScore(){
   var done = 0, right = 0;
   Object.keys(state).forEach(function(k){ done++; if (state[k]) right++; });
-  var total = MCQ.length + TF.length + TRACE.length;
+  var total = MCQ.length + TF.length + TRACE.length + SQLQ.length;
   Array.prototype.forEach.call(document.querySelectorAll(".sc"), function(el){
     el.innerHTML = "<b>" + right + "</b> right of " + done + " answered &nbsp;&middot;&nbsp; " +
                    (total - done) + " left";
