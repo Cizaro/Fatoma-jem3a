@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final A &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 90px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px;margin-bottom:8px}
+h1{font-size:26px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+.rules{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 18px;margin:18px 0;font-size:15px}
+.rules b{color:var(--am)}
+h2.sec{font-size:20px;margin:36px 0 4px;padding-top:14px;
+border-top:1px solid var(--b)}
+h2.sec span{color:var(--d);font-size:14px;font-weight:400}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 16px;margin:14px 0}
+.qn{color:var(--ac);font-weight:600;font-size:14px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+.qt{margin:6px 0 10px}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{font:14px/1.55 ui-monospace,Consolas,monospace}
+.qt code,.why code,li code,p code,td code{background:#0d1117;padding:1px 5px;
+border-radius:4px;font-size:13px}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+.nav{margin:14px 0;font-size:14px}
+.nav a{color:var(--ac);text-decoration:none;margin-right:14px}
+.nav a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:#0d1117}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+ul{padding-left:22px}
+ol{padding-left:24px}
+@media(max-width:700px){.wrap{padding:16px 12px 96px}h1{font-size:21px}}
+</style></head><body>
+<div class="wrap"><header>
+<h1>MIT320 &mdash; Mock Final A</h1>
+<p class="meta">Information Systems Development &middot; Final Exam &middot; 90 minutes &middot; Wednesday 14 January, 8:30</p></header>
+<p class="nav"><a href="../final.html">&larr; Revision site</a><a href="mock-final-a.html">Paper A</a><a href="mock-final-b.html">Paper B</a><a href="mock-final-c.html">Paper C</a></p>
+<div class="rules"><p>The whole paper in his four sections. Nothing here is invented: every question names the lesson and page it comes from.</p><p><b>Sit it properly.</b> Paper, pen, 90 minutes on the clock below, nothing else open. Write Section III and Section IV out by hand before you reveal anything &mdash; reading an answer teaches you almost nothing, producing one teaches you everything.</p><p><b>Section II needs a reason.</b> For every statement you mark false, he wants a brief justification. Write it in the box.</p></div>
+<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 10 questions</span></h2>
+<div class="q"><span class="src">L03 p22</span><span class="qn">1.</span><div class="qt">Which operator joins two strings in PHP?</div>
+<button class="opt" data-j="0" onclick="mark('m',0,0,this)">+</button>
+<button class="opt" data-j="1" onclick="mark('m',0,1,this)">&</button>
+<button class="opt" data-j="2" onclick="mark('m',0,2,this)">.</button>
+<button class="opt" data-j="3" onclick="mark('m',0,3,this)">++</button>
+<div class="why" id="w-m0">His words: PHP uses <b>the period character</b> for concatenation, because the plus would instruct PHP to do the best it could to <i>add</i> the two things together, converting if necessary.</div></div>
+<div class="q"><span class="src">L03 p20</span><span class="qn">2.</span><div class="qt"><code>$total = 5;  $next = 10 + $total++;</code> &mdash; afterwards:</div>
+<button class="opt" data-j="0" onclick="mark('m',1,0,this)">$total is 5, $next is 15</button>
+<button class="opt" data-j="1" onclick="mark('m',1,1,this)">$total is 6, $next is 15</button>
+<button class="opt" data-j="2" onclick="mark('m',1,2,this)">$total is 6, $next is 16</button>
+<button class="opt" data-j="3" onclick="mark('m',1,3,this)">$total is 5, $next is 16</button>
+<div class="why" id="w-m1">The <code>++</code> sits <b>after</b> the variable, so the old value 5 is used in the sum and only then does $total become 6. His own slide says these are "generally avoided in civilized code" &mdash; and this is why.</div></div>
+<div class="q"><span class="src">L03 p19, p29</span><span class="qn">3.</span><div class="qt">Which one is the <b>identity</b> operator?</div>
+<button class="opt" data-j="0" onclick="mark('m',2,0,this)"><code>==</code></button>
+<button class="opt" data-j="1" onclick="mark('m',2,1,this)"><code>===</code></button>
+<button class="opt" data-j="2" onclick="mark('m',2,2,this)"><code>=</code></button>
+<button class="opt" data-j="3" onclick="mark('m',2,3,this)"><code>!=</code></button>
+<div class="why" id="w-m2"><code>=</code> assigns, <code>==</code> is equality &mdash; and his slide warns it is "far more aggressive than in most other languages" about converting. <code>===</code> is identity: same value <b>and</b> same type.</div></div>
+<div class="q"><span class="src">L05 p12</span><span class="qn">4.</span><div class="qt"><code>count($days)</code> where <code>$days = array("Mon","Tue","Wed","Thu");</code> gives:</div>
+<button class="opt" data-j="0" onclick="mark('m',3,0,this)">3</button>
+<button class="opt" data-j="1" onclick="mark('m',3,1,this)">4</button>
+<button class="opt" data-j="2" onclick="mark('m',3,2,this)">5</button>
+<button class="opt" data-j="3" onclick="mark('m',3,3,this)">Thu</button>
+<div class="why" id="w-m3"><code>count()</code> is how many elements there are. Four items means 4, even though the last index is 3. That gap between "how many" and "last index" is the whole point of <code>$i &lt; count($stuff)</code> in his counted loop.</div></div>
+<div class="q"><span class="src">L05 p12</span><span class="qn">5.</span><div class="qt">Which removes the <b>first</b> item of an array?</div>
+<button class="opt" data-j="0" onclick="mark('m',4,0,this)"><code>array_pop()</code></button>
+<button class="opt" data-j="1" onclick="mark('m',4,1,this)"><code>array_shift()</code></button>
+<button class="opt" data-j="2" onclick="mark('m',4,2,this)"><code>unset()</code></button>
+<button class="opt" data-j="3" onclick="mark('m',4,3,this)"><code>array_push()</code></button>
+<div class="why" id="w-m4">From his table: <code>array_shift</code> removes the first item, <code>array_pop</code> removes the last, <code>array_push</code> adds to the end, <code>array_unshift</code> adds to the beginning, <code>unset</code> removes one particular key.</div></div>
+<div class="q"><span class="src">L04 p19</span><span class="qn">6.</span><div class="qt"><code>include "header.php";</code> and <code>require "header.php";</code> differ how?</div>
+<button class="opt" data-j="0" onclick="mark('m',5,0,this)">require runs first</button>
+<button class="opt" data-j="1" onclick="mark('m',5,1,this)">require <b>dies</b> if the file is missing</button>
+<button class="opt" data-j="2" onclick="mark('m',5,2,this)">include is faster</button>
+<button class="opt" data-j="3" onclick="mark('m',5,3,this)">no difference</button>
+<div class="why" id="w-m5">His exact wording: require "pull in the file here and <b>die if it is missing</b>". <code>include</code> carries on with a warning. There are <code>_once</code> versions of both, which refuse to pull the same file in twice.</div></div>
+<div class="q"><span class="src">L07 p19-20</span><span class="qn">7.</span><div class="qt">A form is written <code>&lt;form action="login.php" method="post"&gt;</code>. In login.php the email arrives as:</div>
+<button class="opt" data-j="0" onclick="mark('m',6,0,this)"><code>$_GET['email']</code></button>
+<button class="opt" data-j="1" onclick="mark('m',6,1,this)"><code>$_POST['email']</code></button>
+<button class="opt" data-j="2" onclick="mark('m',6,2,this)"><code>$email</code></button>
+<button class="opt" data-j="3" onclick="mark('m',6,3,this)"><code>$_FORM['email']</code></button>
+<div class="why" id="w-m6">The <code>method</code> decides the array. His Lab 01 opens with exactly <code>$email = $_POST['email'];</code>. The name in the brackets is the <code>name=</code> of the input, never its <code>id</code> and never its label.</div></div>
+<div class="q"><span class="src">L07 p20</span><span class="qn">8.</span><div class="qt">In his Lab 01, <code>$con = new mysqli("localhost","root","","database2");</code> &mdash; the last argument is:</div>
+<button class="opt" data-j="0" onclick="mark('m',7,0,this)">the password</button>
+<button class="opt" data-j="1" onclick="mark('m',7,1,this)">the table</button>
+<button class="opt" data-j="2" onclick="mark('m',7,2,this)">the database name</button>
+<button class="opt" data-j="3" onclick="mark('m',7,3,this)">the port</button>
+<div class="why" id="w-m7">The order is <b>host, user, password, database</b>. The password is the empty string because XAMPP's root has none by default. Get the order wrong and you get a connection error that looks like a wrong password.</div></div>
+<div class="q"><span class="src">VL02 03:23</span><span class="qn">9.</span><div class="qt">Which SQL statement is the <b>U</b> of CRUD?</div>
+<button class="opt" data-j="0" onclick="mark('m',8,0,this)"><code>SELECT</code></button>
+<button class="opt" data-j="1" onclick="mark('m',8,1,this)"><code>INSERT</code></button>
+<button class="opt" data-j="2" onclick="mark('m',8,2,this)"><code>UPDATE</code></button>
+<button class="opt" data-j="3" onclick="mark('m',8,3,this)"><code>DELETE</code></button>
+<div class="why" id="w-m8">He says it in the recording: <b>C</b>reate, <b>R</b>ead, <b>U</b>pdate, <b>D</b>elete. In SQL that is INSERT, SELECT, UPDATE, DELETE &mdash; and in his assignment each one gets its own phase.</div></div>
+<div class="q"><span class="src">VL01 Task 9</span><span class="qn">10.</span><div class="qt"><code>DELETE FROM employees;</code> with no WHERE does what?</div>
+<button class="opt" data-j="0" onclick="mark('m',9,0,this)">nothing, it is invalid</button>
+<button class="opt" data-j="1" onclick="mark('m',9,1,this)">deletes one row</button>
+<button class="opt" data-j="2" onclick="mark('m',9,2,this)">deletes <b>every</b> row</button>
+<button class="opt" data-j="3" onclick="mark('m',9,3,this)">asks you to confirm</button>
+<div class="why" id="w-m9">It empties the table, with no warning and no undo. His assignment spells out the defence: you <b>must</b> use the <code>WHERE</code> clause to ensure safety.</div></div>
+<h2 class="sec">Section II &mdash; True / False <span>&middot; 6 statements &middot; justify every false one</span></h2>
+<div class="q"><span class="src">L03 p8</span><span class="qn">1.</span><div class="qt">In PHP a variable name must start with a dollar sign followed by a letter or an underscore.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',0,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t0">True as written. Digits may follow, but a name may not <i>start</i> with one.</div></div>
+<div class="q"><span class="src">L03 p11-13</span><span class="qn">2.</span><div class="qt">Single quotes and double quotes behave the same way in a PHP string.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',1,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',1,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t1"><b>False.</b> Double quotes expand variables and escapes &mdash; <code>"$name\n"</code> prints the value and a newline. Single quotes print the text exactly as typed, <code>$name</code> and all.</div></div>
+<div class="q"><span class="src">L03 p15, L05 p12</span><span class="qn">3.</span><div class="qt"><code>echo</code> can take more than one value, separated by commas.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',2,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',2,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t2">True. His own loop does it: <code>echo "I=",$i," Val=",$stuff[$i],"\n";</code></div></div>
+<div class="q"><span class="src">L05 p13-14</span><span class="qn">4.</span><div class="qt">An array index in PHP must be a whole number.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',3,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',3,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t3"><b>False.</b> An array in PHP is an ordered map. Keys may be strings &mdash; <code>$stuff["course"]</code> &mdash; and they need not be sequential either.</div></div>
+<div class="q"><span class="src">L04 p3, p12</span><span class="qn">5.</span><div class="qt">A function must always be given a <code>return</code> statement.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',4,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',4,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t4"><b>False.</b> A function that only prints, or only sets something up, returns nothing at all. <code>return</code> is for handing a value back to whoever called.</div></div>
+<div class="q"><span class="src">L07 p16-18</span><span class="qn">6.</span><div class="qt">A SELECT that matches no rows is an error.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',5,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',5,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t5"><b>False.</b> It succeeds and returns an <b>empty</b> result set. That is why his Lab 01 tests <code>num_rows &gt; 0</code> before it reads anything.</div></div>
+<h2 class="sec">Section III &mdash; Code Output Tracing <span>&middot; 6 snippets &middot; write the exact output</span></h2>
+<div class="q"><span class="src">L03 p20-24 shape</span><span class="qn">1.</span>
+<pre><code>&lt;?php
+$out = "MIT";
+$out = $out . "320";
+$out .= " PHP";
+echo $out . "\n";
+$hits = 0;
+$hits += 3;
+echo "Hits: $hits\n";</code></pre>
+<textarea rows="3" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r0')">Show the output</button>
+<div class="ans" id="a-r0"><pre><code>MIT320 PHP
+Hits: 3</code></pre></div></div>
+<div class="q"><span class="src">L03 p23 shape</span><span class="qn">2.</span>
+<pre><code>&lt;?php
+$num = 48;
+$msg = $num > 100 ? "Large" : "Small";
+echo "First: $msg\n";
+$msg = ( $num % 2 == 0 ) ? "Even" : "Odd";
+echo "Second: $msg\n";</code></pre>
+<textarea rows="3" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r1')">Show the output</button>
+<div class="ans" id="a-r1"><pre><code>First: Small
+Second: Even</code></pre></div></div>
+<div class="q"><span class="src">L05 p16-17 shape</span><span class="qn">3.</span>
+<pre><code>&lt;?php
+$info = array();
+$info["city"]   = "Beirut";
+$info["course"] = "MIT320";
+foreach($info as $k => $v) {
+    echo "Key=",$k," Val=",$v,"\n";
+}
+echo count($info) . "\n";</code></pre>
+<textarea rows="4" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r2')">Show the output</button>
+<div class="ans" id="a-r2"><pre><code>Key=city Val=Beirut
+Key=course Val=MIT320
+2</code></pre></div></div>
+<div class="q"><span class="src">L05 p26 + L04 p8 shape</span><span class="qn">4.</span>
+<pre><code>&lt;?php
+$line = "red,green,blue,yellow";
+$parts = explode(",", $line);
+echo count($parts) . "\n";
+echo $parts[2] . "\n";
+echo implode(" - ", $parts) . "\n";</code></pre>
+<textarea rows="4" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r3')">Show the output</button>
+<div class="ans" id="a-r3"><pre><code>4
+blue
+red - green - blue - yellow</code></pre></div></div>
+<div class="q"><span class="src">L05 p12 shape</span><span class="qn">5.</span>
+<pre><code>&lt;?php
+$days = array("Mon","Tue","Wed","Thu");
+array_shift($days);
+array_push($days, "Fri");
+print_r($days);</code></pre>
+<textarea rows="8" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r4')">Show the output</button>
+<div class="ans" id="a-r4"><pre><code>Array
+(
+    [0] => Tue
+    [1] => Wed
+    [2] => Thu
+    [3] => Fri
+)</code></pre></div></div>
+<div class="q"><span class="src">L04 p13-15 shape</span><span class="qn">6.</span>
+<pre><code>&lt;?php
+function addTen($n) {
+    $n = $n + 10;
+    return $n;
+}
+$val = 5;
+addTen($val);
+echo "A: $val\n";
+$val = addTen($val);
+echo "B: $val\n";</code></pre>
+<textarea rows="3" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r5')">Show the output</button>
+<div class="ans" id="a-r5"><pre><code>A: 5
+B: 15</code></pre></div></div>
+<h2 class="sec">Section IV &mdash; Practical Coding Problems <span>&middot; 2 problems</span></h2>
+<div class="q"><span class="src">L04P p21-24 phrasing, L03 p46-47 form</span><span class="qn">Problem 1.</span><p>Write a PHP program that asks the user to enter <b>three decimal numbers</b>,
+obtains the three numbers from the user by three input fields, and displays the
+<b>sum</b>, the <b>average</b> and the <b>maximum</b> of the three numbers when the
+user clicks the button.</p>
+<p>Use the <b>POST</b> method. Round the average to <b>2 decimal places</b>.
+Display an error message if any field is left empty.</p>
+<details><summary>Model answer</summary><pre><code><!-- numbers.html -->
+&lt;form action="numbers.php" method="post"&gt;
+  &lt;fieldset&gt; &lt;legend&gt; Three Numbers&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="a"&gt; First&lt;/label&gt;
+    &lt;input type="number" step="any" name="a" required&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label for="b"&gt; Second&lt;/label&gt;
+    &lt;input type="number" step="any" name="b" required&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label for="c"&gt; Third&lt;/label&gt;
+    &lt;input type="number" step="any" name="c" required&gt;&lt;/p&gt;
+    &lt;input type="submit" value="calculate"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php   // numbers.php
+$a = $_POST['a'];
+$b = $_POST['b'];
+$c = $_POST['c'];
+
+if ($a == "" || $b == "" || $c == "") {
+    echo "&lt;h2&gt; Please fill all three fields &lt;/h2&gt;";
+} else {
+    $sum = $a + $b + $c;
+    $avg = round($sum / 3, 2);
+    $max = max($a, $b, $c);
+
+    echo "Sum = " . $sum . "&lt;br&gt;";
+    echo "Average = " . $avg . "&lt;br&gt;";
+    echo "Maximum = " . $max . "&lt;br&gt;";
+}
+?&gt;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li>Three inputs with <b>different <code>name=</code></b> values, and
+  <code>method="post"</code> pointing at the right file &mdash; the marks for
+  topic 5 live here.</li>
+<li>Reading all three out of <code>$_POST</code> before doing any arithmetic.</li>
+<li>The empty check <b>before</b> the calculation, not after.</li>
+<li><code>round($x, 2)</code> for the average &mdash; he asks for 2 decimal
+  places in his own circle exercise too.</li>
+<li><code>max()</code> rather than a hand-written if-ladder. It is in his
+  Lesson 4 math list, so use it.</li>
+</ul></details></div>
+<div class="q"><span class="src">VL01 Tasks 1-7, VL02 06:52 COUNT</span><span class="qn">Problem 2.</span><p>A database <code>company_db</code> contains one table:</p>
+<pre><code>employees ( id, full_name, department, salary )</code></pre>
+<p>Write the SQL query for each of the following:</p>
+<ol>
+<li>Insert a new employee: <b>Karim Saad</b>, department <b>IT</b>, salary <b>61000</b>.</li>
+<li>Show only the <b>full_name</b> and <b>salary</b> of every employee. Do not use the asterisk.</li>
+<li>Show all the data for the employees whose <b>full_name starts with the letter S</b>.</li>
+<li>Show the <b>three highest</b> paid employees.</li>
+<li><b>Count</b> how many employees work in the IT department.</li>
+<li>Employee number 4 has resigned. Remove <b>only</b> that record.</li>
+</ol>
+<details><summary>Model answer</summary><pre><code>-- 1
+INSERT INTO employees (full_name, department, salary)
+VALUES ('Karim Saad', 'IT', 61000);
+
+-- 2
+SELECT full_name, salary FROM employees;
+
+-- 3
+SELECT * FROM employees WHERE full_name LIKE 'S%';
+
+-- 4
+SELECT * FROM employees ORDER BY salary DESC LIMIT 3;
+
+-- 5
+SELECT COUNT(*) FROM employees WHERE department = 'IT';
+
+-- 6
+DELETE FROM employees WHERE id = 4;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li><b>Single quotes round the text, none round the numbers.</b> He writes it
+  that way every time in the recording.</li>
+<li>No <code>id</code> in the INSERT column list &mdash; it is
+  <code>AUTO_INCREMENT</code> and fills itself. His own sheet says so.</li>
+<li><code>LIKE 'S%'</code>, not <code>= 'S'</code>. The <code>%</code> is
+  "anything that follows".</li>
+<li><code>ORDER BY ... DESC</code> <b>then</b> <code>LIMIT</code>. Leave out
+  DESC and you have listed the three lowest paid.</li>
+<li>The <code>WHERE</code> on the DELETE is worth a mark on its own. Without
+  it the whole table goes.</li>
+</ul></details></div>
+</div>
+<div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
+<script>
+var DATA = {m: [{"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}, {"a": 2}, {"a": 2}], t: [{"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}, {"a": 1}]};
+
+var done = {}, right = 0;
+function mark(sec,i,j,el){
+  var k = sec+i; if(done[k]) return; done[k]=1;
+  var set = DATA[sec], it = set[i], ok = (j === it.a);
+  if(ok) right++;
+  var box = el.parentNode;
+  var bs = box.getElementsByTagName('button');
+  for(var n=0;n<bs.length;n++){
+    if(bs[n].dataset.j == it.a) bs[n].className='opt right';
+    else if(bs[n]===el) bs[n].className='opt wrong';
+  }
+  document.getElementById('w-'+sec+i).className='why on';
+  score();
+}
+function reveal(id){
+  var e=document.getElementById(id);
+  e.className = e.className.indexOf('on')<0 ? 'ans on' : 'ans';
+}
+function score(){
+  var tot = DATA.m.length + DATA.t.length;
+  document.getElementById('sc').innerHTML =
+    '<b>'+right+'</b> right of '+Object.keys(done).length+' answered'+
+    '  \u00b7  '+(tot-Object.keys(done).length)+' left';
+}
+var t0=null, tick=null;
+function startTimer(){
+  if(tick){clearInterval(tick);tick=null;document.getElementById('tbtn').textContent='Start 90 min';
+    document.getElementById('clock').textContent='90:00';return;}
+  t0 = Date.now()+90*60*1000;
+  document.getElementById('tbtn').textContent='Stop';
+  tick = setInterval(function(){
+    var s = Math.round((t0-Date.now())/1000);
+    if(s<=0){clearInterval(tick);tick=null;document.getElementById('clock').textContent="time's up";return;}
+    var m = Math.floor(s/60); s = s%60;
+    document.getElementById('clock').textContent =
+      m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+score();
+
+</script>
+</body></html>

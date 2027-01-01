@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final C &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 90px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px;margin-bottom:8px}
+h1{font-size:26px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+.rules{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 18px;margin:18px 0;font-size:15px}
+.rules b{color:var(--am)}
+h2.sec{font-size:20px;margin:36px 0 4px;padding-top:14px;
+border-top:1px solid var(--b)}
+h2.sec span{color:var(--d);font-size:14px;font-weight:400}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 16px;margin:14px 0}
+.qn{color:var(--ac);font-weight:600;font-size:14px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+.qt{margin:6px 0 10px}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{font:14px/1.55 ui-monospace,Consolas,monospace}
+.qt code,.why code,li code,p code,td code{background:#0d1117;padding:1px 5px;
+border-radius:4px;font-size:13px}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+.nav{margin:14px 0;font-size:14px}
+.nav a{color:var(--ac);text-decoration:none;margin-right:14px}
+.nav a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:#0d1117}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+ul{padding-left:22px}
+ol{padding-left:24px}
+@media(max-width:700px){.wrap{padding:16px 12px 96px}h1{font-size:21px}}
+</style></head><body>
+<div class="wrap"><header>
+<h1>MIT320 &mdash; Mock Final C</h1>
+<p class="meta">Information Systems Development &middot; Final Exam &middot; 90 minutes &middot; Wednesday 14 January, 8:30</p></header>
+<p class="nav"><a href="../final.html">&larr; Revision site</a><a href="mock-final-a.html">Paper A</a><a href="mock-final-b.html">Paper B</a><a href="mock-final-c.html">Paper C</a></p>
+<div class="rules"><p>The third paper. It reaches back to Lesson 1 and Lesson 2, which the other two leave alone, and pushes hardest on the database.</p><p><b>Sit it properly.</b> Paper, pen, 90 minutes on the clock below, nothing else open. Write Section III and Section IV out by hand before you reveal anything &mdash; reading an answer teaches you almost nothing, producing one teaches you everything.</p><p><b>Section II needs a reason.</b> For every statement you mark false, he wants a brief justification. Write it in the box.</p></div>
+<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 10 questions</span></h2>
+<div class="q"><span class="src">L01 p3-4</span><span class="qn">1.</span><div class="qt">In his Program Development Life Cycle, what comes <b>before</b> writing any code?</div>
+<button class="opt" data-j="0" onclick="mark('m',0,0,this)">testing</button>
+<button class="opt" data-j="1" onclick="mark('m',0,1,this)">designing the program</button>
+<button class="opt" data-j="2" onclick="mark('m',0,2,this)">documenting</button>
+<button class="opt" data-j="3" onclick="mark('m',0,3,this)">installing XAMPP</button>
+<div class="why" id="w-m0">Analyse, then <b>design</b>, then code, then test, then document. The design step is where the algorithm and the flowchart are written &mdash; on paper, before the keyboard.</div></div>
+<div class="q"><span class="src">L01 p7-9</span><span class="qn">2.</span><div class="qt">Pseudocode is:</div>
+<button class="opt" data-j="0" onclick="mark('m',1,0,this)">a programming language</button>
+<button class="opt" data-j="1" onclick="mark('m',1,1,this)">a plain-language description of the steps</button>
+<button class="opt" data-j="2" onclick="mark('m',1,2,this)">a kind of comment</button>
+<button class="opt" data-j="3" onclick="mark('m',1,3,this)">PHP without the dollar signs</button>
+<div class="why" id="w-m1">It is the algorithm written so a human can check it, with no language rules to obey. His Euclid GCD example is pseudocode: no semicolons, no <code>$</code>, just the steps.</div></div>
+<div class="q"><span class="src">L01 p10-13</span><span class="qn">3.</span><div class="qt">In a flowchart, the <b>diamond</b> means:</div>
+<button class="opt" data-j="0" onclick="mark('m',2,0,this)">start or end</button>
+<button class="opt" data-j="1" onclick="mark('m',2,1,this)">a process</button>
+<button class="opt" data-j="2" onclick="mark('m',2,2,this)">a decision</button>
+<button class="opt" data-j="3" onclick="mark('m',2,3,this)">input or output</button>
+<div class="why" id="w-m2">Oval is start/end, rectangle is a process, parallelogram is input/output, <b>diamond is a decision</b> with a yes branch and a no branch. That is the if-then-else structure drawn.</div></div>
+<div class="q"><span class="src">L02 p11, p15</span><span class="qn">4.</span><div class="qt">What does the <b>P</b> in XAMPP stand for?</div>
+<button class="opt" data-j="0" onclick="mark('m',3,0,this)">Python</button>
+<button class="opt" data-j="1" onclick="mark('m',3,1,this)">PHP</button>
+<button class="opt" data-j="2" onclick="mark('m',3,2,this)">Postgres</button>
+<button class="opt" data-j="3" onclick="mark('m',3,3,this)">Personal</button>
+<div class="why" id="w-m3">X (cross-platform), Apache, MariaDB/MySQL, <b>PHP</b>, Perl. The Linux version of the same idea is the <b>LAMP</b> stack: Linux, Apache, MySQL, PHP.</div></div>
+<div class="q"><span class="src">L02 p20-21</span><span class="qn">5.</span><div class="qt">Where must a PHP file live so that XAMPP can serve it?</div>
+<button class="opt" data-j="0" onclick="mark('m',4,0,this)">anywhere on the disk</button>
+<button class="opt" data-j="1" onclick="mark('m',4,1,this)">in <code>htdocs</code></button>
+<button class="opt" data-j="2" onclick="mark('m',4,2,this)">on the desktop</button>
+<button class="opt" data-j="3" onclick="mark('m',4,3,this)">in the PHP folder</button>
+<div class="why" id="w-m4">His own step: open the folder <code>htdocs/PHPfiles</code> in VS Code, then visit <code>localhost/PHPfiles</code>. Double-clicking the file instead shows you the source, because no server ran it.</div></div>
+<div class="q"><span class="src">L01 p1, L02 p3-5</span><span class="qn">6.</span><div class="qt">PHP is a <b>server-side</b> language. That means:</div>
+<button class="opt" data-j="0" onclick="mark('m',5,0,this)">it runs in the browser</button>
+<button class="opt" data-j="1" onclick="mark('m',5,1,this)">it runs on the server and sends HTML to the browser</button>
+<button class="opt" data-j="2" onclick="mark('m',5,2,this)">it needs no server</button>
+<button class="opt" data-j="3" onclick="mark('m',5,3,this)">it only makes databases</button>
+<div class="why" id="w-m5">The title of his first lesson is "PHP &ndash; Server Side web programming". The visitor never sees your PHP; they receive whatever it printed. That is also why "view source" in the browser shows no PHP at all.</div></div>
+<div class="q"><span class="src">L03 p29</span><span class="qn">7.</span><div class="qt"><code>$x = 10; $y = "10"; var_dump($x === $y);</code> prints:</div>
+<button class="opt" data-j="0" onclick="mark('m',6,0,this)">bool(true)</button>
+<button class="opt" data-j="1" onclick="mark('m',6,1,this)">bool(false)</button>
+<button class="opt" data-j="2" onclick="mark('m',6,2,this)">int(10)</button>
+<button class="opt" data-j="3" onclick="mark('m',6,3,this)">an error</button>
+<div class="why" id="w-m6"><code>===</code> checks value <b>and type</b>. One is an integer, the other a string, so it is false. With <code>==</code> it would be true &mdash; his "Equality 1" line proves it.</div></div>
+<div class="q"><span class="src">L07 p8</span><span class="qn">8.</span><div class="qt">Which is the right way to open a connection the <b>procedural</b> way?</div>
+<button class="opt" data-j="0" onclick="mark('m',7,0,this)"><code>new mysqli($h,$u,$p,$db)</code></button>
+<button class="opt" data-j="1" onclick="mark('m',7,1,this)"><code>mysqli_connect($h,$u,$p,$db)</code></button>
+<button class="opt" data-j="2" onclick="mark('m',7,2,this)"><code>connect($db)</code></button>
+<button class="opt" data-j="3" onclick="mark('m',7,3,this)"><code>mysql_open($db)</code></button>
+<div class="why" id="w-m7">His slide shows both: <code>mysqli_connect($host,$user,$pass,$database)</code> is procedural, <code>new mysqli(...)</code> is object-oriented, and <code>new PDO($connectionString,$user,$pass)</code> is the third. Pick one style and keep it.</div></div>
+<div class="q"><span class="src">VL02 06:52</span><span class="qn">9.</span><div class="qt"><code>SELECT COUNT(*) FROM employees WHERE department = 'IT';</code> returns:</div>
+<button class="opt" data-j="0" onclick="mark('m',8,0,this)">every IT employee</button>
+<button class="opt" data-j="1" onclick="mark('m',8,1,this)">one number</button>
+<button class="opt" data-j="2" onclick="mark('m',8,2,this)">the IT department</button>
+<button class="opt" data-j="3" onclick="mark('m',8,3,this)">an error</button>
+<div class="why" id="w-m8"><b>One number</b> &mdash; how many rows matched. He demonstrates exactly this in the recording: count, with a WHERE, to answer "how many". It does not give you the names.</div></div>
+<div class="q"><span class="src">VL02 02:21-02:50</span><span class="qn">10.</span><div class="qt">Before a <code>DROP DATABASE</code>, what have you lost?</div>
+<button class="opt" data-j="0" onclick="mark('m',9,0,this)">only the rows</button>
+<button class="opt" data-j="1" onclick="mark('m',9,1,this)">only the tables</button>
+<button class="opt" data-j="2" onclick="mark('m',9,2,this)">the database and everything in it</button>
+<button class="opt" data-j="3" onclick="mark('m',9,3,this)">nothing until you confirm</button>
+<div class="why" id="w-m9">Everything: every table, every row, the structure. In his words, you press the icon, it offers drop database, and "it is gone". DELETE removes rows, DROP TABLE removes one table, DROP DATABASE removes the lot.</div></div>
+<h2 class="sec">Section II &mdash; True / False <span>&middot; 6 statements &middot; justify every false one</span></h2>
+<div class="q"><span class="src">L01 p5-6</span><span class="qn">1.</span><div class="qt">An algorithm must finish after a limited number of steps.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',0,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t0">True. An algorithm has to <b>terminate</b>, as well as being precise and producing a result. A set of steps that never ends is not one.</div></div>
+<div class="q"><span class="src">L03 p4</span><span class="qn">2.</span><div class="qt">You can run PHP from the command line, without any browser.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',1,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',1,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t1">True. His slide shows it: the output comes straight back in the terminal. That is how you test a small snippet quickly.</div></div>
+<div class="q"><span class="src">L03 p8</span><span class="qn">3.</span><div class="qt">In PHP, <code>$Name</code> and <code>$name</code> are the same variable.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',2,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',2,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t2"><b>False.</b> Variable names are <b>case sensitive</b>, so those are two different variables. This is a classic silent bug: you set one and print the other and get nothing.</div></div>
+<div class="q"><span class="src">L07 p13-15 form handling</span><span class="qn">4.</span><div class="qt">The GET method shows the data in the address bar.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',3,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',3,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t3">True, and that is the reason a password never goes through GET. It also has a limit on the number of characters; POST does not show the data and has no such limit.</div></div>
+<div class="q"><span class="src">VL01 Task 8</span><span class="qn">5.</span><div class="qt">One <code>SET</code> in an UPDATE can only change one column.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',4,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',4,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t4"><b>False.</b> Separate them with commas: <code>SET department = 'Management', salary = 60000</code>. His own Task 8 changes two at once.</div></div>
+<div class="q"><span class="src">L07 p16-18</span><span class="qn">6.</span><div class="qt"><code>$result</code> being truthy proves the query found a row.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',5,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',5,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t5"><b>False.</b> It only proves the query <b>ran</b>. A SELECT that matched nothing still succeeds. Only <code>num_rows</code> answers "did it find anything".</div></div>
+<h2 class="sec">Section III &mdash; Code Output Tracing <span>&middot; 6 snippets &middot; write the exact output</span></h2>
+<div class="q"><span class="src">L03 p26 shape, PHP 8 safe</span><span class="qn">1.</span>
+<pre><code>&lt;?php
+$a = 45;
+$b = 6;
+echo "C: " . ($a / $b) . "\n";
+echo "D: " . intdiv($a, $b) . "\n";
+echo "E: " . ($a % $b) . "\n";
+echo "F: " . (int)(7.9) . "\n";</code></pre>
+<textarea rows="5" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r0')">Show the output</button>
+<div class="ans" id="a-r0"><pre><code>C: 7.5
+D: 7
+E: 3
+F: 7</code></pre></div></div>
+<div class="q"><span class="src">L04 p9-10 shape</span><span class="qn">2.</span>
+<pre><code>&lt;?php
+echo abs(-12.5) . "\n";
+echo pow(3, 3) . "\n";
+echo sqrt(81) . "\n";
+echo round(2.71828, 2) . "\n";
+echo ceil(3.1) . "\n";
+echo floor(3.9) . "\n";
+echo min(4, -2, 9) . "\n";</code></pre>
+<textarea rows="8" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r1')">Show the output</button>
+<div class="ans" id="a-r1"><pre><code>12.5
+27
+9
+2.72
+4
+3
+-2</code></pre></div></div>
+<div class="q"><span class="src">L03 p38-39 shape</span><span class="qn">3.</span>
+<pre><code>&lt;?php
+$fuel = 4;
+while ($fuel > 1) {
+    echo "Vroom $fuel\n";
+    $fuel = $fuel - 1;
+}
+echo "Stopped at $fuel\n";</code></pre>
+<textarea rows="5" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r2')">Show the output</button>
+<div class="ans" id="a-r2"><pre><code>Vroom 4
+Vroom 3
+Vroom 2
+Stopped at 1</code></pre></div></div>
+<div class="q"><span class="src">L05 p22-23 shape</span><span class="qn">4.</span>
+<pre><code>&lt;?php
+$za = array();
+$za["name"]  = "Tarraf";
+$za["topic"] = "PHP";
+if (array_key_exists('topic', $za)) {
+    echo "topic exists\n";
+}
+echo isset($za['name'])  ? "name is set\n"  : "name is not set\n";
+echo isset($za['email']) ? "email is set\n" : "email is not set\n";</code></pre>
+<textarea rows="4" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r3')">Show the output</button>
+<div class="ans" id="a-r3"><pre><code>topic exists
+name is set
+email is not set</code></pre></div></div>
+<div class="q"><span class="src">L05 p11 + p5 shape</span><span class="qn">5.</span>
+<pre><code>&lt;?php
+$va = array();
+$va[] = "Hello";
+$va[] = "World";
+$va[5] = "Again";
+print_r($va);
+echo count($va) . "\n";</code></pre>
+<textarea rows="8" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r4')">Show the output</button>
+<div class="ans" id="a-r4"><pre><code>Array
+(
+    [0] => Hello
+    [1] => World
+    [5] => Again
+)
+3</code></pre></div></div>
+<div class="q"><span class="src">L04 p12-13 shape</span><span class="qn">6.</span>
+<pre><code>&lt;?php
+function greet($name, $greeting = "Hello") {
+    return $greeting . ", " . $name . "!";
+}
+echo greet("Fatima") . "\n";
+echo greet("Fatima", "Welcome") . "\n";</code></pre>
+<textarea rows="3" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r5')">Show the output</button>
+<div class="ans" id="a-r5"><pre><code>Hello, Fatima!
+Welcome, Fatima!</code></pre></div></div>
+<h2 class="sec">Section IV &mdash; Practical Coding Problems <span>&middot; 2 problems</span></h2>
+<div class="q"><span class="src">L04P p24 Problem 7 phrasing</span><span class="qn">Problem 1.</span><p>Write a PHP program that asks the user to enter a number and allows you to
+check whether this given number is an <b>Even/Odd</b> number or a <b>Prime</b>
+number.</p>
+<p><b>Hint:</b> each function is defined by the following description:</p>
+<ul>
+<li>Even numbers are those which are divisible by 2. Numbers like 2, 4, 6, 8, 10 are even.</li>
+<li>Odd numbers are those which are not divisible by 2.</li>
+<li>A prime number is a number which is only divisible by 1 and itself. 2, 3, 5, 7, 11, 13, 17
+are prime numbers. 2 is the only even prime number. It is a natural number greater than 1,
+so 0 and 1 are not prime numbers.</li>
+</ul>
+<details><summary>Model answer</summary><pre><code>&lt;!-- check.html --&gt;
+&lt;form action="check.php" method="post"&gt;
+  &lt;fieldset&gt; &lt;legend&gt; Number Check&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="n"&gt; Number&lt;/label&gt;
+    &lt;input type="number" name="n" required&gt;&lt;/p&gt;
+    &lt;input type="submit" name="evenodd" value="Even / Odd"&gt;
+    &lt;input type="submit" name="prime"   value="Prime"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php   // check.php
+function isEven($n) {
+    if ($n % 2 == 0) {
+        return "Even";
+    } else {
+        return "Odd";
+    }
+}
+
+function isPrime($n) {
+    if ($n &lt;= 1) {
+        return "Not prime";
+    }
+    for ($i = 2; $i &lt; $n; $i++) {
+        if ($n % $i == 0) {
+            return "Not prime";
+        }
+    }
+    return "Prime";
+}
+
+$n = $_POST['n'];
+
+if ($n == "") {
+    echo "&lt;h2&gt; Please enter a number &lt;/h2&gt;";
+} else {
+    if (isset($_POST['evenodd'])) {
+        echo "&lt;h2&gt; " . $n . " is " . isEven($n) . " &lt;/h2&gt;";
+    }
+    if (isset($_POST['prime'])) {
+        echo "&lt;h2&gt; " . $n . " is " . isPrime($n) . " &lt;/h2&gt;";
+    }
+}
+?&gt;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li><b>Two buttons, two <code>name=</code> values</b>, and <code>isset()</code>
+  to see which one was pressed. He asks for the two-button shape in Problem 3
+  and Problem 4 as well &mdash; learn it once.</li>
+<li>The modulo <code>%</code> is the whole of even/odd. Nothing else is needed.</li>
+<li>Prime: loop from 2 up to the number, and <b>return as soon as a divisor is
+  found</b>. Say in your answer that 0 and 1 are not prime, because his hint
+  says so and that is a mark.</li>
+<li>One function per job, each with a <code>return</code>.</li>
+</ul></details></div>
+<div class="q"><span class="src">VL01 Phases 1-5, L07 p7 algorithm, MP</span><span class="qn">Problem 2.</span><p>A shop keeps its stock in a database <code>shop_db</code>:</p>
+<pre><code>products ( id, name, category, quantity, price )</code></pre>
+<p><b>Part A.</b> Write the SQL to create this table. <code>id</code> must fill
+itself in.</p>
+<p><b>Part B.</b> Write a PHP page that connects to <code>shop_db</code>,
+reads every product, and prints the <b>name</b>, the <b>quantity</b> and the
+<b>total value</b> (quantity &times; price) of each one, one per line. Print
+the number of products at the end.</p>
+<p>Show all five steps of the database connection algorithm.</p>
+<details><summary>Model answer</summary><pre><code>-- Part A
+CREATE TABLE products (
+    id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name     VARCHAR(100) NOT NULL,
+    category VARCHAR(50)  NOT NULL,
+    quantity INT(11)      DEFAULT 0,
+    price    DECIMAL(10,2) DEFAULT 0.00
+);
+
+&lt;?php   // Part B  -  products.php
+
+// 1. connect
+$conn = mysqli_connect("localhost", "root", "", "shop_db");
+
+// 2. handle connection errors
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// 3. execute the query
+$sql = "SELECT name, quantity, price FROM products ORDER BY name";
+$result = mysqli_query($conn, $sql);
+
+// 4. process the results
+$count = 0;
+while ($row = mysqli_fetch_assoc($result)) {
+    $total = $row['quantity'] * $row['price'];
+    echo $row['name'] . " | " . $row['quantity']
+       . " | " . number_format($total, 2) . "&lt;br&gt;";
+    $count = $count + 1;
+}
+echo "Products = " . $count . "&lt;br&gt;";
+
+// 5. free resources and close
+mysqli_close($conn);
+?&gt;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li><b>Label the five steps with comments.</b> He teaches the algorithm as
+  five numbered steps; writing them in the margin proves you know it even if
+  the code has a slip.</li>
+<li><code>AUTO_INCREMENT PRIMARY KEY</code> on the id, <code>VARCHAR</code>
+  for text with a length, <code>DECIMAL(10,2)</code> for money.</li>
+<li>The multiplication happens <b>in PHP</b>, inside the loop, on
+  <code>$row['quantity'] * $row['price']</code>.</li>
+<li><code>number_format($total, 2)</code> gives 1,250.00 with the comma.
+  <code>round()</code> would give 1250 and drop the trailing zeros.</li>
+<li>Count by adding 1 in the loop, or ask MySQL with
+  <code>mysqli_num_rows($result)</code>. Either is fine; say which you used.</li>
+</ul></details></div>
+</div>
+<div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
+<script>
+var DATA = {m: [{"a": 1}, {"a": 1}, {"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}], t: [{"a": 0}, {"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}]};
+
+var done = {}, right = 0;
+function mark(sec,i,j,el){
+  var k = sec+i; if(done[k]) return; done[k]=1;
+  var set = DATA[sec], it = set[i], ok = (j === it.a);
+  if(ok) right++;
+  var box = el.parentNode;
+  var bs = box.getElementsByTagName('button');
+  for(var n=0;n<bs.length;n++){
+    if(bs[n].dataset.j == it.a) bs[n].className='opt right';
+    else if(bs[n]===el) bs[n].className='opt wrong';
+  }
+  document.getElementById('w-'+sec+i).className='why on';
+  score();
+}
+function reveal(id){
+  var e=document.getElementById(id);
+  e.className = e.className.indexOf('on')<0 ? 'ans on' : 'ans';
+}
+function score(){
+  var tot = DATA.m.length + DATA.t.length;
+  document.getElementById('sc').innerHTML =
+    '<b>'+right+'</b> right of '+Object.keys(done).length+' answered'+
+    '  \u00b7  '+(tot-Object.keys(done).length)+' left';
+}
+var t0=null, tick=null;
+function startTimer(){
+  if(tick){clearInterval(tick);tick=null;document.getElementById('tbtn').textContent='Start 90 min';
+    document.getElementById('clock').textContent='90:00';return;}
+  t0 = Date.now()+90*60*1000;
+  document.getElementById('tbtn').textContent='Stop';
+  tick = setInterval(function(){
+    var s = Math.round((t0-Date.now())/1000);
+    if(s<=0){clearInterval(tick);tick=null;document.getElementById('clock').textContent="time's up";return;}
+    var m = Math.floor(s/60); s = s%60;
+    document.getElementById('clock').textContent =
+      m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+score();
+
+</script>
+</body></html>

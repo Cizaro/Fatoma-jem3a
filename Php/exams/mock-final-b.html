@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final B &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 90px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px;margin-bottom:8px}
+h1{font-size:26px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+.rules{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 18px;margin:18px 0;font-size:15px}
+.rules b{color:var(--am)}
+h2.sec{font-size:20px;margin:36px 0 4px;padding-top:14px;
+border-top:1px solid var(--b)}
+h2.sec span{color:var(--d);font-size:14px;font-weight:400}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 16px;margin:14px 0}
+.qn{color:var(--ac);font-weight:600;font-size:14px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+.qt{margin:6px 0 10px}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{font:14px/1.55 ui-monospace,Consolas,monospace}
+.qt code,.why code,li code,p code,td code{background:#0d1117;padding:1px 5px;
+border-radius:4px;font-size:13px}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+.nav{margin:14px 0;font-size:14px}
+.nav a{color:var(--ac);text-decoration:none;margin-right:14px}
+.nav a:hover{text-decoration:underline}
+details{margin-top:10px;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:#0d1117}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+ul{padding-left:22px}
+ol{padding-left:24px}
+@media(max-width:700px){.wrap{padding:16px 12px 96px}h1{font-size:21px}}
+</style></head><body>
+<div class="wrap"><header>
+<h1>MIT320 &mdash; Mock Final B</h1>
+<p class="meta">Information Systems Development &middot; Final Exam &middot; 90 minutes &middot; Wednesday 14 January, 8:30</p></header>
+<p class="nav"><a href="../final.html">&larr; Revision site</a><a href="mock-final-a.html">Paper A</a><a href="mock-final-b.html">Paper B</a><a href="mock-final-c.html">Paper C</a></p>
+<div class="rules"><p>A second full paper, harder on the tracing. Same four sections, same six topics, nothing repeated from Mock Final A.</p><p><b>Sit it properly.</b> Paper, pen, 90 minutes on the clock below, nothing else open. Write Section III and Section IV out by hand before you reveal anything &mdash; reading an answer teaches you almost nothing, producing one teaches you everything.</p><p><b>Section II needs a reason.</b> For every statement you mark false, he wants a brief justification. Write it in the box.</p></div>
+<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 10 questions</span></h2>
+<div class="q"><span class="src">L03 p31</span><span class="qn">1.</span><div class="qt">What does <code>strpos("Hello World", "Hello")</code> return?</div>
+<button class="opt" data-j="0" onclick="mark('m',0,0,this)">0</button>
+<button class="opt" data-j="1" onclick="mark('m',0,1,this)">1</button>
+<button class="opt" data-j="2" onclick="mark('m',0,2,this)">TRUE</button>
+<button class="opt" data-j="3" onclick="mark('m',0,3,this)">FALSE</button>
+<div class="why" id="w-m0"><b>0</b> &mdash; the position of the first character. His slide makes the whole point of it: <code>if (strpos($vv,"He") == FALSE)</code> prints "Wrong A", because 0 and FALSE look equal to <code>==</code>. Use <code>!==</code> and <code>===</code> on strpos, always.</div></div>
+<div class="q"><span class="src">L03 p28</span><span class="qn">2.</span><div class="qt"><code>echo "X" . TRUE . "Y";</code> prints:</div>
+<button class="opt" data-j="0" onclick="mark('m',1,0,this)">XY</button>
+<button class="opt" data-j="1" onclick="mark('m',1,1,this)">X1Y</button>
+<button class="opt" data-j="2" onclick="mark('m',1,2,this)">XTRUEY</button>
+<button class="opt" data-j="3" onclick="mark('m',1,3,this)">an error</button>
+<div class="why" id="w-m1">Concatenation converts its operands to strings. TRUE becomes the integer 1, then the string "1". FALSE becomes the empty string, which is why <code>"A".FALSE."B"</code> on the same slide prints just <b>AB</b>.</div></div>
+<div class="q"><span class="src">L04 p7</span><span class="qn">3.</span><div class="qt"><code>substr("Hello World", 6)</code> gives:</div>
+<button class="opt" data-j="0" onclick="mark('m',2,0,this)">Hello</button>
+<button class="opt" data-j="1" onclick="mark('m',2,1,this)">World</button>
+<button class="opt" data-j="2" onclick="mark('m',2,2,this)">Hello </button>
+<button class="opt" data-j="3" onclick="mark('m',2,3,this)">W</button>
+<div class="why" id="w-m2">With no length given, <code>substr</code> runs to the end. Counting from <b>0</b>, position 6 is the W. His slide shows the pair: <code>substr("Hello World",0,5)</code> is Hello.</div></div>
+<div class="q"><span class="src">L05 p22</span><span class="qn">4.</span><div class="qt">Which sorts an array <b>by value while keeping each key attached to it</b>?</div>
+<button class="opt" data-j="0" onclick="mark('m',3,0,this)"><code>sort()</code></button>
+<button class="opt" data-j="1" onclick="mark('m',3,1,this)"><code>ksort()</code></button>
+<button class="opt" data-j="2" onclick="mark('m',3,2,this)"><code>asort()</code></button>
+<button class="opt" data-j="3" onclick="mark('m',3,3,this)"><code>shuffle()</code></button>
+<div class="why" id="w-m3">His list: <code>sort</code> sorts the values and <b>loses the keys</b> (they are renumbered 0,1,2), <code>ksort</code> sorts by key, <code>asort</code> sorts by value keeping the key association.</div></div>
+<div class="q"><span class="src">L05 p19</span><span class="qn">5.</span><div class="qt">In <code>$month[0][3]</code> where $month is an array of arrays, this reads:</div>
+<button class="opt" data-j="0" onclick="mark('m',4,0,this)">row 0, column 3</button>
+<button class="opt" data-j="1" onclick="mark('m',4,1,this)">row 3, column 0</button>
+<button class="opt" data-j="2" onclick="mark('m',4,2,this)">the 3rd element</button>
+<button class="opt" data-j="3" onclick="mark('m',4,3,this)">an error</button>
+<div class="why" id="w-m4">The first bracket picks the inner array, the second picks inside it. On his slide <code>echo $month[0][3];</code> outputs <b>Thu</b> &mdash; the fourth day of the first row, because both count from 0.</div></div>
+<div class="q"><span class="src">L04 p14-16</span><span class="qn">6.</span><div class="qt">A variable made inside a function is visible:</div>
+<button class="opt" data-j="0" onclick="mark('m',5,0,this)">everywhere</button>
+<button class="opt" data-j="1" onclick="mark('m',5,1,this)">only inside that function</button>
+<button class="opt" data-j="2" onclick="mark('m',5,2,this)">only after the function runs</button>
+<button class="opt" data-j="3" onclick="mark('m',5,3,this)">only if it is an array</button>
+<div class="why" id="w-m5">That is <b>scope</b>, and his slide calls it "Normal Scope (isolated)". To use an outside variable in there you must pass it in as an argument &mdash; <code>global</code> exists but his slide says "Use Rarely".</div></div>
+<div class="q"><span class="src">L07 p19</span><span class="qn">7.</span><div class="qt">Which attribute of <code>&lt;input&gt;</code> becomes the key in <code>$_POST</code>?</div>
+<button class="opt" data-j="0" onclick="mark('m',6,0,this)"><code>id</code></button>
+<button class="opt" data-j="1" onclick="mark('m',6,1,this)"><code>type</code></button>
+<button class="opt" data-j="2" onclick="mark('m',6,2,this)"><code>name</code></button>
+<button class="opt" data-j="3" onclick="mark('m',6,3,this)"><code>value</code></button>
+<div class="why" id="w-m6"><b><code>name</code></b>. <code>id</code> is for CSS and for the label's <code>for=</code>; it never reaches PHP. An input with no <code>name</code> sends nothing at all &mdash; a silent way to lose marks.</div></div>
+<div class="q"><span class="src">L07 p2-6</span><span class="qn">8.</span><div class="qt">Which of these is <b>not</b> one of the three APIs his deck names for talking to MySQL?</div>
+<button class="opt" data-j="0" onclick="mark('m',7,0,this)">the old mysql extension</button>
+<button class="opt" data-j="1" onclick="mark('m',7,1,this)">mysqli</button>
+<button class="opt" data-j="2" onclick="mark('m',7,2,this)">PDO</button>
+<button class="opt" data-j="3" onclick="mark('m',7,3,this)">phpMyAdmin</button>
+<div class="why" id="w-m7">phpMyAdmin is a <b>management tool</b>, in his other list of three with the command line and MySQL Workbench. The three APIs are mysql (obsolete), mysqli, and PDO.</div></div>
+<div class="q"><span class="src">VL01 Task 7</span><span class="qn">9.</span><div class="qt"><code>SELECT * FROM employees ORDER BY salary;</code> lists:</div>
+<button class="opt" data-j="0" onclick="mark('m',8,0,this)">highest paid first</button>
+<button class="opt" data-j="1" onclick="mark('m',8,1,this)">lowest paid first</button>
+<button class="opt" data-j="2" onclick="mark('m',8,2,this)">in the order they were inserted</button>
+<button class="opt" data-j="3" onclick="mark('m',8,3,this)">alphabetically</button>
+<div class="why" id="w-m8"><code>ORDER BY</code> is <b>ascending</b> unless you say <code>DESC</code>. Forgetting DESC on a "highest paid" question turns a right answer into a wrong one.</div></div>
+<div class="q"><span class="src">L07 p13-18</span><span class="qn">10.</span><div class="qt">The safest defence against SQL injection in his deck is:</div>
+<button class="opt" data-j="0" onclick="mark('m',9,0,this)">hiding the query</button>
+<button class="opt" data-j="1" onclick="mark('m',9,1,this)">prepared statements</button>
+<button class="opt" data-j="2" onclick="mark('m',9,2,this)">a longer password</button>
+<button class="opt" data-j="3" onclick="mark('m',9,3,this)">using GET instead of POST</button>
+<div class="why" id="w-m9">He gives two, and this is the better: the query and the values travel <b>separately</b>, so a value can never turn into SQL. The other is to sanitise with <code>mysqli_real_escape_string()</code>.</div></div>
+<h2 class="sec">Section II &mdash; True / False <span>&middot; 6 statements &middot; justify every false one</span></h2>
+<div class="q"><span class="src">L05 p5</span><span class="qn">1.</span><div class="qt"><code>$days[7] = "Sat";</code> on a five-element array is an error.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',0,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t0"><b>False.</b> His slide: "PHP is more than happy to let you skip an index." The array then has keys 0-4 and 7. Asking for <code>$days[6]</code> returns NULL.</div></div>
+<div class="q"><span class="src">L05 p10, p15</span><span class="qn">2.</span><div class="qt"><code>print_r()</code> shows you the type of a value, <code>var_dump()</code> does not.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',1,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',1,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t1"><b>False &mdash; it is the other way round.</b> <code>var_dump(FALSE)</code> prints <code>bool(false)</code>; <code>print_r(FALSE)</code> prints <b>nothing at all</b>. That is his "beware FALSE variables, detectable but not visible".</div></div>
+<div class="q"><span class="src">L04 p3-4</span><span class="qn">3.</span><div class="qt">A function may be called before the line where it is written.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',2,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',2,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t2">True. PHP reads the whole file first, so the order of definitions does not matter. Only a function defined inside an <code>if</code> is different.</div></div>
+<div class="q"><span class="src">L07 p19</span><span class="qn">4.</span><div class="qt">The <code>action</code> of a form is the file that will process the data.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',3,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',3,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t3">True. <code>action="login.php"</code> means the browser sends the fields to login.php. An empty action posts back to the same page.</div></div>
+<div class="q"><span class="src">VL01 Task 9</span><span class="qn">5.</span><div class="qt"><code>AUTO_INCREMENT</code> renumbers the remaining rows after you delete one.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',4,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',4,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t4"><b>False.</b> Delete id 1 and the rest stay 2, 3, 4, 5; the next insert is 6. The gap is permanent. PHP's <code>array_shift()</code> does renumber &mdash; do not mix the two up.</div></div>
+<div class="q"><span class="src">VL02 00:11-02:31</span><span class="qn">6.</span><div class="qt"><code>DROP TABLE</code> and <code>DELETE FROM</code> do the same thing.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',5,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',5,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t5"><b>False.</b> <code>DELETE</code> removes <b>rows</b> and leaves the table standing. <code>DROP TABLE</code> removes the <b>table structure itself</b>. His cleanup phase is about removing structures "when they are no longer needed".</div></div>
+<h2 class="sec">Section III &mdash; Code Output Tracing <span>&middot; 6 snippets &middot; write the exact output</span></h2>
+<div class="q"><span class="src">L03 p31 shape</span><span class="qn">1.</span>
+<pre><code>&lt;?php
+$text = "MIT320 Final";
+echo "A: " . strpos($text, "Final") . "\n";
+echo "B: " . strpos($text, "MIT") . "\n";
+if (strpos($text, "MIT") == FALSE) echo "C\n";
+if (strpos($text, "MIT") !== FALSE) echo "D\n";</code></pre>
+<textarea rows="5" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r0')">Show the output</button>
+<div class="ans" id="a-r0"><pre><code>A: 7
+B: 0
+C
+D</code></pre></div></div>
+<div class="q"><span class="src">L05 p25 shape</span><span class="qn">2.</span>
+<pre><code>&lt;?php
+$za = array();
+$za["name"]  = "Fatima";
+$za["city"]  = "Beirut";
+$za["grade"] = "A";
+ksort($za);
+print_r($za);</code></pre>
+<textarea rows="7" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r1')">Show the output</button>
+<div class="ans" id="a-r1"><pre><code>Array
+(
+    [city] => Beirut
+    [grade] => A
+    [name] => Fatima
+)</code></pre></div></div>
+<div class="q"><span class="src">L03 p36-37 shape</span><span class="qn">3.</span>
+<pre><code>&lt;?php
+$score = 7;
+if ($score &lt; 5) {
+    echo "Low\n";
+} elseif ($score &lt; 10) {
+    echo "Middle\n";
+} else {
+    echo "High\n";
+}
+echo "Done\n";</code></pre>
+<textarea rows="3" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r2')">Show the output</button>
+<div class="ans" id="a-r2"><pre><code>Middle
+Done</code></pre></div></div>
+<div class="q"><span class="src">L03 p40-42 shape</span><span class="qn">4.</span>
+<pre><code>&lt;?php
+for($i = 1; $i &lt;= 6; $i++) {
+    if ($i == 4) continue;
+    if ($i == 5) break;
+    echo "i=$i\n";
+}
+echo "End\n";</code></pre>
+<textarea rows="5" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r3')">Show the output</button>
+<div class="ans" id="a-r3"><pre><code>i=1
+i=2
+i=3
+End</code></pre></div></div>
+<div class="q"><span class="src">L04 p7-9 shape</span><span class="qn">5.</span>
+<pre><code>&lt;?php
+$name = "  rabih tarraf  ";
+echo "[" . trim($name) . "]\n";
+echo strtoupper(trim($name)) . "\n";
+echo ucwords(trim($name)) . "\n";
+echo strlen(trim($name)) . "\n";</code></pre>
+<textarea rows="5" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r4')">Show the output</button>
+<div class="ans" id="a-r4"><pre><code>[rabih tarraf]
+RABIH TARRAF
+Rabih Tarraf
+12</code></pre></div></div>
+<div class="q"><span class="src">L05 p19-20 shape</span><span class="qn">6.</span>
+<pre><code>&lt;?php
+$grid = array(
+    array("a","b","c"),
+    array("d","e","f")
+);
+echo $grid[1][0] . "\n";
+echo count($grid) . "\n";
+echo count($grid[0]) . "\n";</code></pre>
+<textarea rows="4" placeholder="What does it print? Write every line, in order."></textarea>
+<button class="rev" onclick="reveal('a-r5')">Show the output</button>
+<div class="ans" id="a-r5"><pre><code>d
+2
+3</code></pre></div></div>
+<h2 class="sec">Section IV &mdash; Practical Coding Problems <span>&middot; 2 problems</span></h2>
+<div class="q"><span class="src">L04P p23 Problem 5 phrasing</span><span class="qn">Problem 1.</span><p>A palindrome is a number or a text phrase that reads the same backward and
+forward. For example, each of the following is a palindrome: <b>12321</b>,
+<b>ABCCBA</b> and <b>AB161BA</b>.</p>
+<p>Write a PHP program that reads a text or a number from the user through an
+HTML form and determines whether it is a palindrome or not a palindrome.</p>
+<p><b>Hint:</b> write the test as a <b>function</b> that takes the text as its only
+parameter and returns the answer.</p>
+<details><summary>Model answer</summary><pre><code>&lt;!-- pal.html --&gt;
+&lt;form action="pal.php" method="post"&gt;
+  &lt;fieldset&gt; &lt;legend&gt; Palindrome&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="word"&gt; Text or number&lt;/label&gt;
+    &lt;input type="text" name="word" required&gt;&lt;/p&gt;
+    &lt;input type="submit" value="check"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php   // pal.php
+function isPalindrome($word) {
+    $clean = strtolower($word);
+    if ($clean == strrev($clean)) {
+        return "is a palindrome";
+    } else {
+        return "is not a palindrome";
+    }
+}
+
+$word = $_POST['word'];
+
+if ($word == "") {
+    echo "&lt;h2&gt; Please enter something &lt;/h2&gt;";
+} else {
+    echo "&lt;h2&gt; " . $word . " " . isPalindrome($word) . " &lt;/h2&gt;";
+}
+?&gt;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li>The test lives <b>in a function that returns</b> &mdash; he asks for a
+  function by name, and a function that only echoes loses the mark.</li>
+<li><code>strrev()</code> reverses the string. Writing the reversal by hand
+  with a loop is also correct, and worth knowing in case he forbids it.</li>
+<li><code>strtolower()</code> first, so ABCcba still counts.</li>
+<li>Reading the field by its <code>name=</code>, and checking it is not empty
+  before using it.</li>
+</ul></details></div>
+<div class="q"><span class="src">L07 p19-22 Lab 01</span><span class="qn">Problem 2.</span><p>Create a <b>login form</b> and connect it to a phpMyAdmin database. When the
+user clicks the login button, display a message saying whether the login is
+<b>valid</b> or <b>invalid</b>.</p>
+<p>The database <code>university</code> has a table:</p>
+<pre><code>students ( id, name, email, password )</code></pre>
+<p>Write both files. Protect the query against SQL injection.</p>
+<details><summary>Model answer</summary><pre><code>&lt;!-- Login.html --&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;form action="login.php" method="post"&gt;
+  &lt;fieldset&gt; &lt;legend&gt; Login Form&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="email"&gt; Email&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label for="password"&gt; password&lt;/label&gt;
+    &lt;input type="password" name="password" required&gt;&lt;/p&gt;
+    &lt;input type="submit" value="login"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;?php   // login.php
+$email    = $_POST['email'];
+$password = $_POST['password'];
+
+// Database connection here
+$con = new mysqli("localhost", "root", "", "university");
+if ($con-&gt;connect_error){
+    die("Failed to connect".$con-&gt;connect_error);
+}else{
+    $st = $con-&gt;prepare("select * from students where email=?");
+    $st-&gt;bind_param("s", $email);
+    $st-&gt;execute();
+    $st_result = $st-&gt;get_result();
+
+    if($st_result-&gt;num_rows &gt; 0){
+        $data = $st_result-&gt;fetch_assoc();
+        if($data['password'] === $password){
+            echo "&lt;h2&gt; Login Successfully&lt;/h2&gt;";
+        }else {
+            echo "&lt;h2&gt; Invalid Email or password &lt;/h2&gt;";
+        }
+    }else{
+        echo "&lt;h2&gt; Invalid Email and Password &lt;/h2&gt;";
+    }
+}
+?&gt;</code></pre></details>
+<details><summary>Where the marks are</summary><ul>
+<li>This is <b>his own Lab 01</b>, with the table changed. Learn the shape and
+  you can re-point it at any table he names.</li>
+<li>All five steps of his algorithm are visible: connect, handle the error,
+  run the query, process the result, and the closing brace.</li>
+<li>The <code>?</code> placeholder plus <code>bind_param("s", ...)</code> is
+  the injection defence &mdash; say so if he asks why.</li>
+<li><b>Two different messages</b>, as he writes them: "Invalid Email or
+  password" when the email was found but the password is wrong, "Invalid Email
+  and Password" when the email is not in the table.</li>
+<li><code>===</code> on the password, not <code>==</code>.</li>
+</ul></details></div>
+</div>
+<div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
+<script>
+var DATA = {m: [{"a": 0}, {"a": 1}, {"a": 1}, {"a": 2}, {"a": 0}, {"a": 1}, {"a": 2}, {"a": 3}, {"a": 1}, {"a": 1}], t: [{"a": 1}, {"a": 1}, {"a": 0}, {"a": 0}, {"a": 1}, {"a": 1}]};
+
+var done = {}, right = 0;
+function mark(sec,i,j,el){
+  var k = sec+i; if(done[k]) return; done[k]=1;
+  var set = DATA[sec], it = set[i], ok = (j === it.a);
+  if(ok) right++;
+  var box = el.parentNode;
+  var bs = box.getElementsByTagName('button');
+  for(var n=0;n<bs.length;n++){
+    if(bs[n].dataset.j == it.a) bs[n].className='opt right';
+    else if(bs[n]===el) bs[n].className='opt wrong';
+  }
+  document.getElementById('w-'+sec+i).className='why on';
+  score();
+}
+function reveal(id){
+  var e=document.getElementById(id);
+  e.className = e.className.indexOf('on')<0 ? 'ans on' : 'ans';
+}
+function score(){
+  var tot = DATA.m.length + DATA.t.length;
+  document.getElementById('sc').innerHTML =
+    '<b>'+right+'</b> right of '+Object.keys(done).length+' answered'+
+    '  \u00b7  '+(tot-Object.keys(done).length)+' left';
+}
+var t0=null, tick=null;
+function startTimer(){
+  if(tick){clearInterval(tick);tick=null;document.getElementById('tbtn').textContent='Start 90 min';
+    document.getElementById('clock').textContent='90:00';return;}
+  t0 = Date.now()+90*60*1000;
+  document.getElementById('tbtn').textContent='Stop';
+  tick = setInterval(function(){
+    var s = Math.round((t0-Date.now())/1000);
+    if(s<=0){clearInterval(tick);tick=null;document.getElementById('clock').textContent="time's up";return;}
+    var m = Math.floor(s/60); s = s%60;
+    document.getElementById('clock').textContent =
+      m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+score();
+
+</script>
+</body></html>
