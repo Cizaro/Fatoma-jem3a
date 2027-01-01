@@ -67,7 +67,7 @@ ol{padding-left:24px}
 <p class="meta">Information Systems Development &middot; Final Exam &middot; 90 minutes &middot; Wednesday 14 January, 8:30</p></header>
 <p class="nav"><a href="../final.html">&larr; Revision site</a><a href="mock-final-a.html">Paper A</a><a href="mock-final-b.html">Paper B</a><a href="mock-final-c.html">Paper C</a></p>
 <div class="rules"><p>The whole paper in his four sections. Nothing here is invented: every question names the lesson and page it comes from.</p><p><b>Sit it properly.</b> Paper, pen, 90 minutes on the clock below, nothing else open. Write Section III and Section IV out by hand before you reveal anything &mdash; reading an answer teaches you almost nothing, producing one teaches you everything.</p><p><b>Section II needs a reason.</b> For every statement you mark false, he wants a brief justification. Write it in the box.</p></div>
-<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 10 questions</span></h2>
+<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 11 questions</span></h2>
 <div class="q"><span class="src">L03 p22</span><span class="qn">1.</span><div class="qt">Which operator joins two strings in PHP?</div>
 <button class="opt" data-j="0" onclick="mark('m',0,0,this)">+</button>
 <button class="opt" data-j="1" onclick="mark('m',0,1,this)">&</button>
@@ -122,13 +122,19 @@ ol{padding-left:24px}
 <button class="opt" data-j="2" onclick="mark('m',8,2,this)"><code>UPDATE</code></button>
 <button class="opt" data-j="3" onclick="mark('m',8,3,this)"><code>DELETE</code></button>
 <div class="why" id="w-m8">He says it in the recording: <b>C</b>reate, <b>R</b>ead, <b>U</b>pdate, <b>D</b>elete. In SQL that is INSERT, SELECT, UPDATE, DELETE &mdash; and in his assignment each one gets its own phase.</div></div>
-<div class="q"><span class="src">VL01 Task 9</span><span class="qn">10.</span><div class="qt"><code>DELETE FROM employees;</code> with no WHERE does what?</div>
-<button class="opt" data-j="0" onclick="mark('m',9,0,this)">nothing, it is invalid</button>
-<button class="opt" data-j="1" onclick="mark('m',9,1,this)">deletes one row</button>
-<button class="opt" data-j="2" onclick="mark('m',9,2,this)">deletes <b>every</b> row</button>
-<button class="opt" data-j="3" onclick="mark('m',9,3,this)">asks you to confirm</button>
-<div class="why" id="w-m9">It empties the table, with no warning and no undo. His assignment spells out the defence: you <b>must</b> use the <code>WHERE</code> clause to ensure safety.</div></div>
-<h2 class="sec">Section II &mdash; True / False <span>&middot; 6 statements &middot; justify every false one</span></h2>
+<div class="q"><span class="src">VL01 04:29-04:38</span><span class="qn">10.</span><div class="qt">To run a PHP page that reads a database on XAMPP, which must be started?</div>
+<button class="opt" data-j="0" onclick="mark('m',9,0,this)">Apache only</button>
+<button class="opt" data-j="1" onclick="mark('m',9,1,this)">MySQL only</button>
+<button class="opt" data-j="2" onclick="mark('m',9,2,this)"><b>both</b> Apache and MySQL</button>
+<button class="opt" data-j="3" onclick="mark('m',9,3,this)">neither</button>
+<div class="why" id="w-m9">He says it while starting them: <b>Apache</b> serves the PHP, <b>MySQL</b> holds the data. Start only Apache and the page loads but cannot connect; start only MySQL and the page will not load at all.</div></div>
+<div class="q"><span class="src">VL01 Task 9</span><span class="qn">11.</span><div class="qt"><code>DELETE FROM employees;</code> with no WHERE does what?</div>
+<button class="opt" data-j="0" onclick="mark('m',10,0,this)">nothing, it is invalid</button>
+<button class="opt" data-j="1" onclick="mark('m',10,1,this)">deletes one row</button>
+<button class="opt" data-j="2" onclick="mark('m',10,2,this)">deletes <b>every</b> row</button>
+<button class="opt" data-j="3" onclick="mark('m',10,3,this)">asks you to confirm</button>
+<div class="why" id="w-m10">It empties the table, with no warning and no undo. His assignment spells out the defence: you <b>must</b> use the <code>WHERE</code> clause to ensure safety.</div></div>
+<h2 class="sec">Section II &mdash; True / False <span>&middot; 7 statements &middot; justify every false one</span></h2>
 <div class="q"><span class="src">L03 p8</span><span class="qn">1.</span><div class="qt">In PHP a variable name must start with a dollar sign followed by a letter or an underscore.</div><div class="tfrow">
 <button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button>
 <button class="opt" data-j="1" onclick="mark('t',0,1,this)">False</button>
@@ -154,11 +160,16 @@ ol{padding-left:24px}
 <button class="opt" data-j="1" onclick="mark('t',4,1,this)">False</button>
 </div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
 <div class="why" id="w-t4"><b>False.</b> A function that only prints, or only sets something up, returns nothing at all. <code>return</code> is for handing a value back to whoever called.</div></div>
-<div class="q"><span class="src">L07 p16-18</span><span class="qn">6.</span><div class="qt">A SELECT that matches no rows is an error.</div><div class="tfrow">
+<div class="q"><span class="src">VL01 32:17, 35:44-36:29</span><span class="qn">6.</span><div class="qt">Keying an UPDATE on the employee's <b>name</b> is as safe as keying it on the <b>id</b>.</div><div class="tfrow">
 <button class="opt" data-j="0" onclick="mark('t',5,0,this)">True</button>
 <button class="opt" data-j="1" onclick="mark('t',5,1,this)">False</button>
 </div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
-<div class="why" id="w-t5"><b>False.</b> It succeeds and returns an <b>empty</b> result set. That is why his Lab 01 tests <code>num_rows &gt; 0</code> before it reads anything.</div></div>
+<div class="why" id="w-t5"><b>False, and he spends two minutes on exactly this.</b> Names are not unique &mdash; his example is a Mike Brown whose cousin works at the same company under the same name, so <code>WHERE full_name = 'Mike Brown'</code> changes <b>both</b> of them. The id is unique, so <code>WHERE id = 3</code> changes one row and one row only. His rule: always use the id.</div></div>
+<div class="q"><span class="src">L07 p16-18</span><span class="qn">7.</span><div class="qt">A SELECT that matches no rows is an error.</div><div class="tfrow">
+<button class="opt" data-j="0" onclick="mark('t',6,0,this)">True</button>
+<button class="opt" data-j="1" onclick="mark('t',6,1,this)">False</button>
+</div><textarea rows="2" placeholder="If false, write why in one line — then check it below."></textarea>
+<div class="why" id="w-t6"><b>False.</b> It succeeds and returns an <b>empty</b> result set. That is why his Lab 01 tests <code>num_rows &gt; 0</code> before it reads anything.</div></div>
 <h2 class="sec">Section III &mdash; Code Output Tracing <span>&middot; 6 snippets &middot; write the exact output</span></h2>
 <div class="q"><span class="src">L03 p20-24 shape</span><span class="qn">1.</span>
 <pre><code>&lt;?php
@@ -332,7 +343,7 @@ DELETE FROM employees WHERE id = 4;</code></pre></details>
 </div>
 <div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
 <script>
-var DATA = {m: [{"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}, {"a": 2}, {"a": 2}], t: [{"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}, {"a": 1}]};
+var DATA = {m: [{"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}, {"a": 2}, {"a": 2}, {"a": 2}], t: [{"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}]};
 
 var done = {}, right = 0;
 function mark(sec,i,j,el){

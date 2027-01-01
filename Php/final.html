@@ -813,6 +813,12 @@ VALUES
       <code>WHERE id = 3</code> <b>so only his record is changed</b>. On Task
       9: you <b>must</b> use <code>WHERE id = 1</code> to ensure safety.
       He says it twice in one assignment. It will be on the paper.</p>
+    <p><b>Why the id and not the name.</b> In the recording he does it the
+      wrong way on purpose &mdash; an UPDATE keyed on
+      <code>WHERE full_name = 'Emily Davis'</code> &mdash; and then explains
+      it: suppose Mike Brown has a cousin at the same company with the same
+      name. Keying on the name changes <b>both</b> of them. The id is unique,
+      so it changes exactly one row. <b>Always use the id.</b></p>
     <p><b>Two wildcards, not one.</b> <code>%</code> is any number of
       characters, <code>_</code> is exactly one. <code>'J%'</code> starts with
       J &mdash; and it catches <b>Jessica as well as John</b>.</p>

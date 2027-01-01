@@ -67,7 +67,7 @@ ol{padding-left:24px}
 <p class="meta">Information Systems Development &middot; Final Exam &middot; 90 minutes &middot; Wednesday 14 January, 8:30</p></header>
 <p class="nav"><a href="../final.html">&larr; Revision site</a><a href="mock-final-a.html">Paper A</a><a href="mock-final-b.html">Paper B</a><a href="mock-final-c.html">Paper C</a></p>
 <div class="rules"><p>The third paper. It reaches back to Lesson 1 and Lesson 2, which the other two leave alone, and pushes hardest on the database.</p><p><b>Sit it properly.</b> Paper, pen, 90 minutes on the clock below, nothing else open. Write Section III and Section IV out by hand before you reveal anything &mdash; reading an answer teaches you almost nothing, producing one teaches you everything.</p><p><b>Section II needs a reason.</b> For every statement you mark false, he wants a brief justification. Write it in the box.</p></div>
-<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 10 questions</span></h2>
+<h2 class="sec">Section I &mdash; Multiple Choice <span>&middot; 11 questions</span></h2>
 <div class="q"><span class="src">L01 p3-4</span><span class="qn">1.</span><div class="qt">In his Program Development Life Cycle, what comes <b>before</b> writing any code?</div>
 <button class="opt" data-j="0" onclick="mark('m',0,0,this)">testing</button>
 <button class="opt" data-j="1" onclick="mark('m',0,1,this)">designing the program</button>
@@ -98,36 +98,42 @@ ol{padding-left:24px}
 <button class="opt" data-j="2" onclick="mark('m',4,2,this)">on the desktop</button>
 <button class="opt" data-j="3" onclick="mark('m',4,3,this)">in the PHP folder</button>
 <div class="why" id="w-m4">His own step: open the folder <code>htdocs/PHPfiles</code> in VS Code, then visit <code>localhost/PHPfiles</code>. Double-clicking the file instead shows you the source, because no server ran it.</div></div>
-<div class="q"><span class="src">L01 p1, L02 p3-5</span><span class="qn">6.</span><div class="qt">PHP is a <b>server-side</b> language. That means:</div>
-<button class="opt" data-j="0" onclick="mark('m',5,0,this)">it runs in the browser</button>
-<button class="opt" data-j="1" onclick="mark('m',5,1,this)">it runs on the server and sends HTML to the browser</button>
-<button class="opt" data-j="2" onclick="mark('m',5,2,this)">it needs no server</button>
-<button class="opt" data-j="3" onclick="mark('m',5,3,this)">it only makes databases</button>
-<div class="why" id="w-m5">The title of his first lesson is "PHP &ndash; Server Side web programming". The visitor never sees your PHP; they receive whatever it printed. That is also why "view source" in the browser shows no PHP at all.</div></div>
-<div class="q"><span class="src">L03 p29</span><span class="qn">7.</span><div class="qt"><code>$x = 10; $y = "10"; var_dump($x === $y);</code> prints:</div>
-<button class="opt" data-j="0" onclick="mark('m',6,0,this)">bool(true)</button>
-<button class="opt" data-j="1" onclick="mark('m',6,1,this)">bool(false)</button>
-<button class="opt" data-j="2" onclick="mark('m',6,2,this)">int(10)</button>
-<button class="opt" data-j="3" onclick="mark('m',6,3,this)">an error</button>
-<div class="why" id="w-m6"><code>===</code> checks value <b>and type</b>. One is an integer, the other a string, so it is false. With <code>==</code> it would be true &mdash; his "Equality 1" line proves it.</div></div>
-<div class="q"><span class="src">L07 p8</span><span class="qn">8.</span><div class="qt">Which is the right way to open a connection the <b>procedural</b> way?</div>
-<button class="opt" data-j="0" onclick="mark('m',7,0,this)"><code>new mysqli($h,$u,$p,$db)</code></button>
-<button class="opt" data-j="1" onclick="mark('m',7,1,this)"><code>mysqli_connect($h,$u,$p,$db)</code></button>
-<button class="opt" data-j="2" onclick="mark('m',7,2,this)"><code>connect($db)</code></button>
-<button class="opt" data-j="3" onclick="mark('m',7,3,this)"><code>mysql_open($db)</code></button>
-<div class="why" id="w-m7">His slide shows both: <code>mysqli_connect($host,$user,$pass,$database)</code> is procedural, <code>new mysqli(...)</code> is object-oriented, and <code>new PDO($connectionString,$user,$pass)</code> is the third. Pick one style and keep it.</div></div>
-<div class="q"><span class="src">VL02 06:52</span><span class="qn">9.</span><div class="qt"><code>SELECT COUNT(*) FROM employees WHERE department = 'IT';</code> returns:</div>
-<button class="opt" data-j="0" onclick="mark('m',8,0,this)">every IT employee</button>
-<button class="opt" data-j="1" onclick="mark('m',8,1,this)">one number</button>
-<button class="opt" data-j="2" onclick="mark('m',8,2,this)">the IT department</button>
-<button class="opt" data-j="3" onclick="mark('m',8,3,this)">an error</button>
-<div class="why" id="w-m8"><b>One number</b> &mdash; how many rows matched. He demonstrates exactly this in the recording: count, with a WHERE, to answer "how many". It does not give you the names.</div></div>
-<div class="q"><span class="src">VL02 02:21-02:50</span><span class="qn">10.</span><div class="qt">Before a <code>DROP DATABASE</code>, what have you lost?</div>
-<button class="opt" data-j="0" onclick="mark('m',9,0,this)">only the rows</button>
-<button class="opt" data-j="1" onclick="mark('m',9,1,this)">only the tables</button>
-<button class="opt" data-j="2" onclick="mark('m',9,2,this)">the database and everything in it</button>
-<button class="opt" data-j="3" onclick="mark('m',9,3,this)">nothing until you confirm</button>
-<div class="why" id="w-m9">Everything: every table, every row, the structure. In his words, you press the icon, it offers drop database, and "it is gone". DELETE removes rows, DROP TABLE removes one table, DROP DATABASE removes the lot.</div></div>
+<div class="q"><span class="src">L03 p29</span><span class="qn">6.</span><div class="qt"><code>$x = 10; $y = "10"; var_dump($x === $y);</code> prints:</div>
+<button class="opt" data-j="0" onclick="mark('m',5,0,this)">bool(true)</button>
+<button class="opt" data-j="1" onclick="mark('m',5,1,this)">bool(false)</button>
+<button class="opt" data-j="2" onclick="mark('m',5,2,this)">int(10)</button>
+<button class="opt" data-j="3" onclick="mark('m',5,3,this)">an error</button>
+<div class="why" id="w-m5"><code>===</code> checks value <b>and type</b>. One is an integer, the other a string, so it is false. With <code>==</code> it would be true &mdash; his "Equality 1" line proves it.</div></div>
+<div class="q"><span class="src">L07 p8</span><span class="qn">7.</span><div class="qt">Which is the right way to open a connection the <b>procedural</b> way?</div>
+<button class="opt" data-j="0" onclick="mark('m',6,0,this)"><code>new mysqli($h,$u,$p,$db)</code></button>
+<button class="opt" data-j="1" onclick="mark('m',6,1,this)"><code>mysqli_connect($h,$u,$p,$db)</code></button>
+<button class="opt" data-j="2" onclick="mark('m',6,2,this)"><code>connect($db)</code></button>
+<button class="opt" data-j="3" onclick="mark('m',6,3,this)"><code>mysql_open($db)</code></button>
+<div class="why" id="w-m6">His slide shows both: <code>mysqli_connect($host,$user,$pass,$database)</code> is procedural, <code>new mysqli(...)</code> is object-oriented, and <code>new PDO($connectionString,$user,$pass)</code> is the third. Pick one style and keep it.</div></div>
+<div class="q"><span class="src">VL02 06:52</span><span class="qn">8.</span><div class="qt"><code>SELECT COUNT(*) FROM employees WHERE department = 'IT';</code> returns:</div>
+<button class="opt" data-j="0" onclick="mark('m',7,0,this)">every IT employee</button>
+<button class="opt" data-j="1" onclick="mark('m',7,1,this)">one number</button>
+<button class="opt" data-j="2" onclick="mark('m',7,2,this)">the IT department</button>
+<button class="opt" data-j="3" onclick="mark('m',7,3,this)">an error</button>
+<div class="why" id="w-m7"><b>One number</b> &mdash; how many rows matched. He demonstrates exactly this in the recording: count, with a WHERE, to answer "how many". It does not give you the names.</div></div>
+<div class="q"><span class="src">VL01 01:37-03:15</span><span class="qn">9.</span><div class="qt">In the design of a database, an <b>entity</b> becomes a ____ and an <b>attribute</b> becomes a ____.</div>
+<button class="opt" data-j="0" onclick="mark('m',8,0,this)">row, table</button>
+<button class="opt" data-j="1" onclick="mark('m',8,1,this)">table, column</button>
+<button class="opt" data-j="2" onclick="mark('m',8,2,this)">column, row</button>
+<button class="opt" data-j="3" onclick="mark('m',8,3,this)">database, table</button>
+<div class="why" id="w-m8">His analogy from the ER diagram: a person is an entity with attributes like first name and last name. In the database the <b>entity becomes the table</b> and each <b>attribute becomes a column</b>. One actual person is then one row.</div></div>
+<div class="q"><span class="src">VL01 01:16-02:04</span><span class="qn">10.</span><div class="qt">What is SQL, in his words?</div>
+<button class="opt" data-j="0" onclick="mark('m',9,0,this)">a web server</button>
+<button class="opt" data-j="1" onclick="mark('m',9,1,this)">the language used to talk to a database</button>
+<button class="opt" data-j="2" onclick="mark('m',9,2,this)">a kind of table</button>
+<button class="opt" data-j="3" onclick="mark('m',9,3,this)">a PHP extension</button>
+<div class="why" id="w-m9">He calls it the most important language for this: every create, read, update and delete you want from the data has to be asked for in SQL. PHP is the program; SQL is how the program speaks to the database.</div></div>
+<div class="q"><span class="src">VL02 02:21-02:50</span><span class="qn">11.</span><div class="qt">Before a <code>DROP DATABASE</code>, what have you lost?</div>
+<button class="opt" data-j="0" onclick="mark('m',10,0,this)">only the rows</button>
+<button class="opt" data-j="1" onclick="mark('m',10,1,this)">only the tables</button>
+<button class="opt" data-j="2" onclick="mark('m',10,2,this)">the database and everything in it</button>
+<button class="opt" data-j="3" onclick="mark('m',10,3,this)">nothing until you confirm</button>
+<div class="why" id="w-m10">Everything: every table, every row, the structure. In his words, you press the icon, it offers drop database, and "it is gone". DELETE removes rows, DROP TABLE removes one table, DROP DATABASE removes the lot.</div></div>
 <h2 class="sec">Section II &mdash; True / False <span>&middot; 6 statements &middot; justify every false one</span></h2>
 <div class="q"><span class="src">L01 p5-6</span><span class="qn">1.</span><div class="qt">An algorithm must finish after a limited number of steps.</div><div class="tfrow">
 <button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button>
@@ -376,7 +382,7 @@ mysqli_close($conn);
 </div>
 <div class="score"><span id="sc"></span><span><span class="time" id="clock">90:00</span> <button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
 <script>
-var DATA = {m: [{"a": 1}, {"a": 1}, {"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}], t: [{"a": 0}, {"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}]};
+var DATA = {m: [{"a": 1}, {"a": 1}, {"a": 2}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 1}, {"a": 2}], t: [{"a": 0}, {"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}]};
 
 var done = {}, right = 0;
 function mark(sec,i,j,el){
