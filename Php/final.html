@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Final Exam Revision</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: left rail of the six study stages, one panel at a time.
+   Three semantic colours that each mean something: blue is the subject,
+   amber is a trap PHP actually sets, green is a verified correct answer. */
+:root{
+  --paper:#FCFCFD; --surface:#FFFFFF; --surface-2:#F1F3F7;
+  --ink:#131722; --ink-2:#4A5365; --ink-3:#7C8699;
+  --line:#E3E6EC;
+  --accent:#1D4ED8; --accent-soft:#E7EDFD;
+  --trap:#B45309; --trap-soft:#FDF2E3;
+  --ok:#15803D; --ok-soft:#E6F5EC;
+  --bad:#B91C1C; --bad-soft:#FBEBEB;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:13px; --r-sm:7px;
+  --shadow:0 1px 2px rgba(19,23,34,.05),0 10px 26px -16px rgba(19,23,34,.25);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0F1218; --surface:#161A22; --surface-2:#1E232D;
+  --ink:#EBEEF4; --ink-2:#A6AEBE; --ink-3:#79839A;
+  --line:#272D39;
+  --accent:#7DA2FF; --accent-soft:#16233F;
+  --trap:#E0A961; --trap-soft:#33240F;
+  --ok:#6FD79A; --ok-soft:#10301F;
+  --bad:#F08A8A; --bad-soft:#331616;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0F1218; --surface:#161A22; --surface-2:#1E232D;
+  --ink:#EBEEF4; --ink-2:#A6AEBE; --ink-3:#79839A;
+  --line:#272D39;
+  --accent:#7DA2FF; --accent-soft:#16233F;
+  --trap:#E0A961; --trap-soft:#33240F;
+  --ok:#6FD79A; --ok-soft:#10301F;
+  --bad:#F08A8A; --bad-soft:#331616;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 26px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr)}
+
+.rail{border-right:1px solid var(--line);background:var(--surface);
+  padding-block:22px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;
+  position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto}
+.brand{font-family:var(--display);font-weight:700;font-size:18.5px;letter-spacing:-.02em;margin:0}
+.brand small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.countdown{margin-top:14px;background:var(--accent-soft);color:var(--accent);
+  border-radius:var(--r-sm);padding:9px 12px;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.railsec{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);margin:22px 0 6px}
+.rail a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-2);
+  font-size:14.5px;padding:8px 11px;border-radius:var(--r-sm);line-height:1.35}
+.rail a:hover{background:var(--surface-2);color:var(--ink)}
+.rail a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.rail a i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);flex:none;width:14px}
+.rail a.on i{color:var(--accent)}
+.themebtn{margin-top:24px;font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--line);
+  color:var(--ink-3);border-radius:999px;padding:6px 13px;cursor:pointer}
+.themebtn:hover{color:var(--ink);border-color:var(--ink-3)}
+
+main{padding-block:32px 90px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));max-width:880px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,5vw,38px);
+  letter-spacing:-.025em;line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(19px,3vw,24px);
+  letter-spacing:-.015em;margin:38px 0 10px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:17px;margin:24px 0 8px;text-wrap:balance}
+p{margin:0 0 13px;max-width:66ch}
+ul,ol{margin:0 0 13px;padding-left:21px;max-width:64ch}
+li{margin-bottom:5px}
+.lede{font-size:17px;color:var(--ink-2);max-width:60ch;margin-bottom:20px}
+code{font-family:var(--mono);font-size:.87em;background:var(--surface-2);padding:1.5px 5px;border-radius:5px}
+pre{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 15px;overflow-x:auto;margin:0 0 15px}
+pre code{background:none;padding:0;font-size:inherit}
+pre.out{background:var(--surface-2);border:0;border-left:3px solid var(--ink-3);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--ink-2)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.tag.a{background:var(--accent-soft);color:var(--accent)}
+.tag.t{background:var(--trap-soft);color:var(--trap)}
+.tag.o{background:var(--surface-2);color:var(--ink-3)}
+.trap{background:var(--trap-soft);border-radius:var(--r);padding:15px 18px;margin:0 0 18px}
+.trap b{color:var(--trap)}
+.trap p:last-child,.trap ul:last-child{margin-bottom:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--shadow);min-width:0;margin-bottom:15px}
+.card h3{margin:0 0 7px;font-size:15.5px}
+.card>:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px;margin-bottom:16px}
+.grid2 .card{margin-bottom:0}
+.tablewrap{overflow-x:auto;margin:0 0 17px;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:400px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td code{font-size:.87em}
+td.r{font-family:var(--mono);font-size:12.5px;color:var(--ok)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:17px 19px;margin:0 0 15px;box-shadow:var(--shadow)}
+.q .n{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:5px}
+.q h3{margin:0 0 8px}
+.q>:last-child{margin-bottom:0}
+details{border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
+summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ "}
+details[open] summary::before{content:"▾ "}
+details>:not(summary){margin-top:11px}
+.hint{font-size:13.5px;color:var(--ink-3)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.panel[hidden]{display:none}
+
+/* mock exam */
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:var(--r-sm);padding:9px 13px;margin-bottom:7px;cursor:pointer;
+  font-family:var(--body);font-size:14.5px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt .k{font-family:var(--mono);font-weight:600;color:var(--ink-3);margin-right:8px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.why{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-sm);
+  padding:10px 13px;margin-top:8px}
+.why b{color:var(--ink)}
+.tfrow{display:flex;gap:8px;margin-top:9px}
+.tfrow .opt{width:auto;flex:1;text-align:center;margin-bottom:0;font-family:var(--mono);
+  font-size:12.5px;font-weight:600;letter-spacing:.07em}
+.score{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:12px 16px;box-shadow:var(--shadow);margin-top:20px;
+  font-family:var(--mono);font-size:14px;font-weight:600;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.score b{color:var(--accent);font-size:17px}
+.score button{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink-3);
+  border-radius:999px;padding:6px 13px;cursor:pointer;margin-left:auto}
+.score button:hover{color:var(--ink);border-color:var(--ink-3)}
+.day{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:13px 0;
+  border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .d{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);
+  letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.day .b>:last-child{margin-bottom:0}
+.day h3{margin:0 0 5px;font-size:15.5px}
+
+@media (max-width:800px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);
+    padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .rail nav{display:flex;flex-wrap:wrap;gap:5px}
+  .rail a{padding:7px 12px;border:1px solid var(--line);font-size:13.5px}
+  .railsec{margin:15px 0 6px}
+  .day{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* final.html additions */
+td.hot{background:var(--trap-soft)}
+td.hot b{color:var(--trap)}
+p.note{background:var(--accent-soft);color:var(--ink);border-radius:var(--r-sm);
+  padding:11px 14px;font-size:14px}
+.qtext{margin:0 0 9px}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<aside class="rail">
+  <p class="brand">The Final<small>MIT320 &middot; PHP &amp; MySQL</small></p>
+  <div class="countdown" id="countdown">Wed 14 Jan &middot; 8:30</div>
+
+  <div class="railsec">Understand</div>
+  <nav>
+    <a href="#start" data-v="start"><i>&middot;</i>What is on the exam</a>
+    <a href="#forms" data-v="forms"><i>1</i>Forms <b>NEW</b></a>
+    <a href="#mysql" data-v="mysql"><i>2</i>MySQL <b>NEW</b></a>
+    <a href="#cheatsheet" data-v="cheatsheet"><i>3</i>Cheat sheet</a>
+  </nav>
+
+  <div class="railsec">Practise</div>
+  <nav>
+    <a href="#trace" data-v="trace"><i>4</i>Section III &mdash; tracing</a>
+    <a href="#mock" data-v="mock"><i>5</i>Sections I and II</a>
+    <a href="#problems" data-v="problems"><i>6</i>Section IV &mdash; problems</a>
+  </nav>
+
+  <div class="railsec">Plan</div>
+  <nav>
+    <a href="#plan" data-v="plan"><i>7</i>Study plan</a>
+    <a href="partial-2.html"><i>&rarr;</i>Partial II site</a>
+  </nav>
+
+  <button class="themebtn" id="themebtn" type="button">theme</button>
+</aside>
+
+<main>
+
+<!-- ============================ START ============================ -->
+<section class="panel" id="v-start">
+  <h1>The Final</h1>
+  <p class="lede">Everything from the whole semester, in four sections.
+    <b>Wednesday 14 January, 8:30 in the morning, 90 minutes.</b>
+    Every PHP output on this site was run on PHP&nbsp;8.2 and every query on
+    the MySQL that comes with XAMPP before it was written down.</p>
+
+  <div class="trap">
+    <p><b>Four rooms: C308, C310, C313 and C508.</b> He did not say who sits
+      where. Find out which one is yours <b>before</b> the morning of the
+      exam, not at 8:25 with a bag on your shoulder.</p>
+  </div>
+
+  <h2>The four sections</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Section I &mdash; Multiple choice</h3>
+      <p>PHP syntax, built-in functions, <b>HTML form methods</b>,
+        <b>SQL clauses</b> and <b>database functions</b>. Wider than Partial
+        II &mdash; it now reaches across the whole course.</p>
+    </div>
+    <div class="card">
+      <h3>Section II &mdash; True / False</h3>
+      <p><b>A false answer needs a one-line reason.</b> This is new. Writing
+        "False" on its own will not get the mark. Every False on this site
+        shows you the sentence that earns it.</p>
+    </div>
+    <div class="card">
+      <h3>Section III &mdash; Output tracing</h3>
+      <p>Short snippets: strings, conditionals, associative arrays and loops.
+        He wants the <b>exact</b> output &mdash; spacing, line breaks and all.</p>
+    </div>
+    <div class="card">
+      <h3>Section IV &mdash; Practical coding</h3>
+      <p>Four kinds of thing to write: string processing, associative array
+        processing, <b>an HTML form with its PHP</b>, <b>the database
+        connection</b>, and <b>PHP talking to MySQL</b>.</p>
+    </div>
+  </div>
+
+  <h2>What is new since Partial II</h2>
+  <p>Partial II was Lesson 4 and Lesson 5 only. Functions and arrays are
+    still here, and that material has not changed &mdash; it lives on the
+    <a href="partial-2.html">Partial II site</a> and is still correct. What
+    the final <b>adds</b> is this:</p>
+  <div class="tablewrap"><table>
+    <tr><th>New ground</th><th>What it means for you</th></tr>
+    <tr><td>Basic syntax revisited</td>
+        <td>Tags, <code>echo</code> / <code>print</code>, comments, type
+            juggling, <code>==</code> against <code>===</code></td></tr>
+    <tr><td>Loops, all four</td>
+        <td><code>for</code>, <code>while</code>, <code>do-while</code>,
+            <code>foreach</code>, plus <code>break</code> and
+            <code>continue</code></td></tr>
+    <tr><td><code>switch</code></td>
+        <td>Was not on Partial II at all. The missing <code>break</code> is
+            the classic question.</td></tr>
+    <tr><td>Multidimensional arrays</td>
+        <td>An array of arrays &mdash; <code>$rows[1]["name"]</code></td></tr>
+    <tr><td><code>array_shift</code>, <code>abs</code>, <code>pow</code>,
+            <code>sqrt</code>, <code>fmod</code></td>
+        <td>Five functions that were not on the Partial II list</td></tr>
+    <tr><td class="hot"><b>HTML forms</b></td>
+        <td class="hot">GET against POST, <code>$_POST</code>,
+            <code>$_GET</code>, <code>isset</code>, <code>empty</code></td></tr>
+    <tr><td class="hot"><b>MySQL</b></td>
+        <td class="hot">CREATE, SELECT, INSERT, UPDATE, DELETE, and the three
+            <code>mysqli_</code> functions</td></tr>
+  </table></div>
+  <p>The two rows in amber are where the marks you do not have yet are
+    sitting. Everything else you have already done once.</p>
+
+  <h2>His pro-tip, which is three exam questions in disguise</h2>
+  <ol>
+    <li><b>GET is visible in the URL, POST is sent in the body.</b></li>
+    <li><b>Check your <code>WHERE</code> clause on UPDATE and DELETE.</b>
+      Leave it out and you change or destroy every row in the table.</li>
+    <li><b>Semicolons and <code>$</code> signs.</b> A missing
+      <code>$</code> is a parse error and costs you the whole answer, not
+      one mark.</li>
+  </ol>
+
+  <div class="trap">
+    <p><b>Where these questions come from.</b> They are mine, written to the
+      topic list and the four sections in his announcement, and checked
+      against the decks that are on this machine (Lessons 1&ndash;5 and her
+      own inventory project). <b>The forms deck and the MySQL deck are not
+      here</b>, so those two panels follow the announcement's own function
+      list and the code in her project rather than his slides.
+      <b>They are not a past paper.</b></p>
+  </div>
+</section>
+
+<!-- ============================ FORMS ============================ -->
+<section class="panel" id="v-forms">
+  <h1>Forms</h1>
+  <p class="lede">A form is two files' worth of work in one: the HTML that
+    collects, and the PHP that receives. Learn the skeleton and you can write
+    any of them.</p>
+
+  <h2>1 &middot; The skeleton, both halves</h2>
+<pre><code>&lt;form action="register.php" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Student details&lt;/legend&gt;
+
+    &lt;label for="name"&gt;Name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+
+    &lt;label for="course"&gt;Course&lt;/label&gt;
+    &lt;select id="course" name="course"&gt;
+      &lt;option value="MIT320"&gt;MIT320&lt;/option&gt;
+      &lt;option value="MIT210"&gt;MIT210&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;input type="submit" value="Register"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>Part</th><th>What it is for</th></tr>
+    <tr><td><code>action</code></td><td><b>Which file</b> receives the data.
+      Leave it empty and the form posts back to itself.</td></tr>
+    <tr><td><code>method</code></td><td><b>How</b> it travels &mdash;
+      <code>POST</code> or <code>GET</code>.</td></tr>
+    <tr><td><code>name</code></td><td><b>The key you read it by.</b>
+      <code>name="course"</code> arrives as
+      <code>$_POST["course"]</code>. No <code>name</code>, no data.</td></tr>
+    <tr><td><code>&lt;label for&gt;</code></td><td>Ties the words to the box,
+      so clicking the words focuses the box. <code>for</code> matches
+      <code>id</code>, not <code>name</code>.</td></tr>
+    <tr><td><code>&lt;fieldset&gt;</code> +
+      <code>&lt;legend&gt;</code></td><td>Draws a titled box around a group of
+      fields. He lists both by name.</td></tr>
+  </table></div>
+
+  <h2>2 &middot; GET or POST</h2>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>GET</th><th>POST</th></tr>
+    <tr><td>Where the data goes</td><td>In the URL, after a
+      <code>?</code></td><td>In the body of the request</td></tr>
+    <tr><td>Can you see it</td><td class="r">Yes &mdash; address bar,
+      history, bookmarks</td><td class="r">No</td></tr>
+    <tr><td>Read it with</td><td><code>$_GET["x"]</code></td>
+      <td><code>$_POST["x"]</code></td></tr>
+    <tr><td>Use it for</td><td>Searches, filters, links worth
+      sharing</td><td>Passwords, logins, anything that changes data</td></tr>
+  </table></div>
+  <p>Neither one is <b>secure</b> on its own. POST is just not on display.</p>
+
+  <h2>3 &middot; Receiving it, and checking it</h2>
+<pre><code>&lt;?php
+$errors = array();
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+    if(!isset($_POST["name"]) || trim($_POST["name"]) == ""){
+        $errors[] = "Name is required";
+    }
+    if(empty($_POST["age"])){
+        $errors[] = "Age is required";
+    }
+
+    if(count($errors) &gt; 0){
+        foreach($errors as $e){ echo "Error: ".$e."&lt;br&gt;"; }
+    } else {
+        $name = htmlspecialchars(trim($_POST["name"]));
+        echo "Welcome ".ucwords($name);
+    }
+}</code></pre>
+  <p><b>Run with <code>$_POST["name"] = "  rana khoury  "</code> and an empty
+    age, this printed:</b></p>
+<pre class="out"><code>Error: Age is required</code></pre>
+
+  <div class="trap">
+    <p><b><code>isset</code> is not the same as "filled in".</b> An empty box
+      still <b>arrives</b> &mdash; as <code>""</code>. So
+      <code>isset($_POST["name"])</code> is <b>true</b> even when the user
+      typed nothing. That is why the check above is
+      <code>isset(...) || trim(...) == ""</code>.</p>
+    <p><b><code>empty()</code> calls zero empty.</b> Verified on PHP 8.2:</p>
+  </div>
+<pre class="out"><code>value 'Rana'  isset = true   empty = false
+value ''      isset = true   empty = true
+value '0'     isset = true   empty = true    &lt;-- the trap
+value 0       isset = true   empty = true    &lt;-- the trap
+key missing   isset = false  empty = true</code></pre>
+  <p>So <code>empty($_POST["quantity"])</code> rejects a perfectly good
+    quantity of <b>0</b>. For numbers that may be zero, use
+    <code>isset()</code> and then your own test.</p>
+
+  <h2>4 &middot; The three that always go together</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>What it is FOR</th></tr>
+    <tr><td><code>trim()</code></td><td>Kills the spaces the user typed by
+      accident at either end.</td></tr>
+    <tr><td><code>htmlspecialchars()</code></td><td>Makes what they typed
+      <b>safe to print</b>. Someone typing <code>&lt;b&gt;</code> gets the
+      letters back, not bold text.</td></tr>
+    <tr><td><code>ucwords()</code></td><td>Tidies
+      <code>rana khoury</code> into <code>Rana Khoury</code> for display.</td></tr>
+  </table></div>
+  <p class="note">Order matters: <b>trim first, then make it safe, then make
+    it pretty.</b></p>
+</section>
+
+<!-- ============================ MYSQL ============================ -->
+<section class="panel" id="v-mysql">
+  <h1>MySQL</h1>
+  <p class="lede">Two separate languages in one answer: <b>SQL</b>, which the
+    database understands, and <b>PHP</b>, which carries the SQL there and
+    brings the rows back. Every query below was run on the MySQL inside
+    XAMPP.</p>
+
+  <h2>1 &middot; Making the database and the table</h2>
+<pre><code>CREATE DATABASE mit320_revision;
+
+USE mit320_revision;
+
+CREATE TABLE students (
+    id     INT AUTO_INCREMENT PRIMARY KEY,
+    name   VARCHAR(50) NOT NULL,
+    course VARCHAR(30) NOT NULL,
+    mark   INT NOT NULL
+);</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>Piece</th><th>What it is for</th></tr>
+    <tr><td><code>INT</code></td><td>A whole number</td></tr>
+    <tr><td><code>VARCHAR(50)</code></td><td>Text, up to 50 characters</td></tr>
+    <tr><td><code>DECIMAL(10,2)</code></td><td>Money &mdash; 10 digits, 2 of
+      them after the point</td></tr>
+    <tr><td><code>PRIMARY KEY</code></td><td>The one column that identifies a
+      row. Unique, never empty.</td></tr>
+    <tr><td><code>AUTO_INCREMENT</code></td><td>The database fills the id in
+      for you, 1, 2, 3&hellip;</td></tr>
+    <tr><td><code>NOT NULL</code></td><td>This column may not be left
+      empty.</td></tr>
+  </table></div>
+
+  <h2>2 &middot; The five statements</h2>
+<pre><code>INSERT INTO students (name, course, mark)
+VALUES ('Rana Khoury', 'MIT320', 78);
+
+SELECT name, mark FROM students
+WHERE course = 'MIT320' AND mark &gt;= 60
+ORDER BY mark DESC
+LIMIT 2;
+
+UPDATE students SET mark = 80 WHERE id = 1;
+
+DELETE FROM students WHERE id = 5;</code></pre>
+  <p><b>That SELECT, run on the five rows below, returned:</b></p>
+<pre class="out"><code>name          mark
+Lina Saad     92
+Rana Khoury   78</code></pre>
+  <p class="note">Clause order is fixed and he marks it:
+    <b>SELECT &middot; FROM &middot; WHERE &middot; ORDER BY &middot;
+    LIMIT</b>. Text values go in <b>single quotes</b>; numbers do not.</p>
+
+  <div class="trap">
+    <p><b>His pro-tip, and the most expensive mistake on the paper.</b>
+      <code>UPDATE students SET mark = 80;</code> sets <b>every</b> student to
+      80. <code>DELETE FROM students;</code> empties the table. The
+      <code>WHERE</code> is the only thing standing between you and that, so
+      write the <code>WHERE</code> <b>before</b> you write the rest.</p>
+  </div>
+
+  <h2>3 &middot; PHP talking to MySQL &mdash; the whole shape</h2>
+<pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "mit320_revision");
+if(!$conn){
+    die("Connection failed: ".mysqli_connect_error());
+}
+echo "Connected&lt;br&gt;";
+
+$sql = "SELECT name, course, mark FROM students
+        WHERE mark &gt;= 60 ORDER BY mark DESC";
+$result = mysqli_query($conn, $sql);
+
+while($row = mysqli_fetch_assoc($result)){
+    echo $row["name"]." - ".$row["course"]." - ".$row["mark"]."&lt;br&gt;";
+}
+
+echo "Rows = ".mysqli_num_rows($result);
+mysqli_close($conn);</code></pre>
+  <p><b>Real output:</b></p>
+<pre class="out"><code>Connected
+Lina Saad - MIT320 - 92
+Rana Khoury - MIT320 - 78
+Nour Haddad - MIT320 - 61
+Rows = 3</code></pre>
+
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>What it is FOR</th></tr>
+    <tr><td><code>mysqli_connect(host, user, pass, db)</code></td>
+        <td>Opens the line. On XAMPP:
+          <code>"localhost", "root", ""</code> &mdash; the password really is
+          an empty string.</td></tr>
+    <tr><td><code>mysqli_query($conn, $sql)</code></td>
+        <td>Sends the SQL. For a SELECT it hands back a <b>result</b>; it
+          does not print anything.</td></tr>
+    <tr><td><code>mysqli_fetch_assoc($result)</code></td>
+        <td>Hands back <b>one row</b> as an associative array keyed by column
+          name, and <code>null</code> when the rows run out &mdash; which is
+          what stops the <code>while</code>.</td></tr>
+  </table></div>
+
+  <p class="note">The three lines to memorise, in order:
+    <b>connect &rarr; query &rarr; while fetch</b>. Everything else in a
+    database question hangs off those three.</p>
+
+  <div class="trap">
+    <p><b>About <code>if(!$conn)</code>.</b> Write it &mdash; he teaches it and
+      marks it. But know what it really does on PHP 8: we ran it against a
+      database that does not exist and the <code>die()</code> line
+      <b>never printed</b>. PHP 8 throws a fatal
+      <code>mysqli_sql_exception</code> before the <code>if</code> is
+      reached. The check is a habit from PHP 5 that the marking scheme still
+      wants.</p>
+  </div>
+</section>
+
+<!-- ============================ CHEATSHEET ============================ -->
+<section class="panel" id="v-cheatsheet">
+  <h1>Cheat sheet</h1>
+  <p class="lede">Every function on his announced list, and what each one is
+    <b>for</b> &mdash; not just what it does. The last column is the trap that
+    catches people.</p>
+
+  <h2>Syntax you lose marks on</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Thing</th><th>Right</th><th>What goes wrong</th></tr>
+    <tr><td>Tags</td><td><code>&lt;?php &hellip; ?&gt;</code></td>
+        <td>HTML outside the tags prints as it is</td></tr>
+    <tr><td>Joining text</td><td><code>"a" . "b"</code></td>
+        <td><code>+</code> adds numbers &mdash; <code>"5" + 3</code> is 8</td></tr>
+    <tr><td>Quotes</td><td><code>"Hi $name"</code></td>
+        <td>Single quotes do <b>not</b> read the variable</td></tr>
+    <tr><td>Equality</td><td><code>==</code> value, <code>===</code> value
+        and type</td><td><code>0 == "a"</code> is false on PHP 8</td></tr>
+    <tr><td>Comments</td><td><code>//</code> <code>#</code>
+        <code>/* */</code></td>
+        <td><code>&lt;!-- --&gt;</code> is HTML, not PHP</td></tr>
+  </table></div>
+
+  <h2>Loops</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Loop</th><th>Use it when</th><th>Runs at least once?</th></tr>
+    <tr><td><code>for</code></td><td>You know how many turns</td>
+        <td class="r">No</td></tr>
+    <tr><td><code>while</code></td><td>You stop on a condition</td>
+        <td class="r">No</td></tr>
+    <tr><td><code>do...while</code></td><td>It must happen once first</td>
+        <td class="r">Yes</td></tr>
+    <tr><td><code>foreach</code></td><td>You have an array</td>
+        <td class="r">No &mdash; empty array, zero turns</td></tr>
+  </table></div>
+  <p><code>break</code> leaves the loop. <code>continue</code> skips the rest
+    of this turn only. In a <code>switch</code>, a missing <code>break</code>
+    <b>falls through</b> into the next case.</p>
+
+  <h2>Arrays</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>What it is FOR</th><th>Trap</th></tr>
+    <tr><td><code>count()</code></td><td>How many elements</td>
+        <td>On a multidimensional array it counts <b>rows</b></td></tr>
+    <tr><td><code>array_push()</code></td><td>Add on the end</td>
+        <td>Returns the new <b>count</b>, not the array</td></tr>
+    <tr><td><code>array_pop()</code></td><td>Take the <b>last</b> off</td>
+        <td>Changes the original array</td></tr>
+    <tr><td><code>array_shift()</code></td><td>Take the <b>first</b> off</td>
+        <td><b>Renumbers</b> everything that is left</td></tr>
+    <tr><td><code>array_sum()</code></td><td>Add the values up</td>
+        <td>Empty array gives 0, not an error</td></tr>
+    <tr><td><code>print_r()</code></td><td>See inside while debugging</td>
+        <td><code>echo</code> on an array prints the word
+          <code>Array</code></td></tr>
+  </table></div>
+<pre><code>$indexed  = array("Rana", "Lina");           // $indexed[0]
+$assoc    = array("Rana" =&gt; 78);             // $assoc["Rana"]
+$multi    = array(
+    array("name" =&gt; "Rana", "mark" =&gt; 78),
+    array("name" =&gt; "Lina", "mark" =&gt; 92)
+);                                           // $multi[1]["name"]</code></pre>
+
+  <h2>Strings</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>What it is FOR</th><th>Trap</th></tr>
+    <tr><td><code>strlen()</code></td><td>How many characters</td>
+        <td>Spaces count</td></tr>
+    <tr><td><code>strpos()</code></td><td>Where something starts</td>
+        <td>Can return <b>0</b>; test with <code>=== false</code></td></tr>
+    <tr><td><code>substr()</code></td><td>Cut a piece out</td>
+        <td>No third number = to the end</td></tr>
+    <tr><td><code>trim()</code></td><td>Spaces off both <b>ends</b></td>
+        <td>Not the middle</td></tr>
+    <tr><td><code>strtolower / strtoupper</code></td><td>Force the case</td>
+        <td>&mdash;</td></tr>
+    <tr><td><code>ucfirst()</code></td><td>First letter of the
+        <b>string</b></td><td>Only one letter</td></tr>
+    <tr><td><code>ucwords()</code></td><td>First letter of <b>each
+        word</b></td><td>Will not lower anything &mdash;
+        <code>strtolower</code> first</td></tr>
+    <tr><td><code>explode()</code></td><td>String &rarr; array</td>
+        <td>Keeps the spaces beside the separator</td></tr>
+    <tr><td><code>implode()</code></td><td>Array &rarr; string</td>
+        <td>Glue comes <b>first</b></td></tr>
+    <tr><td><code>htmlspecialchars()</code></td><td>Make typed text safe to
+        print</td><td>Do it when you <b>print</b>, not when you store</td></tr>
+  </table></div>
+
+  <h2>Math</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Function</th><th>What it is FOR</th><th>On this input</th></tr>
+    <tr><td><code>abs(-7.5)</code></td><td>Drop the minus</td>
+        <td class="r">7.5</td></tr>
+    <tr><td><code>pow(2, 5)</code></td><td>2 to the power 5</td>
+        <td class="r">32</td></tr>
+    <tr><td><code>sqrt(81)</code></td><td>Square root</td>
+        <td class="r">9</td></tr>
+    <tr><td><code>fmod(17, 5)</code></td><td>Remainder, decimals allowed</td>
+        <td class="r">2</td></tr>
+    <tr><td><code>ceil(4.1)</code></td><td>Always up</td>
+        <td class="r">5</td></tr>
+    <tr><td><code>floor(4.9)</code></td><td>Always down</td>
+        <td class="r">4</td></tr>
+    <tr><td><code>round(4.5)</code></td><td>Nearest, halves away from
+        zero</td><td class="r">5</td></tr>
+    <tr><td><code>min() / max()</code></td><td>Smallest / biggest</td>
+        <td class="r">Takes one array at a time</td></tr>
+  </table></div>
+
+  <h2>Forms and database, in one box</h2>
+<pre><code>&lt;form action="save.php" method="POST"&gt;          &lt;!-- action = where --&gt;
+  &lt;input type="text" name="title"&gt;              &lt;!-- name = the key  --&gt;
+  &lt;input type="submit" value="Save"&gt;
+&lt;/form&gt;
+
+$_POST["title"]   $_GET["title"]   isset()   empty()
+
+$conn   = mysqli_connect("localhost", "root", "", "my_db");
+$result = mysqli_query($conn, "SELECT * FROM students");
+while($row = mysqli_fetch_assoc($result)){ echo $row["name"]; }
+
+SELECT cols FROM table WHERE test ORDER BY col DESC LIMIT n;
+INSERT INTO table (a, b) VALUES ('x', 1);
+UPDATE table SET a = 'y' WHERE id = 3;     -- never without WHERE
+DELETE FROM table WHERE id = 3;            -- never without WHERE</code></pre>
+</section>
+
+<!-- ============================ TRACE ============================ -->
+<section class="panel" id="v-trace">
+  <h1>Section III &mdash; output tracing</h1>
+  <p class="lede">Ten snippets, one exact output each. They mark themselves.
+    <b>Write your answer on paper before you click</b> &mdash; recognising the
+    right answer in a list is not the same skill as producing it on a blank
+    page. Every output here is the real output from PHP&nbsp;8.2.</p>
+  <div id="trace"></div>
+
+  <div class="trap">
+    <p><b>How to trace without a computer.</b> Draw a two-column table down
+      the margin: variable name, value. Cross a value out and write the new
+      one each time a line changes it. Never hold a loop in your head &mdash;
+      three turns in, everyone loses it.</p>
+  </div>
+</section>
+
+<!-- ============================ MOCK ============================ -->
+<section class="panel" id="v-mock">
+  <h1>Sections I and II</h1>
+  <p class="lede">Twenty multiple choice and fourteen true-or-false. Click an
+    answer and it tells you straight away, with the reason.</p>
+
+  <h2>Section I &mdash; Multiple choice</h2>
+  <div id="mcq"></div>
+
+  <h2>Section II &mdash; True or false</h2>
+  <div class="trap">
+    <p><b>He wants a one-line reason for every FALSE.</b> "False" on its own
+      does not score. The explanation under each answer below is written as a
+      model justification &mdash; that length and that directness is what he
+      is asking for.</p>
+  </div>
+  <div id="tf"></div>
+</section>
+
+<!-- ============================ PROBLEMS ============================ -->
+<section class="panel" id="v-problems">
+  <h1>Section IV &mdash; the four problems</h1>
+  <p class="lede">One of each kind he listed. Write each on paper first, then
+    open the answer. Every model answer below was run; the output shown under
+    it is the real output.</p>
+
+  <div class="q">
+    <span class="n">Problem 1 &middot; string processing</span>
+    <h3>Clean a list of records</h3>
+    <p>Each row is <code>name,course,mark</code>, typed by hand and
+      untidy.</p>
+<pre><code>$records = array(
+    "  rana khoury , MIT320 , 78 ",
+    "lina saad,MIT320,92",
+    "sara fares,MIT210,45"
+);</code></pre>
+    <p>For every row print, on one line: the tidy name in proper case, the
+      initials in the form <code>R.K.</code>, the course in capitals, the
+      length of the name, and <code>PASS</code> or <code>FAIL</code> at 50.
+      The initials must come from a <b>function you write yourself</b>.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>&lt;?php
+function initials($fullName){
+    $parts = explode(" ", $fullName);
+    $out = "";
+    for($i = 0; $i &lt; count($parts); $i++){
+        $letter = substr($parts[$i], 0, 1);
+        $out = $out . strtoupper($letter) . ".";
+    }
+    return $out;
+}
+
+foreach($records as $line){
+    $fields = explode(",", $line);
+    $name   = ucwords(strtolower(trim($fields[0])));
+    $course = strtoupper(trim($fields[1]));
+    $mark   = trim($fields[2]);
+
+    echo $name." | ".initials($name)." | ".$course." | ";
+    echo strlen($name)." | ";
+    echo ($mark &gt;= 50 ? "PASS" : "FAIL");
+    echo "&lt;br&gt;";
+}</code></pre>
+<pre class="out"><code>Rana Khoury | R.K. | MIT320 | 11 | PASS
+Lina Saad | L.S. | MIT320 | 9 | PASS
+Sara Fares | S.F. | MIT210 | 10 | FAIL</code></pre>
+    <p><b>Each field needs its own <code>trim</code>.</b> Trimming the whole
+      line only cleans the two ends; the spaces either side of the inner
+      commas survive <code>explode</code> untouched.</p>
+    <p><b><code>strtolower</code> before <code>ucwords</code>.</b>
+      <code>ucwords</code> raises first letters but never lowers anything, so
+      on its own <code>MIT320</code>-style shouting stays.</p>
+    <p><b>11 characters</b> for "Rana Khoury" &mdash; the space counts.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Problem 2 &middot; associative array processing</span>
+    <h3>The full class report</h3>
+<pre><code>$marks = array("Rana"=&gt;78, "Lina"=&gt;92, "Sara"=&gt;45,
+               "Nour"=&gt;61, "Omar"=&gt;50);</code></pre>
+    <p>Print every student with PASS or FAIL at 50, then the total, the
+      average to 2 decimals, <b>the name of the highest scorer</b>, the lowest
+      mark, and how many passed. Print <code>"No students."</code> if the
+      array is empty.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>&lt;?php
+if(count($marks) == 0){
+    echo "No students.";
+} else {
+    $passed  = 0;
+    $topName = "";
+    $topMark = 0;
+
+    foreach($marks as $name =&gt; $mark){
+        if($mark &gt;= 50){
+            $passed = $passed + 1;
+            echo $name." - ".$mark." - PASS&lt;br&gt;";
+        } else {
+            echo $name." - ".$mark." - FAIL&lt;br&gt;";
+        }
+        if($mark &gt; $topMark){
+            $topMark = $mark;
+            $topName = $name;
+        }
+    }
+
+    echo "Total = ".array_sum($marks)."&lt;br&gt;";
+    echo "Average = ".round(array_sum($marks)/count($marks), 2)."&lt;br&gt;";
+    echo "Highest = ".$topName." with ".$topMark."&lt;br&gt;";
+    echo "Lowest = ".min($marks)."&lt;br&gt;";
+    echo "Passed = ".$passed." out of ".count($marks);
+}</code></pre>
+<pre class="out"><code>Rana - 78 - PASS
+Lina - 92 - PASS
+Sara - 45 - FAIL
+Nour - 61 - PASS
+Omar - 50 - PASS
+Total = 326
+Average = 65.2
+Highest = Lina with 92
+Lowest = 45
+Passed = 4 out of 5</code></pre>
+    <p><b><code>max()</code> cannot tell you <i>who</i>.</b> It gives 92, not
+      "Lina". To get the name you track <code>$topMark</code> and
+      <code>$topName</code> together inside the loop. This is the single most
+      commonly dropped mark in an array question.</p>
+    <p><b>Omar scores exactly 50 and passes</b>, because the test is
+      <code>&gt;=</code>. Read the operator, not the word.</p>
+    <p><b>65.2, not 65.20.</b> PHP does not pad zeros.</p>
+    <p><b>The <code>count() == 0</code> guard comes first</b>, or the average
+      divides by zero. That is the "edge case" mark.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Problem 3 &middot; form handling</span>
+    <h3>A registration form and the PHP that receives it</h3>
+    <p>Write the HTML form (name, course, mark, submit) and the PHP that
+      validates it. Every field is required; the mark must be between 0 and
+      100. Print each error on its own line, or the saved record if
+      everything is valid. Make the typed text safe to print.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>&lt;form action="" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Register a student&lt;/legend&gt;
+    &lt;label for="name"&gt;Name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+
+    &lt;label for="course"&gt;Course&lt;/label&gt;
+    &lt;select id="course" name="course"&gt;
+      &lt;option value="MIT320"&gt;MIT320&lt;/option&gt;
+      &lt;option value="MIT210"&gt;MIT210&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;label for="mark"&gt;Mark&lt;/label&gt;
+    &lt;input type="text" id="mark" name="mark"&gt;
+
+    &lt;input type="submit" value="Save"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php
+$errors = array();
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+    if(!isset($_POST["name"]) || trim($_POST["name"]) == ""){
+        $errors[] = "Name is required";
+    }
+    if(!isset($_POST["course"]) || trim($_POST["course"]) == ""){
+        $errors[] = "Course is required";
+    }
+    if(!isset($_POST["mark"]) || trim($_POST["mark"]) == ""){
+        $errors[] = "Mark is required";
+    } elseif($_POST["mark"] &lt; 0 || $_POST["mark"] &gt; 100){
+        $errors[] = "Mark must be between 0 and 100";
+    }
+
+    if(count($errors) &gt; 0){
+        foreach($errors as $e){
+            echo "Error: ".$e."&lt;br&gt;";
+        }
+    } else {
+        $name   = ucwords(strtolower(htmlspecialchars(trim($_POST["name"]))));
+        $course = strtoupper(htmlspecialchars(trim($_POST["course"])));
+        $mark   = (int)$_POST["mark"];
+
+        echo "Saved: ".$name." - ".$course." - ".$mark;
+        echo " - ".($mark &gt;= 50 ? "PASS" : "FAIL");
+    }
+}</code></pre>
+    <p><b>With name <code>"  lina saad  "</code>, course MIT320, mark 92:</b></p>
+<pre class="out"><code>Saved: Lina Saad - MIT320 - 92 - PASS</code></pre>
+    <p><b>With a blank name and mark 150:</b></p>
+<pre class="out"><code>Error: Name is required
+Error: Mark must be between 0 and 100</code></pre>
+    <p><b>Collect errors in an array, do not <code>die()</code> on the first
+      one.</b> The user should see everything that is wrong in one go, and he
+      marks for it.</p>
+    <p><b><code>elseif</code>, not a second <code>if</code>, on the mark.</b>
+      An empty mark is not also "out of range" &mdash; one problem, one
+      message.</p>
+    <p><b>Do not use <code>empty()</code> for the mark.</b> A legitimate mark
+      of <code>0</code> counts as empty and would be rejected.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">Problem 4 &middot; PHP and MySQL</span>
+    <h3>Connect, query, and print the table</h3>
+    <p>The database <code>mit320_revision</code> has a table
+      <code>students(id, name, course, mark)</code>. Connect to it, select
+      everyone on MIT320 highest mark first, print them in an HTML table with
+      a PASS/FAIL column, then print the average mark of the rows you
+      found.</p>
+    <details><summary>Show the answer</summary>
+<pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "mit320_revision");
+if(!$conn){
+    die("Connection failed: ".mysqli_connect_error());
+}
+
+$sql = "SELECT name, course, mark FROM students
+        WHERE course = 'MIT320'
+        ORDER BY mark DESC";
+$result = mysqli_query($conn, $sql);
+
+echo "&lt;table border='1'&gt;";
+echo "&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;";
+echo "&lt;th&gt;Mark&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;";
+
+$total = 0;
+$count = 0;
+
+while($row = mysqli_fetch_assoc($result)){
+    $status = ($row["mark"] &gt;= 50) ? "PASS" : "FAIL";
+    echo "&lt;tr&gt;";
+    echo "&lt;td&gt;".htmlspecialchars($row["name"])."&lt;/td&gt;";
+    echo "&lt;td&gt;".$row["course"]."&lt;/td&gt;";
+    echo "&lt;td&gt;".$row["mark"]."&lt;/td&gt;";
+    echo "&lt;td&gt;".$status."&lt;/td&gt;";
+    echo "&lt;/tr&gt;";
+    $total = $total + $row["mark"];
+    $count = $count + 1;
+}
+echo "&lt;/table&gt;";
+
+if($count &gt; 0){
+    echo "Average = ".round($total / $count, 2)."&lt;br&gt;";
+} else {
+    echo "No students found.&lt;br&gt;";
+}
+echo "Rows = ".$count;
+
+mysqli_close($conn);</code></pre>
+    <p><b>Real output, run against the real table:</b></p>
+<pre class="out"><code>Name          Course   Mark   Result
+Lina Saad     MIT320   92     PASS
+Rana Khoury   MIT320   78     PASS
+Nour Haddad   MIT320   61     PASS
+Average = 77
+Rows = 3</code></pre>
+    <p><b>You cannot total the marks in SQL and in PHP at the same time.</b>
+      Add them up inside the <code>while</code> as the rows go past, and count
+      the rows yourself &mdash; that <code>$count</code> is also what saves the
+      division at the end.</p>
+    <p><b>Average = 77, not 77.00.</b> 231 &divide; 3 is exact, and PHP prints
+      no trailing zeros.</p>
+    <p><b>The text values in the SQL are in single quotes</b>
+      (<code>'MIT320'</code>) because the whole query is already inside double
+      quotes in PHP. Numbers need no quotes at all.</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <span class="n">The five things that carry the marks</span>
+    <h3>If you remember nothing else</h3>
+    <ol>
+      <li><b>Trim every field separately</b>, not just the whole line.</li>
+      <li><b>Guard the edge case first</b> &mdash; empty array, missing field,
+        no rows &mdash; before you divide or loop.</li>
+      <li><b><code>max()</code> gives the value, never the name.</b> Track the
+        name yourself.</li>
+      <li><b>Never write UPDATE or DELETE without WHERE.</b></li>
+      <li><b>connect &rarr; query &rarr; while fetch.</b> Three lines, in that
+        order, every database question.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ PLAN ============================ -->
+<section class="panel" id="v-plan">
+  <h1>Study plan</h1>
+  <p class="lede">Thirteen days. The two new topics first, because they are
+    the ones with no marks in the bank yet, and the old ones last, because
+    revising what you already know feels productive and is not.</p>
+
+  <div class="day"><div class="d">Days 1&ndash;3</div><div class="b">
+    <h3>Forms</h3>
+    <p>Read the Forms panel. Then write the registration form from Problem 3
+      from memory, three times on three different days. Put it in
+      <code>C:\xampp\htdocs</code> and actually submit it &mdash; seeing
+      <code>$_POST</code> arrive is worth an hour of reading.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Days 4&ndash;7</div><div class="b">
+    <h3>MySQL</h3>
+    <p>Read the MySQL panel. Build the <code>students</code> table in
+      phpMyAdmin by hand. Write the five statements without looking. Then
+      Problem 4, on paper, then at the keyboard. This is the biggest single
+      block of new marks on the paper.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Days 8&ndash;9</div><div class="b">
+    <h3>Tracing</h3>
+    <p>Section III panel, all ten, on paper with the margin table. Then go
+      back to the <a href="partial-2.html#mock">Partial II mock</a> and do its
+      output questions cold.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Days 10&ndash;11</div><div class="b">
+    <h3>Strings and arrays, refreshed</h3>
+    <p>Problems 1 and 2 here, then the
+      <a href="partial-2.html#examset">Partial II exam-shape set</a>. You have
+      done this material once already &mdash; this is a refresh, not a
+      relearn. Do not let it eat the database days.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Day 12</div><div class="b">
+    <h3>Sections I and II, cold</h3>
+    <p>All thirty-four questions in one sitting, no notes. Anything you get
+      wrong, write the one-line reason out by hand.</p>
+  </div></div>
+
+  <div class="day"><div class="d">Day 13</div><div class="b">
+    <h3>The night before</h3>
+    <p>Cheat sheet only. Check which room you are in. Sleep &mdash; the exam
+      is at <b>8:30 in the morning</b>, which is the real difficulty of this
+      one.</p>
+  </div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* final-data.js - questions for final.html.
+   Every PHP output was run on PHP 8.2 and every query on MariaDB 10.4
+   before it was written here. Do not edit an answer without re-running it. */
+var MCQ = [
+ {
+  "q": "Which of these is <b>not</b> a valid PHP comment?",
+  "o": [
+   "<code>// note</code>",
+   "<code># note</code>",
+   "<code>/* note */</code>",
+   "<code>&lt;!-- note --&gt;</code>"
+  ],
+  "a": 3,
+  "w": "<code>&lt;!-- --&gt;</code> is an <b>HTML</b> comment. Put it inside PHP and PHP tries to run it. PHP has three: <code>//</code>, <code>#</code> and <code>/* */</code>."
+ },
+ {
+  "q": "<code>echo \"15\" + 27;</code> prints:",
+  "o": [
+   "<code>1527</code>",
+   "<code>42</code>",
+   "an error",
+   "<code>15 27</code>"
+  ],
+  "a": 1,
+  "w": "<b>Type juggling.</b> <code>+</code> is arithmetic, so PHP turns <code>\"15\"</code> into the number 15. To glue text you need <code>.</code> &mdash; <code>\"15\" . 27</code> gives <code>1527</code>."
+ },
+ {
+  "q": "Which comparison is <b>true</b>?",
+  "o": [
+   "<code>5 === \"5\"</code>",
+   "<code>5 == \"5\"</code>",
+   "<code>5 === 5.0</code>",
+   "<code>\"a\" === \"A\"</code>"
+  ],
+  "a": 1,
+  "w": "<code>==</code> compares the <b>value</b> after juggling the types. <code>===</code> also demands the same <b>type</b>, and int 5 is not string \"5\" nor float 5.0."
+ },
+ {
+  "q": "Which variable name is <b>invalid</b>?",
+  "o": [
+   "<code>$total_price</code>",
+   "<code>$_id</code>",
+   "<code>$2nd</code>",
+   "<code>$myAge</code>"
+  ],
+  "a": 2,
+  "w": "After the <code>$</code> a name may start with a letter or an underscore &mdash; never a digit. Hyphens are out too: <code>$bad-punc</code> is read as a subtraction."
+ },
+ {
+  "q": "Which loop always runs its body <b>at least once</b>?",
+  "o": [
+   "<code>for</code>",
+   "<code>while</code>",
+   "<code>do...while</code>",
+   "<code>foreach</code>"
+  ],
+  "a": 2,
+  "w": "<code>do...while</code> tests <b>after</b> the body, so the body runs once even when the condition is false from the start. <code>while</code> tests first and can run zero times."
+ },
+ {
+  "q": "Inside a loop, <code>continue</code>:",
+  "o": [
+   "leaves the loop completely",
+   "skips to the next turn of the loop",
+   "restarts the loop from the beginning",
+   "ends the script"
+  ],
+  "a": 1,
+  "w": "<code>continue</code> skips the <b>rest of this turn</b> only. <code>break</code> is the one that leaves the loop."
+ },
+ {
+  "q": "<code>$a = array(10, 20, 30); array_shift($a);</code> &mdash; what is <code>$a[0]</code> now?",
+  "o": [
+   "<code>10</code>",
+   "<code>20</code>",
+   "<code>30</code>",
+   "nothing, the keys are gone"
+  ],
+  "a": 1,
+  "w": "<code>array_shift</code> removes the <b>first</b> element and then <b>renumbers</b> the rest from 0. So 20 becomes <code>$a[0]</code>. <code>array_pop</code> removes the last and renumbers nothing."
+ },
+ {
+  "q": "In <code>$m = array(\"Rana\"=&gt;78, \"Lina\"=&gt;92);</code> how do you read Lina&rsquo;s mark?",
+  "o": [
+   "<code>$m[1]</code>",
+   "<code>$m[\"Lina\"]</code>",
+   "<code>$m->Lina</code>",
+   "<code>$m{1}</code>"
+  ],
+  "a": 1,
+  "w": "An associative array is read by its <b>key</b>, in square brackets and in quotes. There is no index 1 &mdash; the keys replaced the numbers."
+ },
+ {
+  "q": "<code>$s = array(array(\"n\"=&gt;\"Rana\"), array(\"n\"=&gt;\"Lina\"));</code> &mdash; how do you print Lina?",
+  "o": [
+   "<code>$s[\"Lina\"]</code>",
+   "<code>$s[1][\"n\"]</code>",
+   "<code>$s[2][\"n\"]</code>",
+   "<code>$s[\"n\"][1]</code>"
+  ],
+  "a": 1,
+  "w": "A multidimensional array is an array of arrays. First bracket picks the <b>row</b> (counting from 0, so Lina is row 1), second bracket picks the <b>column</b>."
+ },
+ {
+  "q": "A variable created <b>inside</b> a function:",
+  "o": [
+   "can be used anywhere afterwards",
+   "disappears when the function ends",
+   "overwrites the one outside",
+   "must be global"
+  ],
+  "a": 1,
+  "w": "That is <b>scope</b>. The inside variable is born and dies with the call, even if a variable outside shares its name."
+ },
+ {
+  "q": "<code>fmod(17, 5)</code> returns:",
+  "o": [
+   "<code>3.4</code>",
+   "<code>2</code>",
+   "<code>3</code>",
+   "<code>85</code>"
+  ],
+  "a": 1,
+  "w": "<code>fmod</code> is the <b>remainder</b>, like <code>%</code> but it works with decimals. 17 = 3&times;5 + <b>2</b>."
+ },
+ {
+  "q": "<code>htmlspecialchars()</code> is used to:",
+  "o": [
+   "speed up a page",
+   "make typed text safe to print in HTML",
+   "connect to MySQL",
+   "count characters"
+  ],
+  "a": 1,
+  "w": "It turns <code>&lt;</code> and <code>&gt;</code> into harmless text so someone typing <code>&lt;b&gt;</code> or a script into your form cannot change your page."
+ },
+ {
+  "q": "Which method sends form data <b>in the request body</b>, not in the URL?",
+  "o": [
+   "<code>GET</code>",
+   "<code>POST</code>",
+   "both the same",
+   "neither"
+  ],
+  "a": 1,
+  "w": "<b>His pro-tip.</b> <code>GET</code> puts the data in the address bar where anyone can see and bookmark it. <code>POST</code> sends it in the body &mdash; use it for passwords and anything that changes data."
+ },
+ {
+  "q": "Which attribute says <b>which file</b> receives the form?",
+  "o": [
+   "<code>method</code>",
+   "<code>action</code>",
+   "<code>name</code>",
+   "<code>type</code>"
+  ],
+  "a": 1,
+  "w": "<code>action</code> is the destination, <code>method</code> is how it travels. An empty <code>action</code> means \"this same file\"."
+ },
+ {
+  "q": "The safest check that a text box was actually filled in is:",
+  "o": [
+   "<code>isset($_POST[\"name\"])</code>",
+   "<code>empty($_POST[\"name\"])</code>",
+   "<code>isset($_POST[\"name\"]) &amp;&amp; trim($_POST[\"name\"]) != \"\"</code>",
+   "<code>$_POST[\"name\"] == true</code>"
+  ],
+  "a": 2,
+  "w": "A submitted empty box <b>is</b> set &mdash; it arrives as <code>\"\"</code>. So <code>isset</code> alone passes. You need <code>isset</code> <b>and</b> a <code>trim</code> test, or the box full of spaces gets through."
+ },
+ {
+  "q": "Which clause decides <b>which rows</b> a <code>DELETE</code> touches?",
+  "o": [
+   "<code>ORDER BY</code>",
+   "<code>LIMIT</code>",
+   "<code>WHERE</code>",
+   "<code>FROM</code>"
+  ],
+  "a": 2,
+  "w": "<b>His pro-tip, and the most expensive mistake in the paper.</b> <code>DELETE FROM students;</code> with no <code>WHERE</code> deletes every row. Same for <code>UPDATE</code>."
+ },
+ {
+  "q": "Which SQL adds a brand new row?",
+  "o": [
+   "<code>UPDATE</code>",
+   "<code>INSERT INTO</code>",
+   "<code>CREATE TABLE</code>",
+   "<code>SELECT</code>"
+  ],
+  "a": 1,
+  "w": "<code>INSERT INTO</code> adds a row, <code>UPDATE</code> changes rows that already exist, <code>CREATE TABLE</code> makes the empty table itself."
+ },
+ {
+  "q": "<code>SELECT name FROM students ORDER BY mark DESC LIMIT 3;</code> gives:",
+  "o": [
+   "the 3 lowest marks",
+   "the 3 highest marks",
+   "3 random names",
+   "an error, you cannot mix them"
+  ],
+  "a": 1,
+  "w": "<code>DESC</code> sorts biggest first, then <code>LIMIT 3</code> keeps the first three of that order. <code>ASC</code> (the default) would give the lowest."
+ },
+ {
+  "q": "Which function opens the connection to MySQL?",
+  "o": [
+   "<code>mysqli_query()</code>",
+   "<code>mysqli_connect()</code>",
+   "<code>mysqli_fetch_assoc()</code>",
+   "<code>mysqli_select()</code>"
+  ],
+  "a": 1,
+  "w": "<code>mysqli_connect(host, user, password, database)</code>. On XAMPP that is <code>(\"localhost\", \"root\", \"\", \"your_db\")</code> &mdash; the password really is empty."
+ },
+ {
+  "q": "<code>mysqli_fetch_assoc($result)</code> returns:",
+  "o": [
+   "every row at once",
+   "one row as an associative array",
+   "the number of rows",
+   "TRUE or FALSE only"
+  ],
+  "a": 1,
+  "w": "<b>One row per call</b>, keyed by column name &mdash; which is why it lives inside <code>while($row = mysqli_fetch_assoc($result))</code>. When the rows run out it returns <code>null</code> and the loop stops."
+ }
+];
+
+var TF = [
+ {
+  "q": "<code>echo</code> and <code>print</code> can both put text on the page.",
+  "a": true,
+  "w": "True. <code>print</code> also returns 1 so it can sit inside an expression, and <code>echo</code> can take several values separated by commas, but for printing they do the same job."
+ },
+ {
+  "q": "<code>\"5\" == 5</code> is true but <code>\"5\" === 5</code> is false.",
+  "a": true,
+  "w": "True. <code>==</code> juggles the types and calls them equal; <code>===</code> also checks the type, and a string is not an int."
+ },
+ {
+  "q": "The <code>.</code> operator adds two numbers together.",
+  "a": false,
+  "w": "<b>False &mdash; it joins text.</b> <code>.</code> is concatenation; <code>+</code> is addition. <code>5 . 3</code> gives <code>53</code>."
+ },
+ {
+  "q": "A <code>while</code> loop may run zero times.",
+  "a": true,
+  "w": "True. It tests before the body, so if the condition is false at the start the body never runs. <code>do...while</code> is the one that always runs once."
+ },
+ {
+  "q": "<code>break</code> and <code>continue</code> do the same thing.",
+  "a": false,
+  "w": "<b>False.</b> <code>break</code> leaves the loop for good; <code>continue</code> only skips the rest of the current turn and carries on."
+ },
+ {
+  "q": "<code>foreach</code> works on both indexed and associative arrays.",
+  "a": true,
+  "w": "True. <code>foreach($a as $v)</code> for the values, <code>foreach($a as $k =&gt; $v)</code> when you need the key as well."
+ },
+ {
+  "q": "<code>array_pop()</code> removes the first element of an array.",
+  "a": false,
+  "w": "<b>False &mdash; it removes the last.</b> <code>array_shift()</code> removes the first, and renumbers the rest."
+ },
+ {
+  "q": "<code>count()</code> on an empty array causes an error.",
+  "a": false,
+  "w": "<b>False.</b> It returns <code>0</code>, quite happily. That is exactly why <code>if(count($a) == 0)</code> is the safe guard before dividing by it."
+ },
+ {
+  "q": "<code>GET</code> data is visible in the address bar.",
+  "a": true,
+  "w": "True, and it stays in history and bookmarks. That is why passwords go by <code>POST</code>."
+ },
+ {
+  "q": "<code>empty($_POST[\"qty\"])</code> is false when the user types <code>0</code>.",
+  "a": false,
+  "w": "<b>False, and this is a real trap.</b> <code>empty()</code> calls <code>0</code> and <code>\"0\"</code> empty, so a legitimate quantity of zero is rejected. Use <code>isset()</code> plus your own test instead."
+ },
+ {
+  "q": "<code>CREATE DATABASE</code> also creates the tables inside it.",
+  "a": false,
+  "w": "<b>False.</b> It makes an empty database. Each table needs its own <code>CREATE TABLE</code> with its columns and types."
+ },
+ {
+  "q": "A primary key column may hold the same value twice.",
+  "a": false,
+  "w": "<b>False.</b> A primary key must be unique and not null &mdash; it is how one single row is identified."
+ },
+ {
+  "q": "<code>UPDATE items SET price = 5;</code> changes only one row.",
+  "a": false,
+  "w": "<b>False &mdash; it changes every row in the table.</b> Without a <code>WHERE</code> clause there is nothing to limit it. This is his pro-tip word for word."
+ },
+ {
+  "q": "<code>mysqli_query()</code> on its own prints the rows it found.",
+  "a": false,
+  "w": "<b>False.</b> It hands back a <b>result</b>. You still have to walk it with <code>mysqli_fetch_assoc()</code> and <code>echo</code> the values yourself."
+ }
+];
+
+var TRACE = [
+ {
+  "code": "$a = 5;\n$b = \"5\";\nif($a == $b){ echo \"equal \"; }\nif($a === $b){ echo \"identical \"; }\necho $a + $b;",
+  "o": [
+   "equal 10",
+   "equal identical 10",
+   "identical 10",
+   "equal 55"
+  ],
+  "a": 0,
+  "w": "<code>==</code> passes, <code>===</code> fails, so \"identical\" never prints. Then <code>+</code> juggles <code>\"5\"</code> into a number: <b>10</b>, not <code>55</code>."
+ },
+ {
+  "code": "$total = 0;\nfor($i = 1; $i <= 10; $i++){\n    if($i % 3 == 0){ continue; }\n    if($i > 7){ break; }\n    $total = $total + $i;\n}\necho $total;",
+  "o": [
+   "55",
+   "19",
+   "28",
+   "26"
+  ],
+  "a": 1,
+  "w": "Adds 1, 2, then skips 3, adds 4, 5, skips 6, adds 7 &rarr; <b>19</b>. At 8 the <code>break</code> fires. Write the running total down the margin; do not do it in your head."
+ },
+ {
+  "code": "$day = 3;\nswitch($day){\n    case 1: echo \"Monday\"; break;\n    case 2: echo \"Tuesday\";\n    case 3: echo \"Wednesday\";\n    case 4: echo \"Thursday\"; break;\n    default: echo \"Weekend\";\n}",
+  "o": [
+   "Wednesday",
+   "WednesdayThursday",
+   "WednesdayThursdayWeekend",
+   "Thursday"
+  ],
+  "a": 1,
+  "w": "<b>The missing <code>break</code>.</b> Case 3 matches, prints, and with no <code>break</code> it <b>falls through</b> into case 4 and prints that too. Case 4 does have a <code>break</code>, so it stops there."
+ },
+ {
+  "code": "$stock = array(\"Pen\"=>12, \"Book\"=>0, \"Bag\"=>5);\nforeach($stock as $item => $qty){\n    if($qty == 0){ echo $item.\" out of stock<br>\"; continue; }\n    echo $item.\" has \".$qty.\"<br>\";\n}\necho count($stock).\" \".array_sum($stock);",
+  "o": [
+   "3 17",
+   "2 17",
+   "3 12",
+   "Pen has 12 only"
+  ],
+  "a": 0,
+  "w": "The last line is what is being asked for: <b>3 keys</b> and 12+0+5 = <b>17</b>. Book still counts as an element even though its value is 0."
+ },
+ {
+  "code": "$i = 5;\nwhile($i > 5){ echo \"while \"; $i++; }\ndo { echo \"do \"; $i++; } while($i > 5 && $i < 8);\necho $i;",
+  "o": [
+   "while do do do 8",
+   "do do do 8",
+   "do 6",
+   "while 5"
+  ],
+  "a": 1,
+  "w": "<code>while</code> tests first: 5 &gt; 5 is false, so it runs <b>zero</b> times. <code>do</code> tests after, so it runs at 5, 6 and 7 and stops at 8."
+ },
+ {
+  "code": "$q = array(10, 20, 30);\narray_push($q, 40);\n$first = array_shift($q);\n$last = array_pop($q);\necho $first.\" \".$last.\" \".count($q).\" \".array_sum($q);",
+  "o": [
+   "10 40 2 50",
+   "10 30 2 50",
+   "40 10 2 50",
+   "10 40 3 60"
+  ],
+  "a": 0,
+  "w": "Push makes it 10,20,30,40. Shift takes the <b>first</b> (10), pop takes the <b>last</b> (40), leaving 20 and 30: count <b>2</b>, sum <b>50</b>."
+ },
+ {
+  "code": "echo abs(-7.5).\" \";\necho pow(2, 5).\" \";\necho sqrt(81).\" \";\necho fmod(17, 5).\" \";\necho ceil(4.1).\" \".floor(4.9).\" \".round(4.5);",
+  "o": [
+   "7.5 32 9 2 5 4 5",
+   "-7.5 32 9 3.4 4 5 4",
+   "7.5 10 9 2 5 4 4",
+   "7.5 32 9 2 4 5 5"
+  ],
+  "a": 0,
+  "w": "<code>ceil</code> always goes up (5), <code>floor</code> always goes down (4), and <code>round(4.5)</code> goes away from zero (5). <code>fmod</code> is the remainder: 2."
+ },
+ {
+  "code": "$s = \"  MIT320 Final Exam  \";\n$t = trim($s);\necho strlen($s).\"|\".strlen($t).\"|\";\necho strpos($t, \"Final\").\"|\";\necho substr($t, 0, 6).\"|\";\necho ucfirst(strtolower($t));",
+  "o": [
+   "21|17|7|MIT320|Mit320 final exam",
+   "21|17|7|MIT320|MIT320 Final Exam",
+   "17|17|7|MIT320|Mit320 final exam",
+   "21|17|8|MIT320|Mit320 final exam"
+  ],
+  "a": 0,
+  "w": "Two spaces each end = 4 characters, so 21 and 17. \"Final\" starts at box <b>7</b>, counting from 0. <code>ucfirst</code> lifts only the <b>first</b> letter &mdash; <code>ucwords</code> would lift all three."
+ },
+ {
+  "code": "$students = array(\n    array(\"name\"=>\"Rana\", \"mark\"=>78),\n    array(\"name\"=>\"Lina\", \"mark\"=>45)\n);\nforeach($students as $s){\n    echo $s[\"name\"].\" \".($s[\"mark\"] >= 50 ? \"PASS\" : \"FAIL\").\"<br>\";\n}\necho count($students).\" \".$students[1][\"name\"];",
+  "o": [
+   "2 Rana",
+   "2 Lina",
+   "4 Lina",
+   "2 45"
+  ],
+  "a": 1,
+  "w": "<code>count</code> on a multidimensional array counts the <b>rows</b>, not the values inside them: <b>2</b>. Row 1 is the <b>second</b> row, so Lina."
+ },
+ {
+  "code": "$csv = \"pen,book,,bag\";\n$parts = explode(\",\", $csv);\necho count($parts).\"|\";\necho implode(\" - \", $parts).\"|\";\necho strtoupper($parts[3]);",
+  "o": [
+   "3|pen - book - bag|BAG",
+   "4|pen - book -  - bag|BAG",
+   "4|pen - book - bag|BAG",
+   "3|pen,book,,bag|BAG"
+  ],
+  "a": 1,
+  "w": "Two commas in a row make an <b>empty piece</b> &mdash; <code>explode</code> never throws it away. So 4 pieces, and the join shows the gap. <code>$parts[3]</code> is the fourth: bag."
+ }
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+
+var state = {};
+
+function block(box, list, sec, label){
+  var html = "";
+  list.forEach(function(item, i){
+    var body = item.code
+      ? '<div class="qtext"><pre><code>' + item.code
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        + '</code></pre></div>'
+      : '<p class="qtext">' + item.q + '</p>';
+    html += '<div class="q"><span class="n">' + label + ' ' + (i+1) + '</span>' + body;
+    if (sec === "t") {
+      html += '<div class="tfrow">' +
+        '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="1">TRUE</button>' +
+        '<button class="opt" type="button" data-s="t" data-i="' + i + '" data-j="0">FALSE</button>' +
+        '</div>';
+    } else {
+      item.o.forEach(function(opt, j){
+        html += '<button class="opt" type="button" data-s="' + sec + '" data-i="' + i +
+                '" data-j="' + j + '"><span class="k">' + "abcd"[j] + ')</span>' +
+                (sec === "r" ? '<code>' + opt + '</code>' : opt) + '</button>';
+      });
+    }
+    html += '<div class="why" id="why-' + sec + '-' + i + '" hidden></div></div>';
+  });
+  document.getElementById(box).innerHTML = html;
+}
+
+function setOf(sec){ return sec === "m" ? MCQ : sec === "t" ? TF : TRACE; }
+
+function renderAll(){
+  block("mcq",   MCQ,   "m", "Question");
+  block("tf",    TF,    "t", "Question");
+  block("trace", TRACE, "r", "Snippet");
+}
+
+/* A FALSE answer is a real answer, so answered-ness is tracked by key
+   presence, never by the truthiness of the stored value. */
+function answer(sec, i, j){
+  var key = sec + i;
+  if (Object.prototype.hasOwnProperty.call(state, key)) return;
+
+  var item = setOf(sec)[i];
+  var correct = (sec === "t") ? (item.a ? 1 : 0) : item.a;
+  state[key] = (j === correct);
+
+  var buttons = document.querySelectorAll('[data-s="' + sec + '"][data-i="' + i + '"]');
+  Array.prototype.forEach.call(buttons, function(b){
+    var bj = parseInt(b.dataset.j, 10);
+    b.disabled = true;
+    if (bj === correct) b.classList.add("right");
+    else if (bj === j) b.classList.add("wrong");
+  });
+
+  var why = document.getElementById("why-" + sec + "-" + i);
+  why.innerHTML = item.w;
+  why.hidden = false;
+  updateScore();
+}
+
+function updateScore(){
+  var done = 0, right = 0;
+  Object.keys(state).forEach(function(k){ done++; if (state[k]) right++; });
+  var total = MCQ.length + TF.length + TRACE.length;
+  Array.prototype.forEach.call(document.querySelectorAll(".sc"), function(el){
+    el.innerHTML = "<b>" + right + "</b> right of " + done + " answered &nbsp;&middot;&nbsp; " +
+                   (total - done) + " left";
+  });
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button.opt") : null;
+  if (!b || b.disabled) return;
+  answer(b.dataset.s, parseInt(b.dataset.i, 10), parseInt(b.dataset.j, 10));
+});
+
+renderAll();
+["v-mock", "v-trace"].forEach(function(id){
+  var bar = document.createElement("div");
+  bar.className = "score";
+  bar.innerHTML = '<span class="sc"></span>' +
+                  '<button type="button" class="resetbtn">Start again</button>';
+  document.getElementById(id).appendChild(bar);
+});
+updateScore();
+Array.prototype.forEach.call(document.querySelectorAll(".resetbtn"), function(b){
+  b.addEventListener("click", function(){
+    state = {}; renderAll(); updateScore(); window.scrollTo(0,0);
+  });
+});
+
+/* ---- routing ---- */
+var VIEWS = ["start","forms","mysql","cheatsheet","trace","mock","problems","plan"];
+var links = Array.prototype.slice.call(document.querySelectorAll(".rail a[data-v]"));
+function show(name){
+  if (VIEWS.indexOf(name) === -1) name = "start";
+  VIEWS.forEach(function(v){
+    var el = document.getElementById("v-" + v);
+    if (el) el.hidden = (v !== name);
+  });
+  links.forEach(function(a){ a.classList.toggle("on", a.dataset.v === name); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", function(){ show((location.hash||"").replace(/^#/,"")); });
+show((location.hash||"").replace(/^#/,""));
+
+/* ---- days left ---- */
+(function(){
+  var exam = new Date(2027, 0, 14, 8, 30);
+  var days = Math.ceil((exam - new Date()) / 86400000);
+  var el = document.getElementById("countdown");
+  if (days > 1) el.textContent = days + " days \u00b7 Wed 14 Jan 8:30";
+  else if (days === 1) el.textContent = "Tomorrow \u00b7 8:30";
+  else if (days === 0) el.textContent = "Today \u00b7 8:30";
+})();
+
+/* ---- theme ---- */
+var KEY = "p2_theme";
+try { var t = localStorage.getItem(KEY); if (t) document.documentElement.setAttribute("data-theme", t); } catch(e) {}
+document.getElementById("themebtn").addEventListener("click", function(){
+  var now = document.documentElement.getAttribute("data-theme")
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var next = now === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem(KEY, next); } catch(e) {}
+});
+})();
+</script>
+</body>
+</html>
