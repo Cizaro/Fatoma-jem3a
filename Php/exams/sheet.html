@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIT320 &mdash; the one sheet</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 50px}
+h1{font-size:24px;margin:0 0 2px}
+.sub{color:var(--d);font-size:14px;margin:0 0 16px}
+.cols{column-count:2;column-gap:20px}
+@media(max-width:760px){.cols{column-count:1}}
+.card{break-inside:avoid;background:var(--pan);border:1px solid var(--b);
+border-radius:8px;padding:10px 13px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 6px;color:var(--ac);
+text-transform:uppercase;letter-spacing:.04em}
+.card.red h2{color:var(--no)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:5px;
+padding:8px 10px;overflow-x:auto;margin:6px 0}
+code{font:12.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+p code,li code,td code{background:#0d1117;padding:1px 4px;border-radius:3px;
+font-size:12px;white-space:normal}
+ul{margin:5px 0 3px 17px;padding:0}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:5px 0}
+td{border-bottom:1px solid var(--b);padding:4px 5px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600}
+b.w{color:var(--no)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;
+flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--b);
+padding-bottom:12px;margin-bottom:18px}
+.top a{color:var(--ac);font-size:14px}
+@media print{
+  body{background:#fff;color:#000;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  .card{background:#fff;border:1px solid #999;page-break-inside:avoid}
+  .card h2{color:#000}
+  pre{background:#f4f4f4;border:1px solid #ccc}
+  p code,li code,td code{background:#f4f4f4}
+  td:first-child{color:#000}
+  .top a,.noprint{display:none}
+  .cols{column-count:2}
+}
+</style></head><body><div class="wrap">
+
+<div class="top">
+<div><h1>The one sheet</h1>
+<p class="sub">MIT320 &middot; everything she has to know, nothing she doesn't
+&middot; print it</p></div>
+<a class="noprint" href="index.html">&larr; the longer pages</a>
+</div>
+
+<div class="cols">
+
+<div class="card"><h2>1 &middot; Syntax</h2>
+<pre><code>&lt;?php
+  echo "Hello";          // every line ends ;
+  $name = "Fatima";      // every variable starts $
+?&gt;</code></pre>
+<table>
+<tr><td>"$name"</td><td>double quotes <b>do</b> show the value</td></tr>
+<tr><td>'$name'</td><td>single quotes print it literally</td></tr>
+<tr><td>.</td><td>joins text. <b class="w">Not +</b></td></tr>
+<tr><td>==</td><td>same value</td></tr>
+<tr><td>===</td><td>same value <i>and</i> same type</td></tr>
+<tr><td>%</td><td>remainder &mdash; <code>$n % 2 == 0</code> is even</td></tr>
+<tr><td>(int)7.9</td><td>7 &mdash; it cuts, it doesn't round</td></tr>
+<tr><td>$x++</td><td>use it, <i>then</i> add 1</td></tr>
+</table>
+<p><code>$Name</code> and <code>$name</code> are different variables.</p>
+</div>
+
+<div class="card"><h2>2 &middot; Loops and conditions</h2>
+<pre><code>if ($m &gt;= 16) { }
+else if ($m &gt;= 12) { }
+else { }
+
+echo ($n &gt; 100) ? "Large" : "Small";
+
+switch ($bt) {
+  case "SUM": echo "x"; break;   // break!
+  default: echo "y";
+}
+
+for ($i = 1; $i &lt;= 5; $i++) { }
+
+while ($i &lt;= 5) { $i++; }        // must change $i
+
+foreach ($arr as $k =&gt; $v) { }</code></pre>
+<p><code>$i &lt;= 5</code> runs 5 times. <code>$i &lt; 5</code> runs 4.</p>
+</div>
+
+<div class="card"><h2>3 &middot; Arrays</h2>
+<pre><code>$d = array("Mon","Tue","Wed");   // $d[0] is Mon
+$s = array("name" =&gt; "Fatima");  // $s["name"]
+
+$d[] = "Thu";        // add on the end
+count($d);           // how many
+explode(",", $csv);  // text  -&gt; array
+implode("-", $d);    // array -&gt; text</code></pre>
+<table>
+<tr><td>sort</td><td>by value, <b>keys lost</b></td></tr>
+<tr><td>rsort</td><td>by value, backwards</td></tr>
+<tr><td>asort</td><td>by value, <b>keys kept</b></td></tr>
+<tr><td>ksort</td><td>by key</td></tr>
+</table>
+<p><b>a</b> = keep association &middot; <b>k</b> = by key &middot;
+<b>r</b> = reverse.</p>
+</div>
+
+<div class="card"><h2>4 &middot; Functions</h2>
+<pre><code>function getMax($a, $b, $c) {
+    $largest = $a;
+    if ($b &gt; $largest) { $largest = $b; }
+    if ($c &gt; $largest) { $largest = $c; }
+    return $largest;
+}
+
+echo getMax(4, 19, 7);   // 19</code></pre>
+<ul>
+<li><b>return</b>, don't echo inside. Echo once, outside.</li>
+<li><code>function f(&amp;$n)</code> &mdash; the <b>&amp;</b> lets it change the
+ real variable. Without it the function only gets a copy.</li>
+<li>Variables inside a function don't exist outside it.</li>
+<li><code>include "process.php";</code> warns if missing;
+ <code>require</code> stops dead.</li>
+</ul>
+<p>Learn that max pattern &mdash; assume the first wins, compare the rest. Flip
+<code>&gt;</code> to <code>&lt;</code> for the minimum.</p>
+</div>
+
+<div class="card"><h2>5 &middot; Forms</h2>
+<pre><code>&lt;form method="POST"&gt;
+  &lt;input type="text" name="num1"&gt;
+  &lt;input type="submit" name="bt" value="ADD"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+    $num1 = $_POST['num1'];
+    if (!is_numeric($num1)) {
+        echo "Please enter a number.";
+    } else if ($_POST['bt'] == "ADD") {
+        echo "The result = " . ($num1 + 1);
+    }
+}
+?&gt;</code></pre>
+<ul>
+<li><code>name="num1"</code> &rarr; <code>$_POST['num1']</code>. That attribute
+ is the <b>only</b> link.</li>
+<li>The submit button <b>needs a name</b>, or <code>isset</code> can't work.</li>
+<li>Several buttons: same <code>name</code>, different <code>value</code>.</li>
+<li><code>step="any"</code> on a number field to allow decimals.</li>
+<li><b>GET</b> = in the URL, visible. <b>POST</b> = hidden, for anything that
+ changes data or carries a password.</li>
+</ul>
+</div>
+
+<div class="card"><h2>6 &middot; SQL</h2>
+<pre><code>CREATE TABLE employees (
+  id        INT(11) NOT NULL
+            AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100),
+  salary    INT(12)
+);
+
+INSERT INTO employees (full_name, salary)
+VALUES ('Rana', 61000), ('Omar', 74000);
+
+SELECT full_name, salary FROM employees;
+SELECT * FROM employees WHERE department = 'Sales';
+SELECT * FROM employees WHERE full_name LIKE 'J%';
+SELECT * FROM employees ORDER BY salary DESC LIMIT 2;
+SELECT * FROM students WHERE email IS NULL;
+
+UPDATE employees SET salary = 60000 WHERE id = 3;
+DELETE FROM employees WHERE id = 1;
+
+DROP TABLE employees;</code></pre>
+<ul>
+<li>Leave <code>id</code> out of the INSERT &mdash; it auto-increments.</li>
+<li>Quotes on text, none on numbers. One <code>=</code>, not <code>==</code>.</li>
+<li>After <code>SET</code>, separate columns with <b>commas</b>.</li>
+<li>Order: <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY &hellip; LIMIT</code></li>
+</ul>
+</div>
+
+<div class="card"><h2>7 &middot; PHP to MySQL</h2>
+<p>His five steps: <b>connect &middot; handle errors &middot; execute &middot;
+process results &middot; close</b>.</p>
+<pre><code>$conn = mysqli_connect("localhost", "root",
+                       "", "company_db");
+if (!$conn) {
+    die("Failed: " . mysqli_connect_error());
+}
+
+$r = mysqli_query($conn, "SELECT * FROM employees");
+
+if (mysqli_num_rows($r) &gt; 0) {
+    while ($row = mysqli_fetch_assoc($r)) {
+        echo $row['full_name'] . "&lt;br&gt;";
+    }
+} else {
+    echo "No records.";
+}
+mysqli_close($conn);</code></pre>
+<p>Arguments are always <b>host, user, password, database</b>.
+His object style is the same thing: <code>$con = new mysqli(&hellip;)</code>,
+<code>$con-&gt;connect_error</code>, <code>$con-&gt;close()</code>.</p>
+</div>
+
+<div class="card"><h2>8 &middot; Prepared statement</h2>
+<p>Three steps: <b>prepare &middot; bind &middot; execute</b>. Then get the
+result and fetch.</p>
+<pre><code>$stmt = mysqli_prepare($conn,
+    "SELECT * FROM employees WHERE id = ?");
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$res = mysqli_stmt_get_result($stmt);</code></pre>
+<p><code>s</code> string &middot; <code>i</code> integer &middot;
+<code>d</code> decimal &middot; <code>b</code> blob. One letter per
+<code>?</code>, in the same order.</p>
+<p><b>Why:</b> the value never becomes part of the SQL text, so
+<code>' OR '1'='1</code> can't break out. His other defence, if asked to name
+two: <code>mysqli_real_escape_string()</code>.</p>
+</div>
+
+<div class="card red"><h2>The things that lose marks</h2>
+<ul>
+<li>Missing <code>;</code> &mdash; the <b>whole page</b> goes blank, not one line.</li>
+<li>Missing <code>$</code> on a variable.</li>
+<li><code>UPDATE</code> or <code>DELETE</code> with <b>no WHERE</b> &mdash; it hits
+ every row. He warns about this twice.</li>
+<li>Updating by <b>name</b> instead of <b>id</b> &mdash; two people can share a name.</li>
+<li><code>LIKE 'J%'</code> matches <b>every</b> name starting with J, not just
+ the first one you spot.</li>
+<li><code>= NULL</code> &mdash; must be <code>IS NULL</code>. It returns nothing
+ and gives <b>no error</b>.</li>
+<li><code>if ($result)</code> is <b>true</b> even when nothing matched. Use
+ <code>num_rows</code>.</li>
+<li>A result set can only be looped <b>once</b>.</li>
+<li>Deleting id 1 does <b>not</b> free up id 1. The gap stays forever.</li>
+<li><code>explode(",", "a,b,,c")</code> gives <b>4</b> pieces.</li>
+<li><code>strpos</code> returns <b>0</b> for a match at the start &mdash; which
+ an <code>if</code> reads as false.</li>
+<li><code>empty("0")</code> is <b>true</b>.</li>
+<li>Using <code>max()</code> when the question banned it.</li>
+<li>Printing the table heading <b>inside</b> the loop.</li>
+<li>Forgetting the <code>break</code> in a <code>switch</code>.</li>
+</ul>
+</div>
+
+<div class="card"><h2>Words he asks you to define</h2>
+<table>
+<tr><td>CRUD</td><td>Create, Read, Update, Delete. The SQL word for Read is
+ <b>SELECT</b>.</td></tr>
+<tr><td>Field</td><td>one column value</td></tr>
+<tr><td>Record</td><td>one row</td></tr>
+<tr><td>Primary key</td><td>what makes a record unique. A <b>constraint</b>.</td></tr>
+<tr><td>Foreign key</td><td>a key from another table, makes the link</td></tr>
+<tr><td>Natural key</td><td>comes from outside, <b>can change</b> &mdash; so
+ don't key on it</td></tr>
+<tr><td>Index</td><td>makes lookups faster. Does <b>not</b> make rows
+ unique.</td></tr>
+<tr><td>View</td><td>saved query, <b>read only</b></td></tr>
+<tr><td>SQL injection</td><td>user input gets glued into the SQL text</td></tr>
+</table>
+</div>
+
+<div class="card"><h2>The paper</h2>
+<p><b>Wednesday 14 January, 8:30, 90 minutes.</b> C308 / C310 / C313 / C508.</p>
+<table>
+<tr><td>I</td><td>Multiple choice</td></tr>
+<tr><td>II</td><td>True / false &mdash; <b>every false needs a one-line
+ reason</b></td></tr>
+<tr><td>III</td><td>What does it print</td></tr>
+<tr><td>IV</td><td>Write the code</td></tr>
+</table>
+<p>In Section III, write the output <b>exactly</b> &mdash; line breaks and all.
+In Section IV, if the question states a constraint ("two files", "no built-in
+functions"), that constraint carries its own marks.</p>
+</div>
+
+</div>
+</div></body></html>

@@ -71,8 +71,7 @@ Every query and every PHP output on this page was run before it was written
 <a href="#connect">7 &middot; Connecting PHP to the database</a>
 <a href="#read">8 &middot; Reading the results in PHP</a>
 <a href="#write">9 &middot; INSERT, UPDATE and DELETE from PHP</a>
-<a href="#prepared">10 &middot; SQL injection and prepared statements</a>
-<a href="#procs">11 &middot; Stored procedures (his Lesson 6, section 4)</a></nav>
+<a href="#prepared">10 &middot; SQL injection and prepared statements</a></nav>
 <section id="words"><h2>0 &middot; The words he asks you to define</h2>
 
 <p class="lead">His Lesson 6 has two <b>Knowledge Check</b> slides and a
@@ -798,66 +797,6 @@ mysqli_stmt_bind_param($stmt, &quot;ssii&quot;, $name, $dept, $salary, $id);</co
 <b>bind</b> the variables with their type letters &middot;
 <b>execute</b>. Then, for a SELECT only, <b>get the result</b> and fetch from it
 &mdash; <code>execute</code> on its own reads nothing back.</div>
-</section>
-<section id="procs"><h2>11 &middot; Stored procedures (his Lesson 6, section 4)</h2>
-
-<p class="lead">Lesson 6 builds the CRUD operations as <b>stored procedures</b>
-inside phpMyAdmin rather than as PHP strings. He gives two reasons, and they are
-both one-line answers.</p>
-<ul class="why2">
-<li><b>Separation of concerns</b> &mdash; a layer between the code that
- handles the webpages and the code that touches the tables.</li>
-<li><b>Security</b> &mdash; if procedures are the only way data goes in and out,
- the web application never builds SQL text at all, and that is what stops
- injection.</li>
-</ul>
-<p>You make one in phpMyAdmin under <b>Routines &rarr; Add routine</b>: a routine
-name, type <code>PROCEDURE</code>, the <code>IN</code> parameters, and the body.
-His parameters are named <code>p_</code>something so they cannot collide with the
-column names.</p>
-
-<p>The body is just the SQL you already know, with the parameters standing in
-for the values. One procedure per CRUD letter. Written against our employees
-table, his four come out like this:</p>
-<pre class="sql"><code>-- sp_insert_employee (p_full_name, p_department, p_salary)
-INSERT INTO employees (full_name, department, salary)
-VALUES (p_full_name, p_department, p_salary)
-
--- sp_update_employee (p_id, p_full_name, p_department, p_salary)
-UPDATE employees
-SET full_name  = p_full_name,
-    department = p_department,
-    salary     = p_salary
-WHERE id = p_id
-
--- sp_delete_employee (p_id)
-DELETE FROM employees WHERE id = p_id
-
--- sp_get_employee (p_id)
-SELECT full_name, department, salary
-FROM employees
-WHERE id = p_id</code></pre>
-<p class="note">Two things to notice. The <code>WHERE id = p_id</code> is there
-again, for the same reason as always. And the Read procedure's SQL word is
-<b>SELECT</b> &mdash; "read" is the CRUD letter, not a keyword.</p>
-
-<h3>Joins and aliases</h3>
-<p>His worked example uses three tables &mdash; students, classes, and a
-<b>join table</b> between them holding a student id and a class id, two foreign
-keys. He adds a constraint making the <b>combination</b> unique, so the same
-student cannot be enrolled in the same class twice. His ad-hoc query over the
-three is the only place he uses <b>aliases</b>: one-letter shorthands for the
-table names, in his words to keep the code short and tidy. The shape:</p>
-<pre class="sql"><code>SELECT s.first_name, s.last_name, c.class_name
-FROM students s
-    JOIN enrolments e ON s.id = e.student_id
-    JOIN classes   c ON e.class_id = c.id
-WHERE s.last_name LIKE &#x27;D%&#x27;
-    AND c.class_name LIKE &#x27;Data%&#x27;;</code></pre>
-<p class="note">Read it inside out: join the student to the row that links them,
-then join that row to the class. <code>s.id = e.student_id</code> is the
-<b>ON</b> condition &mdash; how the two tables line up. <code>WHERE</code> then
-filters the joined result as usual.</p>
 </section>
 <footer>
 <p><b>Practise on it:</b>
