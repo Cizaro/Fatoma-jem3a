@@ -79,7 +79,9 @@ Every query and every PHP output on this page was run before it was written
 <b>Self-Assessment</b> slide. Those are the wording he reuses in Section I and
 Section II. Learn these as one-liners.</p>
 <table class="kv">
-<tr><td>Database</td><td>A structured set of data, composed of database objects.</td></tr>
+<tr><td>Database</td><td>An organised store of data, built out of database
+ objects. Its whole purpose, in his words, is to keep pieces of data in an
+ organised way so they can be used together as information.</td></tr>
 <tr><td>Database objects</td><td>The building blocks: <b>tables</b>, <b>views</b>,
  <b>stored procedures</b>, <b>indexes</b>, <b>sequences</b>. Tables are the
  foundation everything else is built on or references.</td></tr>
@@ -91,21 +93,24 @@ Section II. Learn these as one-liners.</p>
  <b>U</b>pdate (UPDATE) &middot; <b>D</b>elete (DELETE).
  Careful: the Read operation's SQL word is <b>select</b>, not "read".</td></tr>
 <tr><td>Relational database</td><td>A database composed of tables of related data.</td></tr>
-<tr><td>Primary key</td><td>The identifier for the unique data that makes one record
- different from every other record in a table. It is a <b>constraint</b>, and it is
- what performs the uniqueness test.</td></tr>
+<tr><td>Primary key</td><td>The column whose value tells one record apart
+ from every other record in the table. It is a <b>constraint</b> on the table,
+ and it &mdash; not the index &mdash; is what enforces uniqueness.</td></tr>
 <tr><td>Foreign key</td><td>A unique identifier <i>from another table</i>, used to
  create a relationship between tables.</td></tr>
-<tr><td>Natural key</td><td>An external value that uniquely identifies a record.
- It originates <b>outside</b> the database and <b>can change</b> &mdash; which is why
- you add your own auto-increment number instead.</td></tr>
-<tr><td>Index</td><td>An internal identifier the DBMS uses to find and retrieve
- records faster. It speeds up searching and sorting but
- <b>does not</b> guarantee uniqueness.</td></tr>
+<tr><td>Natural key</td><td>A value that already identifies the thing out
+ in the world &mdash; a name, a passport number, an email. It comes from
+ <b>outside</b> the database and it <b>can change</b>, which is exactly why you
+ add your own auto-increment number and key on that instead.</td></tr>
+<tr><td>Index</td><td>An internal lookup the DBMS keeps so it can find rows
+ faster. It makes searching, sorting and filtering quicker &mdash; but it
+ <b>does not</b> make anything unique. That is the primary key's job, and
+ telling the two apart is a favourite true/false.</td></tr>
 <tr><td>Constraint</td><td>A rule for the data in a table, similar to a data type.</td></tr>
-<tr><td>Data dictionary</td><td>An external document holding the plan for the whole
- data structure: the tables, the elements and their data types, the validation
- rules, and an ER diagram.</td></tr>
+<tr><td>Data dictionary</td><td>A document kept <b>outside</b> the
+ database, holding the plan for the whole structure: which tables exist, what is
+ in each one and of what type, the validation rules, and an ER diagram of how
+ they relate.</td></tr>
 <tr><td>Normalization</td><td>Uniform rules applied to the structure to reduce
  redundancy: minimise redundant data, break data into its smallest useful parts,
  give every row a unique identifier, keep one type/format per column.</td></tr>
@@ -117,16 +122,18 @@ Section II. Learn these as one-liners.</p>
 <tr><td>Ad-hoc query</td><td>Runs once or twice for one specific request.</td></tr>
 <tr><td>Stored procedure</td><td>A named block of SQL kept in the database that runs
  repeatedly.</td></tr>
-<tr><td>View</td><td>A saved query that behaves like a read-only table. It can only
- <b>select</b> data; a procedure can modify data.</td></tr>
+<tr><td>View</td><td>A saved query that you can then treat like a table
+ &mdash; except read-only. A view can only <b>select</b>; if you need to change
+ data, that is a procedure's job.</td></tr>
 <tr><td>DBMS / RDBMS</td><td>MySQL is a relational database management system,
  bundled into the WAMP/MAMP (XAMPP) stack. Others: Oracle, SQL Server,
  PostgreSQL, MongoDB.</td></tr>
 </table>
-<div class="tip"><b>Why XAMPP, not MySQL on its own?</b> He asks this in
-Self-Assessment. Because installing and configuring MySQL alone is cumbersome and
-time-consuming, and you still need an IDE to talk to it. The stack bundles
-everything, including <b>phpMyAdmin</b>. You need <b>Apache running as well as
+<div class="tip"><b>Why XAMPP, not MySQL on its own?</b> He asks this on
+his Self-Assessment slide. Installing and configuring MySQL by itself is slow
+and fiddly, and when you have finished you still need a front end to talk to it.
+The stack arrives with everything already wired together, <b>phpMyAdmin</b>
+included. You need <b>Apache running as well as
 MySQL</b>, because phpMyAdmin is itself a PHP page served by Apache.</div>
 </section>
 <section id="create"><h2>1 &middot; Creating the database and the table</h2>
@@ -151,8 +158,9 @@ for.</p>
 <tr><td>department</td><td>VARCHAR</td><td>50</td><td></td><td></td></tr>
 <tr><td>salary</td><td>INT</td><td>12</td><td></td><td></td></tr>
 </table>
-<p>His note on the primary key, word for word in spirit: ticking <b>A_I</b>
-"ensures every employee has a unique, automatically generated ID number".</p>
+<p>Why tick <b>A_I</b>: so every employee gets a unique ID number that the
+database generates for you. That is his stated reason, and it doubles as the
+answer to "why not just use the name".</p>
 
 <h3>The same thing as SQL</h3>
 <pre class="sql"><code>CREATE DATABASE company_db;
@@ -220,8 +228,8 @@ clauses is fixed: <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY
 &hellip; LIMIT</code>.</p>
 
 <div class="task"><h3>Task 4 &mdash; names and salaries only</h3>
-<p class="ask">"Retrieve only the names and salaries of all employees (hiding their
-IDs and departments). <b>Hint: do not use the asterisk *</b>."</p>
+<p class="ask">Retrieve only the names and salaries, hiding the ids and
+departments. His hint: don't use the asterisk.</p>
 <pre class="sql"><code>SELECT full_name, salary FROM employees;</code></pre><pre class="out"><code>+----------------+--------+
 | full_name      | salary |
 +----------------+--------+
@@ -236,8 +244,8 @@ come back &mdash; there is no <code>WHERE</code>, so no rows are filtered; only 
 <b>columns</b> are narrowed.</p></div>
 
 <div class="task"><h3>Task 5 &mdash; filtering rows with WHERE</h3>
-<p class="ask">"Selects all column data (*), but filters the results to show only
-employees who work in the 'Sales' department."</p>
+<p class="ask">All columns, but only the employees in the Sales
+department.</p>
 <pre class="sql"><code>SELECT * FROM employees WHERE department = &#x27;Sales&#x27;;</code></pre><pre class="out"><code>+----+------------+------------+--------+
 | id | full_name  | department | salary |
 +----+------------+------------+--------+
@@ -248,8 +256,8 @@ employees who work in the 'Sales' department."</p>
 Text in single quotes.</p></div>
 
 <div class="task"><h3>Task 6 &mdash; pattern matching with LIKE</h3>
-<p class="ask">"Employees whose full_name starts with the letter 'J'.
-<b>Hint: use the LIKE operator and the % wildcard</b>."</p>
+<p class="ask">All columns, for employees whose name starts with J. His
+hint: use LIKE and the % wildcard.</p>
 <pre class="sql"><code>SELECT * FROM employees WHERE full_name LIKE &#x27;J%&#x27;;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
 | id | full_name      | department | salary |
 +----+----------------+------------+--------+
@@ -264,7 +272,8 @@ too. Two rows, not one.<br>
 (that one matches Sarah Jones only).</p></div>
 
 <div class="task"><h3>Task 7 &mdash; sorting and limiting</h3>
-<p class="ask">"Who are the top 2 highest earners in the company?"</p>
+<p class="ask">His business question: who are the two highest earners?
+One query &mdash; select everything, order by salary descending, limit to 2.</p>
 <pre class="sql"><code>SELECT * FROM employees ORDER BY salary DESC LIMIT 2;</code></pre><pre class="out"><code>+----+-------------+------------+--------+
 | id | full_name   | department | salary |
 +----+-------------+------------+--------+
@@ -299,9 +308,10 @@ in both labs, and he spends five minutes on it in the recording. Expect it in
 Section II as a true/false.</p>
 
 <div class="task"><h3>Task 8 &mdash; safely updating a record</h3>
-<p class="ask">"Mike Brown (ID 3) has received a promotion and a raise. Set the
-department to 'Management', set the salary to 60000, and <b>crucially, include the
-condition WHERE id = 3 so only his record is changed</b>."</p>
+<p class="ask">The employee with id 3 has been promoted: set the department
+to Management and the salary to 60000. His word for the condition is
+<b>crucially</b> &mdash; include <code>WHERE id = 3</code> so only that one
+record changes.</p>
 <pre class="sql"><code>UPDATE employees SET department = &#x27;Management&#x27;, salary = 60000 WHERE id = 3;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
 | id | full_name      | department | salary |
 +----+----------------+------------+--------+
@@ -337,9 +347,9 @@ it with two students both called the same thing. His conclusion:
 a natural key and natural keys repeat and change.</p></div>
 
 <div class="task"><h3>Task 9 &mdash; safely deleting a record</h3>
-<p class="ask">"John Smith (ID 1) has left the company. Permanently remove his
-record. <b>Requirement: you must use the WHERE id = 1 clause to ensure safety.</b>
-Verify that only 4 records remain."</p>
+<p class="ask">The employee with id 1 has left. Remove the record
+permanently. He makes the <code>WHERE id = 1</code> a stated requirement, "to
+ensure safety", and asks you to verify that 4 records remain.</p>
 <pre class="sql"><code>DELETE FROM employees WHERE id = 1;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
 | id | full_name      | department | salary |
 +----+----------------+------------+--------+
@@ -381,10 +391,11 @@ DROP DATABASE company_db;  -- the whole database, all tables at once</code></pre
 </section>
 <section id="lab2"><h2>6 &middot; Lab 2 &mdash; the Student Enrollment System, solved</h2>
 
-<p class="lead">This is the lab he promised would be "a sample before the exam". It
-is the same shape as Lab 1 with two new ideas: a <b>NULL</b> column and a
-<b>4-digit year</b>. Database <code>school_lab_db</code>, table
-<code>students</code>, 5 columns.</p>
+<p class="lead">The second lab on the same sheet &mdash; the one he points
+at on the recording when he says you will apply this in phpMyAdmin. Same shape
+as Lab 1, with two new ideas: a <b>nullable</b> column and a <b>4-digit
+year</b>. Database <code>school_lab_db</code>, table <code>students</code>,
+5 columns.</p>
 <table class="kv cols">
 <tr><th>Name</th><th>Type</th><th>Length</th><th>Index</th><th>A_I</th><th>Null</th></tr>
 <tr><td>student_id</td><td>INT</td><td></td><td>PRIMARY</td><td>&#10004;</td><td>No</td></tr>
@@ -403,9 +414,8 @@ CREATE TABLE students (
   enroll_year INT(4)       NOT NULL,
   email       VARCHAR(100) NULL
 );</code></pre>
-<div class="warn"><b>Note on his sheet.</b> Step 3 says "paste the following SQL
-command" and then the command is missing from the PDF &mdash; his copy has a gap
-there. The 6 rows below are ours, chosen so that every later step has something to
+<div class="warn"><b>Note on his sheet.</b> Step 3 tells you to paste in the
+INSERT command and then no command follows &mdash; his copy has a gap there. The 6 rows below are ours, chosen so that every later step has something to
 find: a <code>D</code> surname, two 2023 enrolments, and two students with no
 email. His steps then work exactly as written (John Doe is id 1, Jane Smith is
 id 2).</div>
@@ -686,9 +696,10 @@ again under stored procedures. He names <b>two</b> defences &mdash; know both na
 even if you only write one.</p>
 
 <h3>The attack</h3>
-<p>The problem is gluing user input straight into the SQL text &mdash; what his
-Lesson 6 calls <b>string concatenation SQL</b> or <b>in-code SQL</b>, "an open
-invitation to create a SQL injection hack".</p>
+<p>The problem is gluing user input straight into the SQL text. His Lesson 6
+has a name for writing SQL as plain text inside application code &mdash;
+<b>string concatenation SQL</b>, or <b>in-code SQL</b> &mdash; and calls it an
+open invitation to a SQL injection hack.</p>
 <pre class="php"><code>$department = $_GET[&#x27;dept&#x27;];
 $sql = &quot;SELECT * FROM employees WHERE department = &#x27;$department&#x27;&quot;;</code></pre>
 <p>Now someone passes <code>' OR '1'='1</code> as the department:</p>
@@ -700,34 +711,32 @@ became part of your condition. The whole table comes back. The same trick on a
 login form logs the attacker in without a password.</p>
 
 <h3>Defence 1 &mdash; sanitise the input</h3>
-<p>His words: each database system has a function to remove the special characters.
-In MySQL from PHP that is <code>mysqli_real_escape_string()</code>; with PDO it is
-<code>quote()</code>. His slide labels this one <b>"Quick and easy"</b>.</p>
+<p>Every database system has a function that strips the special characters
+out of a piece of text. In MySQL from PHP that is
+<code>mysqli_real_escape_string()</code>; with PDO it is <code>quote()</code>.
+His slide's one-word verdict on this approach: quick and easy.</p>
 <pre class="php"><code>$department = mysqli_real_escape_string($conn, $_GET[&#x27;dept&#x27;]);</code></pre>
 
 <h3>Defence 2 &mdash; a prepared statement</h3>
-<p>His slide labels this one <b>"Better in general"</b>, and his wording for why:
-a prepared statement is a way to improve performance for queries run many times
-&mdash; MySQL optimises it once, like a compiler &mdash; and it <b>integrates
-sanitisation into each user input automatically</b>, which is what protects you.</p>
+<p>His verdict on this one: better in general. His reasoning has two halves.
+It started life as a <b>performance</b> feature &mdash; MySQL optimises the
+statement once, the way a compiler would, so running it many times is cheap. The
+security is a side effect: because the values travel separately, sanitising each
+one is built in and automatic, and that is what protects you.</p>
 
 <h4>The procedural spelling, the one on his slide</h4>
-<pre class="php"><code>// retrieve parameter value from query string
-$id = $_GET[&#x27;id&#x27;];
+<p>His slide walks it through in four commented steps &mdash; take the value off
+the query string, write the SQL with a <code>?</code> where the value belongs,
+prepare it, bind, execute. The same four steps on our employees table:</p>
+<pre class="php"><code>$id = $_GET[&#x27;id&#x27;];
 
-// construct parameterized query - notice the ? parameter
-$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID=?&quot;;
+$sql = &quot;SELECT full_name, salary FROM employees WHERE id = ?&quot;;
 
-// create a prepared statement
 if ($statement = mysqli_prepare($connection, $sql)) {
-
-    // Bind parameters  s - string, b - blob, i - int, etc
     mysqli_stmt_bind_param($statement, &#x27;i&#x27;, $id);
-
-    // execute query
     mysqli_stmt_execute($statement);
 }</code></pre>
-<p>Run against his employees table, with the attack string as the input:</p>
+<p>And with the attack string as the input:</p>
 <pre class="php"><code>$stmt = mysqli_prepare($conn, &quot;SELECT * FROM employees WHERE department = ?&quot;);
 mysqli_stmt_bind_param($stmt, &quot;s&quot;, $department);
 mysqli_stmt_execute($stmt);
@@ -758,16 +767,16 @@ if ($st_result-&gt;num_rows &gt; 0) {
 Jessica Wilson - 68000
 Rows = 2</code></pre>
 
-<h4>PDO, from the next slide</h4>
-<pre class="php"><code>/* method 1 */
-$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID = ?&quot;;
-$statement = $pdo-&gt;prepare($sql);
+<h4>PDO &mdash; the next slide, two methods</h4>
+<p>PDO takes either a numbered placeholder or a <b>named</b> one. The named form
+is the one worth knowing, because the name tells you what it is:</p>
+<pre class="php"><code>/* method 1 - numbered */
+$statement = $pdo-&gt;prepare(&quot;SELECT full_name FROM employees WHERE id = ?&quot;);
 $statement-&gt;bindValue(1, $id);
 $statement-&gt;execute();
 
-/* method 2 */
-$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID = :id&quot;;
-$statement = $pdo-&gt;prepare($sql);
+/* method 2 - named */
+$statement = $pdo-&gt;prepare(&quot;SELECT full_name FROM employees WHERE id = :id&quot;);
 $statement-&gt;bindValue(&#x27;:id&#x27;, $id);
 $statement-&gt;execute();</code></pre>
 
@@ -796,44 +805,59 @@ mysqli_stmt_bind_param($stmt, &quot;ssii&quot;, $name, $dept, $salary, $id);</co
 inside phpMyAdmin rather than as PHP strings. He gives two reasons, and they are
 both one-line answers.</p>
 <ul class="why2">
-<li><b>Separation of concerns</b> &mdash; the code that handles the webpages stays
- apart from the code that touches the tables.</li>
-<li><b>Security</b> &mdash; using procedures exclusively for data in and out means
- the web application never builds SQL text, which is what stops injection.</li>
+<li><b>Separation of concerns</b> &mdash; a layer between the code that
+ handles the webpages and the code that touches the tables.</li>
+<li><b>Security</b> &mdash; if procedures are the only way data goes in and out,
+ the web application never builds SQL text at all, and that is what stops
+ injection.</li>
 </ul>
 <p>You make one in phpMyAdmin under <b>Routines &rarr; Add routine</b>: a routine
 name, type <code>PROCEDURE</code>, the <code>IN</code> parameters, and the body.
 His parameters are named <code>p_</code>something so they cannot collide with the
 column names.</p>
 
-<p><b>sp_update_student</b> &mdash; his Figure 11-16:</p>
-<pre class="sql"><code>UPDATE tbl_student
-SET first_name = p_first_name,
-    mi = p_mi,
-    last_name = p_last_name,
-    photo_id_number = p_photo_id_number
+<p>The body is just the SQL you already know, with the parameters standing in
+for the values. One procedure per CRUD letter. Written against our employees
+table, his four come out like this:</p>
+<pre class="sql"><code>-- sp_insert_employee (p_full_name, p_department, p_salary)
+INSERT INTO employees (full_name, department, salary)
+VALUES (p_full_name, p_department, p_salary)
+
+-- sp_update_employee (p_id, p_full_name, p_department, p_salary)
+UPDATE employees
+SET full_name  = p_full_name,
+    department = p_department,
+    salary     = p_salary
+WHERE id = p_id
+
+-- sp_delete_employee (p_id)
+DELETE FROM employees WHERE id = p_id
+
+-- sp_get_employee (p_id)
+SELECT full_name, department, salary
+FROM employees
 WHERE id = p_id</code></pre>
-<p><b>sp_delete_student</b> &mdash; his Figure 11-17:</p>
-<pre class="sql"><code>DELETE FROM tbl_student WHERE id = p_id</code></pre>
-<p><b>sp_get_student</b> &mdash; his Figure 11-18. Note the CRUD word is Read but
-the SQL word is SELECT:</p>
-<pre class="sql"><code>SELECT first_name, mi, last_name, photo_id_number
-FROM tbl_student
-WHERE id = p_id</code></pre>
-<p><b>The ad-hoc query</b> &mdash; his Figure 11-19. This is his only join, and the
-only place he uses <b>aliases</b> (<code>s</code>, <code>sc</code>, <code>c</code>
-are shorthand for the table names, "to keep the code short and tidy"):</p>
+<p class="note">Two things to notice. The <code>WHERE id = p_id</code> is there
+again, for the same reason as always. And the Read procedure's SQL word is
+<b>SELECT</b> &mdash; "read" is the CRUD letter, not a keyword.</p>
+
+<h3>Joins and aliases</h3>
+<p>His worked example uses three tables &mdash; students, classes, and a
+<b>join table</b> between them holding a student id and a class id, two foreign
+keys. He adds a constraint making the <b>combination</b> unique, so the same
+student cannot be enrolled in the same class twice. His ad-hoc query over the
+three is the only place he uses <b>aliases</b>: one-letter shorthands for the
+table names, in his words to keep the code short and tidy. The shape:</p>
 <pre class="sql"><code>SELECT s.first_name, s.last_name, c.class_name
-FROM tbl_student s JOIN tbl_student_class sc ON s.id = sc.student_id
-    JOIN tbl_class c ON sc.class_id = c.id
-WHERE s.last_name LIKE &#x27;C%&#x27;
-    AND c.class_name LIKE &#x27;Thermo%&#x27;;</code></pre>
-<p class="note">His three tables are <code>tbl_student</code>,
-<code>tbl_class</code> and the join table <code>tbl_student_class</code>, in a
-database called <code>taus_data</code>. The join table holds a
-<code>student_id</code> and a <code>class_id</code> &mdash; two foreign keys &mdash;
-and he adds a constraint making the <b>combination</b> unique, so the same student
-cannot be enrolled in the same class twice.</p>
+FROM students s
+    JOIN enrolments e ON s.id = e.student_id
+    JOIN classes   c ON e.class_id = c.id
+WHERE s.last_name LIKE &#x27;D%&#x27;
+    AND c.class_name LIKE &#x27;Data%&#x27;;</code></pre>
+<p class="note">Read it inside out: join the student to the row that links them,
+then join that row to the class. <code>s.id = e.student_id</code> is the
+<b>ON</b> condition &mdash; how the two tables line up. <code>WHERE</code> then
+filters the joined result as usual.</p>
 </section>
 <footer>
 <p><b>Practise on it:</b>
