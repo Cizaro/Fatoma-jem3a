@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Using functions &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 4</p>
+<h1>Using functions</h1>
+<p class="sub">Name a piece of work once, then use it anywhere.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 4 &mdash; Using Functions (24 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-functions.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson4-functions.pdf" title="Lesson 4 &amp;mdash; Using Functions (24 pages)"></iframe></div></details><details class="pdf"><summary><span>Lesson 4 &mdash; his seven problems</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-problems.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson4-problems.pdf" title="Lesson 4 &amp;mdash; his seven problems"></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> a function is a named block of code that takes values
+in and hands a value back.</p>
+<ul>
+<li><code>function name($a, $b) { &hellip; return $x; }</code>. Defining it does
+  nothing; it runs when you <b>call</b> it.</li>
+<li><b><code>return</code>, do not <code>echo</code>, inside.</b> A function
+  that echoes can only do one thing; one that returns can be used anywhere.
+  <code>return</code> also ends the function on the spot.</li>
+<li><b>Arguments are copies.</b> Changing one inside does not touch your
+  variable &mdash; <b>unless</b> the parameter is written
+  <code>&amp;$name</code>, which hands over the real thing.</li>
+<li>A <b>default</b> makes an argument optional:
+  <code>function f($x = 10)</code>. It only applies when the argument is
+  <b>missing</b>, not when you pass 0.</li>
+<li><b>Scope:</b> variables made inside a function do not exist outside, and
+  the function cannot see outside ones &mdash; unless you say
+  <code>global $x;</code>. His footnote: <code>$_GET</code> and
+  <code>$_POST</code> are the exception.</li>
+<li><code>include</code> warns and carries on if the file is missing;
+  <code>require</code> stops dead. The <code>_once</code> versions refuse to
+  pull the same file in twice.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>return versus echo &mdash; the whole chapter in one idea</h3>
+<p>If a function prints, the printing is all it can ever do. If it returns, you
+can print it, store it, add it to something, or pass it on. That is why nearly
+every one of his seven problems wants <b>the work in a function that returns
+and the printing done once, outside</b>.</p>
+
+<h3>Copies, and the one exception</h3>
+<p>When you call <code>double($val)</code>, the function gets its own copy.
+Whatever it does to that copy, <code>$val</code> is untouched. Put an
+<code>&amp;</code> on the parameter &mdash; <code>triple(&amp;$realthing)</code>
+&mdash; and it gets the variable itself, so it can change it even while
+returning nothing at all.</p>
+<p>That is his favourite trap, and it works as a trace question, a true/false,
+or both.</p>
+
+<h3>Scope, and why global is discouraged</h3>
+<p>Each function has its own name space. <code>$val</code> inside
+<code>tryzap()</code> is a different variable from <code>$val</code> outside,
+even though the names match. <code>global $val;</code> says <i>do not make a new
+one, use the one outside</i>. His slide says use it wisely; the next page says
+use it rarely, and gives the better habits: <b>pass it in as a parameter, hand
+it back as a return value, or pass it in by reference</b>.</p>
+
+<h3>The pattern that answers half his problems</h3>
+<p>Finding the largest of several values without <code>max()</code>:
+<b>assume the first one is the winner, then compare the rest against it one at
+a time.</b> Flip the sign for the smallest. That one idea answers Lesson 4
+Problem 4 and Problems Set I Problem 2.</p>
+
+<h3>Taking a number apart</h3>
+<p>His Problem 7 needs Armstrong numbers and palindrome numbers, and both come
+from the same two lines: <b><code>$n % 10</code> gives you the last digit, and
+<code>(int)($n / 10)</code> throws that digit away.</b> Repeat until nothing is
+left. The <code>(int)</code> is not optional &mdash; without it the number
+becomes a decimal, never reaches zero, and the loop never ends.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td>L4 p2&ndash;5</td><td>Why write a function. Built-in versus your own.</td></tr>
+<tr><td>L4 p6&ndash;9</td><td>String and maths functions &mdash; covered in the
+ arrays and strings chapter.</td></tr>
+<tr><td><b>L4 p10</b></td><td><b>Defining one.</b> <code>function greet() { }</code>,
+ called twice.</td></tr>
+<tr><td><b>L4 p11</b></td><td>Naming rules, and <b><code>return</code></b>.</td></tr>
+<tr><td><b>L4 p12</b></td><td><b>Arguments</b>, and <b>default arguments</b>.</td></tr>
+<tr><td><b>L4 p13</b></td><td><b>Call by value versus call by reference.</b>
+ His favourite trap.</td></tr>
+<tr><td><b>L4 p14&ndash;15</b></td><td><b>Variable scope.</b>
+ <code>tryzap()</code> and <code>dozap()</code>. Note his line that
+ <code>$_GET</code> is the exception.</td></tr>
+<tr><td>L4 p18&ndash;19</td><td><code>include</code>, <code>require</code>,
+ <code>_once</code>. Needed for Problem 4.</td></tr>
+<tr><td>L4 p20</td><td>His own summary &mdash; a five-line revision list.</td></tr>
+<tr><td><b>Problems p1&ndash;8</b></td><td><b>His seven problems.</b> Quadratic,
+ integerPower, temperature, the two-file one, palindrome, password, and the
+ four number checks.</td></tr>
+<tr class="skip"><td>L4 p16</td><td>Globals and <code>phpinfo()</code>. Read the
+ warning, skip the rest.</td></tr>
+</table></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>Define, call, return &mdash; L4 p10&ndash;11</h3><pre><code>function greet() {
+    print "Hello";
+}
+greet();
+greet();
+
+function greeting() {
+    return "Hello";
+}
+echo greeting() . " Glenn";
+echo greeting() . " Sally";</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Hello
+Hello
+Hello Glenn
+Hello Sally</code></pre><h3>Arguments and defaults &mdash; L4 p12</h3><pre><code>function howdy($lang = 'es') {
+    if ($lang == 'es') return "Hola";
+    if ($lang == 'fr') return "Bonjour";
+    return "Hello";
+}
+echo howdy();        // no argument - the default is used
+echo howdy('fr');
+echo howdy('de');    // matches nothing - falls through</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Hola
+Bonjour
+Hello</code></pre><div class="note">The last <code>return</code> sits outside every <code>if</code>, so it is the <b>catch-all</b>. A default only applies when the argument is <b>missing</b> &mdash; pass 0 and you get 0, not the default.</div><h3>By value against by reference &mdash; L4 p13</h3><pre><code>function double($alias) {
+    $alias = $alias * 2;
+    return $alias;
+}
+function triple(&amp;$realthing) {
+    $realthing = $realthing * 3;
+}
+
+$val = 10;
+echo double($val);   // returns 20 ... but $val is still 10
+triple($val);        // returns nothing ... but $val is now 30</code></pre><p class="olabel">What it prints</p><pre class="out"><code>double returns 20, $val is still 10
+triple returns nothing, $val is now 30</code></pre><div class="note"><b>The single ampersand is the entire difference.</b> Expect this as a trace question or a true/false.</div><h3>Scope &mdash; L4 p14&ndash;15</h3><pre><code>$val = 10;
+
+function tryzap() {       // cannot see the outside $val
+    $val = 0;
+    return $val;
+}
+
+function dozap() {        // CAN, because of global
+    global $val;
+    $val = 100;
+    return $val;
+}</code></pre><p class="olabel">What it prints</p><pre class="out"><code>TryZap = 0 -&gt; outside $val is still 10
+DoZap  = 100 -&gt; outside $val is now 100</code></pre><h3>Two files and include &mdash; L4 p18&ndash;19, Problem 4</h3><pre><code>&lt;?php
+// ---- process.php ----
+function getMaximum($a, $b, $c) {
+    $largest = $a;
+    if ($b &gt; $largest) { $largest = $b; }
+    if ($c &gt; $largest) { $largest = $c; }
+    return $largest;
+}
+?&gt;
+
+&lt;?php
+// ---- problem4.php ----
+include "process.php";
+echo "The Maximum = " . getMaximum(4, 19, 7);
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>The Maximum = 19</code></pre><div class="note"><b>Two files and the include are a stated requirement of his Problem 4</b>, so write the filenames in as comments. <code>include</code> warns and carries on; <code>require</code> stops dead.</div><h3>Pulling a number apart &mdash; Problem 7</h3><pre><code>function isArmstrong($n) {
+    $sum  = 0;
+    $temp = $n;
+    while ($temp &gt; 0) {
+        $digit = $temp % 10;               // last digit
+        $sum   = $sum + ($digit * $digit * $digit);
+        $temp  = (int)($temp / 10);        // throw it away
+    }
+    return $sum == $n;
+}</code></pre><p class="olabel">What it prints</p><pre class="out"><code>153 -&gt; Armstrong
+370 -&gt; Armstrong
+100 -&gt; not Armstrong</code></pre><div class="note"><b>Without the <code>(int)</code> the loop never ends.</b> 153 is his own hint: 1 + 125 + 27.</div></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>What does return do?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L4 p11</span></span></div><p class="ask">Inside a function, what does <code>return</code> do?</p><ol class="ch" type="a"><li>Prints the value to the page</li><li>Stores the value in a global variable</li><li>Hands the value back to the caller and ends the function</li><li>Carries on to the next line</li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(c)</b> &mdash; it hands a value back to whoever called the function <b>and</b> stops the function there.</p><h4 class="why">Why</h4><p>Both halves matter. Anything written after a <code>return</code> that runs will never execute &mdash; which is how his <code>howdy()</code> works, with three returns and only one of them ever reached.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>Which one changes the caller's variable?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L4 p13</span></span></div><p class="ask">Which parameter list lets the function change the variable that was passed in?</p><ol class="ch" type="a"><li><code>function f($x)</code></li><li><code>function f(&amp;$x)</code></li><li><code>function f($x = 0)</code></li><li><code>function f(global $x)</code></li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(b) <code>function f(&amp;$x)</code>.</b></p><h4 class="why">Why</h4><p>The <code>&amp;</code> means <b>by reference</b> &mdash; the function gets the variable itself, not a copy. Plain <code>$x</code> is by value. <code>$x = 0</code> is a default, which is a different idea entirely, and <code>global</code> is not valid in a parameter list.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>A function can change an outside variable</span><span><span class="kind k-tf">TF</span> <span class="ref">L4 p13&amp;ndash;15</span></span></div><p class="ask"><b>True or false:</b> a function can never change a variable that was created outside it.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> It can, in two ways: if the parameter is taken <b>by reference</b> with <code>&amp;</code>, or if the function declares <code>global $name;</code> first.</p><h4 class="why">Why</h4><p>Section II wants the reason, and <b>naming both routes is the full answer</b>. The default really is isolation &mdash; which is why the statement is tempting &mdash; but the two exceptions are the whole point of pages 13 to 15.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>A default is used whenever you pass a falsy value</span><span><span class="kind k-tf">TF</span> <span class="ref">L4 p12</span></span></div><p class="ask"><b>True or false:</b> with <code>function tax($amount, $rate = 11)</code>, calling <code>tax(200, 0)</code> uses the default rate of 11.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False.</b> A default is only used when the argument is <b>missing</b>. You passed 0, so the rate is 0 and the tax is 0.</p><h4 class="why">Why</h4><p>This is the trap version of defaults. <code>tax(200)</code> uses 11. <code>tax(200, 0)</code> uses 0. PHP does not treat 0 as 'nothing passed' &mdash; it was passed, it is just zero.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>double and triple</span><span><span class="kind k-out">OUT</span> <span class="ref">L4 p13</span></span></div><p class="ask"><code>$val</code> starts at 10. Trace what it is after each call.</p><pre><code>function double($alias) { $alias = $alias * 2; return $alias; }
+function triple(&amp;$realthing) { $realthing = $realthing * 3; }
+
+$val = 10;
+echo double($val);
+echo $val;
+triple($val);
+echo $val;</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p>Four lines:</p><pre class="out"><code>20
+10
+30</code></pre><h4 class="why">Why</h4><p><code>double</code> <b>returns</b> 20 but leaves <code>$val</code> at 10, because it only ever had a copy. <code>triple</code> returns <b>nothing</b> and yet <code>$val</code> becomes 30, because the <code>&amp;</code> gave it the real variable.</p><p>Read the parameter list first, every time. It tells you the answer before you read the body.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>Scope</span><span><span class="kind k-out">OUT</span> <span class="ref">L4 p14&amp;ndash;15</span></span></div><p class="ask">Trace it. What is <code>$val</code> outside after each call?</p><pre><code>$val = 10;
+function tryzap() { $val = 0;   return $val; }
+function dozap()  { global $val; $val = 100; return $val; }
+
+echo tryzap();
+echo $val;
+echo dozap();
+echo $val;</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p>Four lines:</p><pre class="out"><code>0
+10
+100
+100</code></pre><h4 class="why">Why</h4><p><code>tryzap</code> made <b>its own</b> <code>$val</code>, which vanished when the function ended. The outer one never moved from 10.</p><p><code>dozap</code> said <code>global $val;</code> first, so there was no new variable &mdash; it changed the real one to 100.</p></div></div><div class="q t-out" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>integerPower with an exponent of zero</span><span><span class="kind k-out">OUT</span> <span class="ref">L4 Problem 2</span></span></div><p class="ask">Trace all three calls. <b>The third one is the interesting one.</b></p><pre><code>function integerPower($base, $exponent) {
+    $result = 1;
+    for ($i = 1; $i &lt;= $exponent; $i++) {
+        $result = $result * $base;
+    }
+    return $result;
+}
+echo integerPower(3, 4);
+echo integerPower(2, 10);
+echo integerPower(5, 0);</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p>Three lines:</p><pre class="out"><code>81
+1024
+1</code></pre><h4 class="why">Why</h4><p>With an exponent of 0 the loop condition <code>1 &lt;= 0</code> is false straight away, so the body never runs and <code>$result</code> is returned as it started &mdash; <b>1</b>. Which is mathematically correct, and it comes free.</p><p>That only works because <code>$result</code> starts at <b>1</b>. Start it at 0 and every answer is 0. <b>That is the single most common way to lose this question.</b></p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>integerPower, his way</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L4 Problem 2</span></span></div><p class="ask">Write <code>integerPower($base, $exponent)</code> so that <code>integerPower(3, 4)</code> is 81. <b>He requires a for or while loop</b> &mdash; <code>pow()</code> is not an answer to this question.</p><pre><code>function integerPower($base, $exponent) {
+    $result = 1;
+
+    for ($i = 1; $i &lt;= $exponent; $i++) {
+        $result = $result * $base;
+    }
+
+    return $result;
+}
+
+echo integerPower(3, 4);</code></pre><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p>Multiply in a loop:</p><pre class="out"><code>81</code></pre><h4 class="why">Why</h4><p><code>pow()</code> is on his own page 9 and gives the right number &mdash; but the question asks for the loop, so using it answers a different question and scores nothing. Same situation as the <code>min</code>/<code>max</code> ban in Problems Set I.</p><p>Start <code>$result</code> at <b>1</b>. Loop from 1 to the exponent inclusive, so <code>&lt;=</code> here, and the body runs exactly <i>exponent</i> times.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>Is the password valid</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L4 Problem 6</span></span></div><p class="ask">Write a function that takes <b>only the password</b> and returns <i>your password is valid</i> if it is at least 8 characters with at least one uppercase letter, one lowercase letter and one digit, otherwise <i>Your password is not valid, please try again!</i></p><pre><code>function checkPassword($password) {
+    $long  = false;
+    $upper = false;
+    $lower = false;
+    $digit = false;
+
+    if (strlen($password) &gt;= 8) {
+        $long = true;
+    }
+
+    for ($i = 0; $i &lt; strlen($password); $i++) {
+        $ch = $password[$i];
+        if ($ch &gt;= "A" &amp;&amp; $ch &lt;= "Z") { $upper = true; }
+        if ($ch &gt;= "a" &amp;&amp; $ch &lt;= "z") { $lower = true; }
+        if ($ch &gt;= "0" &amp;&amp; $ch &lt;= "9") { $digit = true; }
+    }
+
+    if ($long &amp;&amp; $upper &amp;&amp; $lower &amp;&amp; $digit) {
+        return "your password is valid";
+    }
+    return "Your password is not valid, please try again!";
+}</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Four flags, one pass through the string:</p><pre class="out"><code>Maaref2027 -&gt; your password is valid
+short1A -&gt; Your password is not valid, please try again!
+alllowercase9 -&gt; Your password is not valid, please try again!
+NODIGITShere -&gt; Your password is not valid, please try again!</code></pre><h4 class="why">Why</h4><p><b>Four flags, all starting false, one walk through the string, then one <code>&amp;&amp;</code> at the end.</b> Trying to decide it inside the loop does not work, because you cannot know a letter is missing until you have seen them all.</p><p><code>$password[$i]</code> reaches one character, exactly like an array. Comparing characters with <code>&gt;=</code> and <code>&lt;=</code> works because letters are in order.</p><p><b>He writes both return strings out word for word</b> &mdash; copy them exactly, including the lower-case <i>your</i> in the first and the exclamation mark in the second. And note the function takes the password as its <b>only</b> parameter, so the username is printed outside it.</p></div></div><div class="q t-prob" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>The quadratic solver</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L4 Problem 1</span></span></div><p class="ask">Three values <code>a</code>, <code>b</code>, <code>c</code>. Say whether the quadratic has two solutions, one, or none, and show them.</p><pre><code>function getDiscriminant($a, $b, $c) {
+    return $b * $b - 4 * $a * $c;
+}
+
+if ($a == 0) {
+    echo "This is not a quadratic equation.";
+} else {
+    $d = getDiscriminant($a, $b, $c);
+
+    if ($d &gt; 0) {
+        $x1 = (-$b + sqrt($d)) / (2 * $a);
+        $x2 = (-$b - sqrt($d)) / (2 * $a);
+        echo "Two solutions : x1 = " . $x1 . " and x2 = " . $x2;
+    } else if ($d == 0) {
+        echo "One solution : x = " . (-$b / (2 * $a));
+    } else {
+        echo "No real solution";
+    }
+}</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p>The discriminant decides it:</p><pre class="out"><code>a=1 b=-5 c=6  -&gt; two solutions : x1 = 3 and x2 = 2
+a=1 b=-4 c=4  -&gt; one solution : x = 2
+a=1 b=1  c=5  -&gt; no real solution
+a=0 b=2  c=1  -&gt; not a quadratic equation</code></pre><h4 class="why">Why</h4><p>Three cases in this order: <code>&gt; 0</code> two solutions, <code>== 0</code> one, otherwise none. The discriminant <code>b&sup2; - 4ac</code> is the only thing you have to remember.</p><p><b>The <code>$a == 0</code> check first is worth a mark by itself</b> &mdash; divide by <code>2 * $a</code> with a zero <code>a</code> and the page breaks. It is also true mathematically: with no <code>a</code> it is not a quadratic at all.</p><p><code>sqrt()</code> is on his page 9, so it is fair game here.</p></div></div></section>
+
+<footer><p><a href="ch-arrays.html">&larr; Arrays and strings</a> &middot; <a href="chapters.html">all chapters</a> &middot; <a href="ch-forms.html">Forms, GET and POST &rarr;</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL queries and MySQL integration &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 6</p>
+<h1>SQL queries and MySQL integration</h1>
+<p class="sub">Create a database, ask it questions, change it, and reach it from PHP.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 6 &mdash; Database Basics with MySQL (36 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson6-database.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson6-database.pdf" title="Lesson 6 &amp;mdash; Database Basics with MySQL (36 pages)"></iframe></div></details><details class="pdf"><summary><span>MySQL Assignment I &mdash; Lab 1 and Lab 2 (6 pages)</span><span class="hint"></span></summary><div class="nopdf">Two labs in one file. Pages 1&ndash;3 are Lab 1, the Employees database. Pages 4&ndash;6 are Lab 2, the Student Enrollment System.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/mysql-labs.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/mysql-labs.pdf" title="MySQL Assignment I &amp;mdash; Lab 1 and Lab 2 (6 pages)"></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> a database is tables, a table is rows and columns, and
+SQL is the four sentences you use to create, read, change and remove rows.</p>
+<ul>
+<li><b>CRUD</b> is the whole topic. Create = <code>INSERT</code>, Read =
+  <code>SELECT</code>, Update = <code>UPDATE</code>, Delete =
+  <code>DELETE</code>. <b>Read is SELECT</b> &mdash; there is no READ command.</li>
+<li>A <b>field</b> is one column's value; a <b>record</b> is one whole row. The
+  <b>primary key</b> is the column that tells records apart. An <b>index</b>
+  only makes searching faster &mdash; it does <b>not</b> force uniqueness.</li>
+<li>Build a table with <code>CREATE TABLE</code>. The id line is
+  <code>INT NOT NULL AUTO_INCREMENT PRIMARY KEY</code>, which is why you never
+  write an id in an <code>INSERT</code>.</li>
+<li>Ask questions with <code>SELECT &hellip; FROM &hellip; WHERE &hellip;
+  ORDER BY &hellip; LIMIT</code>, always in that order.</li>
+<li><b><code>UPDATE</code> and <code>DELETE</code> without a
+  <code>WHERE</code> hit every row</b>, silently. This is his loudest warning
+  and one of his three pro-tips.</li>
+<li>From PHP: <code>mysqli_connect</code> &rarr; check it worked &rarr;
+  <code>mysqli_query</code> &rarr; <code>mysqli_fetch_assoc</code> in a
+  <code>while</code> &rarr; <code>mysqli_close</code>.</li>
+<li>Never glue user input into SQL. Use <b>prepared statements</b> &mdash;
+  prepare, bind, execute.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>Why a database at all</h3>
+<p>A database keeps related facts together so you can ask questions of them
+later. His example runs all the way through Lesson 6: a <b>students</b> table
+and a <b>classes</b> table, each holding what is unique to itself, joined by a
+third table so you can ask which students are in which class.</p>
+
+<h3>The four sentences</h3>
+<p>Almost everything on the paper is one of four statements, and they all share
+the same skeleton. <code>INSERT</code> puts a row in. <code>SELECT</code> takes
+rows out. <code>UPDATE</code> changes rows that are already there.
+<code>DELETE</code> removes them. The two that change data &mdash;
+<code>UPDATE</code> and <code>DELETE</code> &mdash; are the dangerous pair,
+because leaving the <code>WHERE</code> off is legal SQL that destroys the
+table.</p>
+
+<h3>What WHERE actually does</h3>
+<p><code>WHERE</code> is a filter, not a search box. It is applied to every row
+in turn, and rows where it is true survive. That one sentence explains
+everything else: why <code>LIKE 'J%'</code> returns <b>every</b> J name rather
+than the first; why <code>WHERE email = NULL</code> returns nothing at all
+(nothing equals NULL, so you need <code>IS NULL</code>); and why an
+<code>UPDATE</code> with no <code>WHERE</code> changes all of them, since with
+no filter every row survives.</p>
+
+<h3>Why the id never gets reused</h3>
+<p><code>AUTO_INCREMENT</code> is a counter that only ever goes up. Delete row
+1 and the counter does not go back &mdash; the next row you insert gets the next
+number. The gap stays there forever. He builds this into Lab 1 on purpose, and
+it is a good true/false.</p>
+
+<h3>Reaching it from PHP</h3>
+<p>PHP cannot talk to MySQL directly; it opens a connection first, and that
+connection is a variable you pass to everything afterwards. His five steps are
+<b>connect, handle the error, execute, process the results, close</b>.</p>
+<p>The one that catches people is processing the results. A query that runs
+perfectly but matches nothing still hands you a result object, and an object is
+truthy &mdash; so <code>if ($result)</code> is true even when there is nothing
+there. Guard with <code>mysqli_num_rows($result) &gt; 0</code> instead. And a
+result set can only be walked <b>once</b>: a second <code>while</code> loop over
+the same result prints nothing.</p>
+
+<h3>SQL injection, in one idea</h3>
+<p>If you build your SQL by gluing text together, then whatever the user typed
+<b>becomes part of the command</b>. Type a quote and you close his string early;
+everything after it is read as SQL. A prepared statement sends the command and
+the values <b>separately</b>, so a value can never turn into an instruction, no
+matter what is in it.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td>L6 p2&ndash;4</td><td>What a database is. CRUD. Database objects. Field
+ versus record.</td></tr>
+<tr><td>L6 p5&ndash;7</td><td>Why MySQL. WAMP/MAMP, and why not to install MySQL
+ alone. Reaching phpMyAdmin.</td></tr>
+<tr><td><b>L6 p8</b></td><td><b>Activity 1 &mdash; Knowledge Check, his answers
+ on the same page.</b> Cover them and test yourself.</td></tr>
+<tr><td>L6 p12&ndash;13</td><td>Planning. Data dictionary. Normalization.
+ One-to-many, orphaned records, cascade delete.</td></tr>
+<tr><td><b>L6 p14</b></td><td><b>Data types INT, DECIMAL, VARCHAR, DATE.</b>
+ Primary key, natural key, index.</td></tr>
+<tr><td>L6 p18&ndash;20</td><td>Joining tables, the join table, foreign keys.</td></tr>
+<tr><td><b>L6 p22</b></td><td><b>Preventing SQL injection.</b> Short and
+ examinable.</td></tr>
+<tr><td>L6 p30&ndash;31</td><td>The ad-hoc SELECT query &mdash; ordinary SQL.</td></tr>
+<tr><td><b>L6 p34</b></td><td><b>Activity 2 &mdash; Knowledge Check with
+ answers.</b> Primary key, foreign keys, true/false.</td></tr>
+<tr class="skip"><td>L6 p21, 23&ndash;29</td><td>Stored procedures. In the deck,
+ not on his topic list. Skip.</td></tr>
+<tr class="skip"><td>L6 p32&ndash;33</td><td>Views. Learn the one-line
+ definition only.</td></tr>
+<tr><td><b>Lab 1, p1&ndash;3</b></td><td><b>Employees.</b> Tasks 1&ndash;10:
+ create, insert, select, filter, sort, update, delete, drop. The closest thing
+ to a section IV question he has given.</td></tr>
+<tr><td>Lab 2, p4&ndash;6</td><td>Student Enrollment, 13 steps. Adds
+ <code>IS NULL</code>.</td></tr>
+<tr><td><b>Video, Lesson 11/12</b></td><td><b>Intro to MySQL.</b> His SQL
+ Summary slide, ORDER BY, COUNT(*), LIMIT, data types, and a full live
+ walkthrough of Lab 1 in phpMyAdmin.</td></tr>
+</table>
+<div class="vid"><b>The two videos he sent.</b> The long one is him doing
+<b>all of Lab 1 live in phpMyAdmin</b>, phase by phase &mdash; if she watches one
+thing, this is it. The short one is the <b>Lesson 11/12 slides</b>: common
+database systems, the browser&rarr;Apache&rarr;MySQL diagram, DELETE, UPDATE,
+ORDER BY, COUNT(*), data types, indexes, and the SQL Summary slide. Both are
+database-only; neither covers PHP.</div></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>Create the database and the table &mdash; Lab 1, Tasks 1&ndash;2</h3><pre><code>CREATE DATABASE company_db;
+
+USE company_db;
+
+CREATE TABLE employees (
+  id          INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name   VARCHAR(100),
+  department  VARCHAR(50),
+  salary      INT(12)
+);</code></pre><h3>Insert his five employees &mdash; Lab 1, Task 3</h3><pre><code>INSERT INTO employees (full_name, department, salary) VALUES
+  ('John Smith',     'Sales',      55000),
+  ('Sarah Jones',    'Marketing',  72000),
+  ('Mike Brown',     'Sales',      48000),
+  ('Emily Davis',    'IT',         85000),
+  ('Jessica Wilson', 'Marketing',  68000);</code></pre><div class="note">The <code>id</code> column is <b>not</b> listed, because <code>AUTO_INCREMENT</code> fills it. Text in single quotes, numbers with none.</div><h3>Every question shape he asks &mdash; Lab 1 Tasks 4&ndash;7 and his SQL Summary slide</h3><pre><code>SELECT full_name, salary FROM employees;
+SELECT * FROM employees WHERE department = 'Sales';
+SELECT * FROM employees WHERE full_name LIKE 'J%';
+SELECT * FROM employees ORDER BY salary DESC LIMIT 2;
+SELECT COUNT(*) FROM employees;
+SELECT * FROM employees WHERE salary &gt; 60000 AND department = 'Marketing';</code></pre><p class="olabel">What it prints</p><pre class="out"><code>+----------+
+| COUNT(*) |
++----------+
+|        5 |
++----------+
++----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  2 | Sarah Jones    | Marketing  |  72000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre><h3>Change and remove &mdash; Lab 1, Tasks 8&ndash;9</h3><pre><code>UPDATE employees SET salary = 60000 WHERE id = 3;
+
+DELETE FROM employees WHERE id = 1;
+
+DROP TABLE employees;</code></pre><div class="note"><b>Never write the first two without the <code>WHERE</code>.</b> <code>UPDATE employees SET salary = 60000;</code> sets every salary in the table, with no error. <code>DELETE FROM employees;</code> empties it. He puts a CRITICAL WARNING box on this in both labs.</div><h3>Read the table from PHP &mdash; his five steps</h3><pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "company_db");
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$result = mysqli_query($conn, "SELECT full_name, salary FROM employees");
+
+if (mysqli_num_rows($result) &gt; 0) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo $row["full_name"] . " earns " . $row["salary"] . "&lt;br&gt;";
+    }
+} else {
+    echo "No records found.";
+}
+
+mysqli_close($conn);
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>John Smith earns 55000
+Sarah Jones earns 72000
+Mike Brown earns 48000
+Emily Davis earns 85000
+Jessica Wilson earns 68000</code></pre><h3>Insert from PHP, and find out what happened</h3><pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "company_db");
+
+mysqli_query($conn, "INSERT INTO employees (full_name, department, salary)
+                     VALUES ('Rana Haddad', 'IT', 61000)");
+echo "new id: " . mysqli_insert_id($conn) . "&lt;br&gt;";
+
+mysqli_query($conn, "UPDATE employees SET salary = 70000 WHERE department = 'IT'");
+echo "rows changed: " . mysqli_affected_rows($conn) . "&lt;br&gt;";
+
+mysqli_query($conn, "UPDATE employees SET salary = 1 WHERE department = 'Nowhere'");
+echo "rows changed: " . mysqli_affected_rows($conn) . "&lt;br&gt;";
+
+mysqli_close($conn);
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>new id: 6
+rows changed: 2
+rows changed: 0</code></pre><div class="note">The last one matched nothing and changed <b>0</b> rows &mdash; and that is <b>not an error</b>. A query can succeed and do nothing at all.</div><h3>Injection, and the fix &mdash; L6 p22, L7 p16</h3><pre><code>&lt;?php
+// BROKEN - the value is glued into the command
+$sql = "SELECT * FROM employees WHERE full_name = '" . $name . "'";
+
+// SAFE - prepare, bind, execute
+$stmt = mysqli_prepare($conn,
+    "SELECT * FROM employees WHERE full_name = ?");
+mysqli_stmt_bind_param($stmt, "s", $name);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>glued in  : 5 rows
+through ? : 0 rows</code></pre><div class="note">Someone typed <code>' OR '1'='1</code>. Glued in, it returns <b>every row in the table</b>. Through a <code>?</code> it returns none. &mdash; His slide prints <code>mysqli_stmt_bindm</code>; the real function is <code>mysqli_stmt_bind_param</code>.</div></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Which one is Read?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L6 p3</span></span></div><p class="ask">In CRUD, which SQL command does the <b>R</b>?</p><ol class="ch" type="a"><li><code>READ</code></li><li><code>GET</code></li><li><code>SELECT</code></li><li><code>FETCH</code></li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(c) SELECT.</b></p><h4 class="why">Why</h4><p>There is no <code>READ</code> command in SQL. The letter says Read, the command is <code>SELECT</code> &mdash; and that mismatch is exactly why it makes a good multiple choice.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>Which clause limits how many rows come back?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Lab 1 Task 7</span></span></div><p class="ask">You want only the top two rows of a sorted result. Which clause?</p><ol class="ch" type="a"><li><code>WHERE</code></li><li><code>ORDER BY</code></li><li><code>COUNT</code></li><li><code>LIMIT</code></li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(d) LIMIT.</b></p><h4 class="why">Why</h4><p><code>WHERE</code> filters on a condition, <code>ORDER BY</code> sorts, <code>COUNT</code> counts. <b><code>LIMIT</code> cuts the list short</b>, and it goes last: <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY &hellip; LIMIT</code>.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>An index makes values unique</span><span><span class="kind k-tf">TF</span> <span class="ref">L6 p14</span></span></div><p class="ask"><b>True or false:</b> adding an index to a column guarantees that no two rows share the same value in it.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> An index speeds up searching, sorting and filtering. <b>It is the primary key, not the index, that forces uniqueness.</b></p><h4 class="why">Why</h4><p>Remember section II wants <b>a brief reason for every false</b>, so the sentence in bold is the answer, not just the word False. This is straight off his page 14 and also his Activity 2.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>A query that finds nothing is an error</span><span><span class="kind k-tf">TF</span> <span class="ref">L7, his five steps</span></span></div><p class="ask"><b>True or false:</b> if <code>mysqli_query</code> runs a SELECT that matches no rows, the query has failed.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False.</b> The query succeeded; it simply found nothing. It still hands back a result set, just an empty one &mdash; which is why you check <code>mysqli_num_rows($result) &gt; 0</code> rather than <code>if ($result)</code>.</p><h4 class="why">Why</h4><p>This catches people because <code>if ($result)</code> <i>looks</i> like a sensible guard. An empty result set is still an object, and an object is truthy, so that branch runs and prints nothing. The same is true of <code>UPDATE</code>: matching zero rows is not an error, and <code>mysqli_affected_rows</code> simply returns 0.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>How many rows start with J?</span><span><span class="kind k-out">OUT</span> <span class="ref">Lab 1 Task 6</span></span></div><p class="ask">His five employees are John Smith, Sarah Jones, Mike Brown, Emily Davis and Jessica Wilson. What does this return?</p><pre><code>SELECT full_name FROM employees WHERE full_name LIKE 'J%';</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p><b>Two rows</b> &mdash; John Smith <b>and</b> Jessica Wilson:</p><pre class="out"><code>+----------------+
+| full_name      |
++----------------+
+| John Smith     |
+| Jessica Wilson |
++----------------+</code></pre><h4 class="why">Why</h4><p>The trap is in his own lab data. People see John and stop. <code>LIKE 'J%'</code> means <i>J then anything</i>, so it matches every J name.</p><p><code>'%n'</code> would mean ending in n, <code>'%a%'</code> containing an a anywhere. <b>Sarah Jones does not match</b> &mdash; her Jones is not at the start of the field.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>The UPDATE with no WHERE</span><span><span class="kind k-out">OUT</span> <span class="ref">Lab 1 Task 8</span></span></div><p class="ask">Someone means to give employee 3 a salary of 60000 and types this instead. What does the table look like afterwards?</p><pre><code>UPDATE employees SET salary = 60000;</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p><b>Every single row changed.</b> No error, no warning:</p><pre class="out"><code>+----+----------------+--------+
+| id | full_name      | salary |
++----+----------------+--------+
+|  1 | John Smith     |  60000 |
+|  2 | Sarah Jones    |  60000 |
+|  3 | Mike Brown     |  60000 |
+|  4 | Emily Davis    |  60000 |
+|  5 | Jessica Wilson |  60000 |
++----+----------------+--------+</code></pre><h4 class="why">Why</h4><p>With no <code>WHERE</code> there is no filter, so every row matches and every row is updated. The correct statement is <code>UPDATE employees SET salary = 60000 <b>WHERE id = 3</b>;</code></p><p>Two marks here, not one: <b>the WHERE</b>, and that you matched on <code>id</code> rather than on the name. Two people can share a name; only the primary key is guaranteed unique.</p></div></div><div class="q t-out" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>Does the deleted id come back?</span><span><span class="kind k-out">OUT</span> <span class="ref">Lab 1 Task 9</span></span></div><p class="ask">Delete employee 1, then insert a new employee. <b>What id does the new one get?</b></p><pre><code>DELETE FROM employees WHERE id = 1;
+
+INSERT INTO employees (full_name, department, salary)
+VALUES ('Rana Haddad', 'IT', 61000);</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p><b>6, not 1.</b> The gap where id 1 was never closes:</p><pre class="out"><code>+----+----------------+
+| id | full_name      |
++----+----------------+
+|  2 | Sarah Jones    |
+|  3 | Mike Brown     |
+|  4 | Emily Davis    |
+|  5 | Jessica Wilson |
+|  6 | Rana Haddad    |
++----+----------------+</code></pre><h4 class="why">Why</h4><p><code>AUTO_INCREMENT</code> is a counter that only goes up. It does not look for holes and it does not reset when you delete. Five rows were inserted, so the counter is at 5; the next one is 6, whatever has been deleted in between.</p><p>That is a good true/false: <i>'deleting a record frees its id for reuse'</i> &mdash; <b>false</b>, AUTO_INCREMENT never goes backwards.</p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>Build the table and fill it</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Lab 1 Tasks 1&amp;ndash;3</span></span></div><p class="ask">Write the SQL to create a database <code>company_db</code>, a table <code>employees</code> with an auto-numbering id, a name, a department and a salary, and then insert three employees of your own.</p><pre><code>CREATE DATABASE company_db;
+
+USE company_db;
+
+CREATE TABLE employees (
+  id          INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name   VARCHAR(100),
+  department  VARCHAR(50),
+  salary      INT(12)
+);
+
+INSERT INTO employees (full_name, department, salary) VALUES
+  ('Rana Haddad',  'IT',        61000),
+  ('Omar Darwish', 'Sales',     49000),
+  ('Maya Nassar',  'Marketing', 73000);</code></pre><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p>Three statements:</p><h4 class="why">Why</h4><p>The marks are in the <code>id</code> line: <b>AUTO_INCREMENT</b> so you never have to supply one, and <b>PRIMARY KEY</b> so it is actually a key. <code>VARCHAR</code> needs a length.</p><p>In the <code>INSERT</code>, <b>name the columns and leave id out</b>. Commas between the rows, semicolon at the end, text quoted and numbers not.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>Connect and list</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L7 p7&amp;ndash;12</span></span></div><p class="ask">Write the PHP that connects to <code>company_db</code>, reads every employee, and prints each name and salary on its own line. Deal with a failed connection and with an empty table.</p><pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "company_db");
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$result = mysqli_query($conn, "SELECT full_name, salary FROM employees");
+
+if (mysqli_num_rows($result) &gt; 0) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo $row["full_name"] . " earns " . $row["salary"] . "&lt;br&gt;";
+    }
+} else {
+    echo "No records found.";
+}
+
+mysqli_close($conn);
+?&gt;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>His five steps, in order:</p><h4 class="why">Why</h4><p>The four arguments are always <b>host, user, password, database</b>. On XAMPP the password is an empty string.</p><p><code>while ($row = mysqli_fetch_assoc($result))</code> is an assignment, not a comparison &mdash; it hands you one row at a time and stops when there are none left. <code>$row["full_name"]</code> uses the <b>column name</b> as the key, which is what <i>assoc</i> means.</p><p>Guard with <code>num_rows</code>, not <code>if ($result)</code>. And remember you can only walk a result set once.</p></div></div><div class="q t-prob" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>Make the search box safe</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L6 p22, L7 p16</span></span></div><p class="ask">A search box looks up an employee by name and glues the value straight into the SQL. Show what an attacker types to get every row, then rewrite it so they cannot.</p><pre><code>$stmt = mysqli_prepare($conn,
+    "SELECT * FROM employees WHERE full_name = ?");
+mysqli_stmt_bind_param($stmt, "s", $name);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p><b>The attack:</b> typing <code>' OR '1'='1</code> closes his quote early and leaves a condition that is true for every row, so the filter stops filtering and all five come back.</p><p><b>The fix</b> &mdash; prepare, bind, execute:</p><pre class="out"><code>glued in  : 5 rows came back
+through ? : 0 rows came back</code></pre><h4 class="why">Why</h4><p><b>Three steps and their order: prepare, bind, execute.</b></p><p>The letter in <code>bind_param</code> says what type each <code>?</code> is &mdash; <code>s</code> string, <code>i</code> integer, <code>d</code> decimal, <code>b</code> blob. One letter per question mark, same order.</p><p>If he asks <i>why</i> it works, the sentence is: <b>the value is sent separately from the command, so it can never become part of the SQL</b>. If he asks for a second defence, his slides give <code>mysqli_real_escape_string()</code>.</p></div></div></section>
+
+<footer><p><a href="chapters.html">all chapters</a> &middot; <a href="ch-arrays.html">Arrays and strings &rarr;</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>

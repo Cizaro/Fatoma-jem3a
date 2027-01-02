@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control statements and loops &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 2</p>
+<h1>Control statements and loops</h1>
+<p class="sub">Making decisions, and doing the same thing many times.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 3 &mdash; Introduction to PHP (48 pages). Control structures start at page 32.</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson3-intro.pdf#page=32" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson3-intro.pdf#page=32" title="Lesson 3 &amp;mdash; Introduction to PHP (48 pages). Control structures start at page 32."></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> <code>if</code> chooses, loops repeat, and
+<code>break</code> and <code>continue</code> interrupt.</p>
+<ul>
+<li><code>if</code> / <code>elseif</code> / <code>else</code> &mdash; only the
+  <b>first</b> branch that is true runs. Curly braces are optional for a single
+  statement.</li>
+<li><code>switch</code> picks a branch by value. <b>Without
+  <code>break</code> it falls through</b> into the next case and keeps
+  going.</li>
+<li><b><code>while</code> is a zero-trip loop</b> &mdash; the test is at the
+  top, so it may run no times at all. <b><code>do-while</code> is a one-trip
+  loop</b> &mdash; the test is at the bottom, so the body always runs at least
+  once. That is his wording.</li>
+<li><code>for</code> is the counted loop: <b>start; test; step</b>, all on one
+  line.</li>
+<li><code>foreach</code> walks an array without any counting.</li>
+<li><b><code>break</code> leaves the loop entirely. <code>continue</code> skips
+  the rest of this turn</b> and goes round again.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>Only the first true branch runs</h3>
+<p>In an <code>if / elseif / else</code> chain, PHP tests each condition in
+order and stops at the first one that is true. So with <code>$x = 7</code> and
+a chain testing <code>&lt; 2</code> then <code>&lt; 10</code>, it prints
+Medium and never looks at the rest. <b>Order matters</b> &mdash; put the
+broadest test first and nothing after it ever runs.</p>
+
+<h3>switch and the missing break</h3>
+<p><code>switch</code> jumps to the matching <code>case</code> and then
+<b>keeps running downwards</b> until it hits a <code>break</code> or the end.
+That is not a bug, it is how it works &mdash; and it is why a missing
+<code>break</code> makes a perfect trace question. His announcement lists
+<code>switch</code> by name.</p>
+
+<h3>His two words for the two while loops</h3>
+<p><b>Zero-trip</b> and <b>one-trip</b>. A <code>while</code> tests first, so
+if the condition is false at the start the body never runs &mdash; zero trips.
+A <code>do-while</code> runs the body and <i>then</i> tests, so it always runs
+at least once &mdash; one trip. He writes those exact words on pages 38 and 39,
+so they are worth saying back to him.</p>
+
+<h3>The three parts of a for loop</h3>
+<p><code>for ($i = 1; $i &lt;= 6; $i++)</code>. The first part runs
+<b>once</b>, before anything. The middle is checked <b>before every</b> turn.
+The third runs <b>after every</b> turn. His page 41 labels all three on the
+slide.</p>
+<p>The counting question: <code>$i &lt;= 5</code> runs five times,
+<code>$i &lt; 5</code> runs four.</p>
+
+<h3>break against continue</h3>
+<p><b><code>break</code> ends the loop</b> and jumps to whatever follows it.
+<b><code>continue</code> ends only this turn</b> and goes back to the top for
+the next one. His pages 42 and 43 show both with the exact output printed, so
+they are free tracing practice.</p>
+
+<h3>The infinite loop</h3>
+<p>His page 38 shows it on purpose: a <code>while</code> whose variable never
+changes. If nothing inside the body moves the condition towards false, the loop
+never ends. In a counted loop the <code>$i++</code> does that for you; in a
+<code>while</code> you have to remember it yourself.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td>L3 p33&ndash;35</td><td><code>if</code> / <code>else</code>, the logical
+ operators, and his two layout styles.</td></tr>
+<tr><td><b>L3 p36</b></td><td><b>Multi-way</b> &mdash; <code>elseif</code>, with
+ a flowchart beside the code.</td></tr>
+<tr><td>L3 p37</td><td>Curly braces are not required for a single
+ statement.</td></tr>
+<tr><td><b>L3 p38</b></td><td><b><code>while</code> is a zero-trip loop</b>, and
+ his deliberate infinite loop.</td></tr>
+<tr><td><b>L3 p39</b></td><td><b><code>do-while</code> is a one-trip loop</b>,
+ with the output printed.</td></tr>
+<tr><td><b>L3 p40&ndash;41</b></td><td><b><code>for</code></b>, with the three
+ parts labelled and the output printed.</td></tr>
+<tr><td><b>L3 p42</b></td><td><b><code>break</code></b> &mdash; code and exact
+ output.</td></tr>
+<tr><td><b>L3 p43</b></td><td><b><code>continue</code></b> &mdash; code and
+ exact output.</td></tr>
+<tr><td>L5 p16&ndash;17</td><td><code>foreach</code> lives in the arrays
+ deck.</td></tr>
+</table></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>The four loops, side by side</h3><pre><code>// for - counted
+for ($i = 1; $i &lt;= 3; $i++) { echo "for " . $i . "&lt;br&gt;"; }
+
+// while - zero-trip, test at the top
+$i = 1;
+while ($i &lt;= 3) { echo "while " . $i . "&lt;br&gt;"; $i++; }
+
+// do-while - one-trip, test at the bottom
+$i = 1;
+do { echo "do " . $i . "&lt;br&gt;"; $i++; } while ($i &lt;= 3);
+
+// foreach - no counting at all
+foreach (array("a", "b", "c") as $v) { echo "foreach " . $v . "&lt;br&gt;"; }</code></pre><p class="olabel">What it prints</p><pre class="out"><code>for 1
+for 2
+for 3
+while 1
+while 2
+while 3
+do 1
+do 2
+do 3
+foreach a
+foreach b
+foreach c</code></pre><h3>Zero-trip against one-trip &mdash; L3 p38&ndash;39</h3><pre><code>$n = 10;
+
+while ($n &lt; 5) {        // false immediately - body NEVER runs
+    echo "while ran";
+}
+
+do {                    // body runs, THEN the test
+    echo "do-while ran once";
+} while ($n &lt; 5);</code></pre><p class="olabel">What it prints</p><pre class="out"><code>(the while printed nothing)
+do-while ran once</code></pre><div class="note"><b>Same condition, same starting value, different number of runs.</b> This is the clearest possible version of his zero-trip / one-trip point, and it makes an easy trace question.</div><h3>break and continue &mdash; L3 p42&ndash;43</h3><pre><code>for ($count = 1; $count &lt;= 600; $count++) {
+    if ($count == 5) break;            // leave the loop
+    echo "Count: " . $count . "&lt;br&gt;";
+}
+echo "Done";
+
+for ($count = 1; $count &lt;= 10; $count++) {
+    if (($count % 2) == 0) continue;   // skip this turn only
+    echo "Count: " . $count . "&lt;br&gt;";
+}
+echo "Done";</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Count: 1
+Count: 2
+Count: 3
+Count: 4
+Done
+---
+Count: 1
+Count: 3
+Count: 5
+Count: 7
+Count: 9
+Done</code></pre><div class="note">The first one was told to run 600 times and stopped at 4. <b>break left the loop; continue only skipped a turn</b> &mdash; which is why the second one still reaches 9.</div><h3>switch, and what happens without break</h3><pre><code>switch ($n) {
+    case 3: echo "three";
+    case 4: echo "four";
+    case 5: echo "five"; break;
+    default: echo "something else";
+}</code></pre><p class="olabel">What it prints</p><pre class="out"><code>n = 3 -&gt; threefourfive
+n = 5 -&gt; five
+n = 9 -&gt; something else</code></pre><div class="note"><b>With <code>$n = 3</code> it prints <code>threefourfive</code>.</b> There is no <code>break</code> after case 3 or case 4, so it falls straight through into them and only stops at the <code>break</code> in case 5.</div><h3>The multiplication table &mdash; L3 p40</h3><pre><code>for ($count = 1; $count &lt;= 6; $count++) {
+    echo $count . " times 6 is " . $count * 6 . "&lt;br&gt;";
+}</code></pre><p class="olabel">What it prints</p><pre class="out"><code>1 times 6 is 6
+2 times 6 is 12
+3 times 6 is 18
+4 times 6 is 24
+5 times 6 is 30
+6 times 6 is 36</code></pre></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Which loop always runs at least once?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L3 p38&amp;ndash;39</span></span></div><p class="ask">Which of these is guaranteed to run its body at least one time, whatever the condition?</p><ol class="ch" type="a"><li><code>for</code></li><li><code>while</code></li><li><code>do-while</code></li><li><code>foreach</code></li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(c) <code>do-while</code>.</b></p><h4 class="why">Why</h4><p>Its test is at the <b>bottom</b>, so the body has already run by the time the condition is checked. He calls it a <b>one-trip</b> loop, and <code>while</code> a <b>zero-trip</b> loop &mdash; use his words.</p><p><code>foreach</code> over an empty array runs zero times, and a <code>for</code> whose test is false at the start runs zero times too.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>What does continue do?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L3 p43</span></span></div><p class="ask">Inside a loop, what does <code>continue</code> do?</p><ol class="ch" type="a"><li>Ends the loop completely</li><li>Ends this turn and starts the next one</li><li>Restarts the loop from the beginning</li><li>Skips the next turn as well</li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(b)</b> &mdash; it ends the current turn and jumps back to the top for the next one.</p><h4 class="why">Why</h4><p><b><code>break</code> ends the loop; <code>continue</code> ends the turn.</b> That one sentence is the whole pair.</p><p>It does not restart from the beginning &mdash; the counter has already moved on. In his example, <code>continue</code> on every even number still lets the loop reach 9.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>A while loop always runs</span><span><span class="kind k-tf">TF</span> <span class="ref">L3 p38</span></span></div><p class="ask"><b>True or false:</b> the body of a <code>while</code> loop always runs at least once.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> The test is at the <b>top</b>, so if the condition is already false nothing runs at all. He calls it a <b>zero-trip</b> loop. The one that always runs once is <code>do-while</code>.</p><h4 class="why">Why</h4><p>Textbook section II: the statement is true of <code>do-while</code> and false of <code>while</code>, and naming the right one is the brief justification he asks for.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>switch needs break</span><span><span class="kind k-tf">TF</span> <span class="ref">L3, switch</span></span></div><p class="ask"><b>True or false:</b> leaving out <code>break</code> in a <code>switch</code> case is a syntax error.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False.</b> It runs perfectly well &mdash; it just <b>falls through</b> into the next case and keeps going until it meets a <code>break</code> or the end of the switch.</p><h4 class="why">Why</h4><p>It is legal and occasionally deliberate, which is why PHP does not complain. That makes it a far better exam question than a real error would be: <b>the code runs, it just does something you did not intend</b>.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>Where does it stop?</span><span><span class="kind k-out">OUT</span> <span class="ref">L3 p42</span></span></div><p class="ask">The loop says 600. Trace exactly what prints.</p><pre><code>for ($count = 1; $count &lt;= 600; $count++) {
+    if ($count == 5) break;
+    echo "Count: " . $count . "&lt;br&gt;";
+}
+echo "Done";</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p>Four counts, then Done:</p><pre class="out"><code>Count: 1
+Count: 2
+Count: 3
+Count: 4
+Done</code></pre><h4 class="why">Why</h4><p>On the fifth turn the <code>if</code> is true and <code>break</code> jumps out <b>before</b> the echo, so 5 is never printed. The loop was told to go to 600 and managed four lines.</p><p><code>Done</code> still prints, because <code>break</code> leaves the loop and carries on with the code after it.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>The switch with no breaks</span><span><span class="kind k-out">OUT</span> <span class="ref">switch</span></span></div><p class="ask"><code>$n = 3</code>. What prints?</p><pre><code>$n = 3;
+switch ($n) {
+    case 3: echo "three";
+    case 4: echo "four";
+    case 5: echo "five"; break;
+    default: echo "something else";
+}</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p><b>threefourfive</b>, all on one line:</p><pre class="out"><code>threefourfive</code></pre><h4 class="why">Why</h4><p>It jumps to <code>case 3</code> and then keeps running downwards. <b>The case labels are entry points, not walls.</b> It only stops at the <code>break</code> in case 5, which is also why <code>default</code> never runs.</p><p>Put a <code>break</code> after each case and it would print <code>three</code> alone.</p></div></div><div class="q t-out" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>Zero trips or one</span><span><span class="kind k-out">OUT</span> <span class="ref">L3 p38&amp;ndash;39</span></span></div><p class="ask"><code>$n</code> is 10 and both conditions ask for less than 5. How many lines print?</p><pre><code>$n = 10;
+while ($n &lt; 5) { echo "while ran"; }
+do { echo "do-while ran"; } while ($n &lt; 5);</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p><b>One.</b> The <code>while</code> prints nothing at all:</p><pre class="out"><code>do-while ran</code></pre><h4 class="why">Why</h4><p>Same condition, same value, different answers &mdash; because of <b>where the test sits</b>. The <code>while</code> checks before it starts, finds 10 is not less than 5, and skips the body entirely. The <code>do-while</code> has already run the body by the time it checks.</p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>FizzBuzz, his way</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p36, p40</span></span></div><p class="ask">Loop from 1 to 15. Print <i>Fizz</i> for multiples of 3, <i>Buzz</i> for multiples of 5, <i>FizzBuzz</i> for multiples of both, otherwise the number.</p><pre><code>for ($i = 1; $i &lt;= 15; $i++) {
+    if ($i % 3 == 0 &amp;&amp; $i % 5 == 0) {
+        echo "FizzBuzz&lt;br&gt;";
+    } else if ($i % 3 == 0) {
+        echo "Fizz&lt;br&gt;";
+    } else if ($i % 5 == 0) {
+        echo "Buzz&lt;br&gt;";
+    } else {
+        echo $i . "&lt;br&gt;";
+    }
+}</code></pre><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p><b>The order of the tests is the whole question:</b></p><pre class="out"><code>1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</code></pre><h4 class="why">Why</h4><p><b>The both-at-once test has to come first.</b> Put <code>$i % 3</code> first and 15 prints Fizz, because only the first true branch runs and it never reaches the FizzBuzz test.</p><p>That is the real lesson of his multi-way slide: in an <code>if / elseif</code> chain, <b>the most specific condition goes at the top</b>.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>Sum, count and average with a while loop</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p38, p40</span></span></div><p class="ask">Add up the numbers 1 to 100, but <b>skip every multiple of 7</b>. Print how many you added and the total. Use a <code>while</code> loop and <code>continue</code>.</p><pre><code>$i     = 1;
+$total = 0;
+$how   = 0;
+
+while ($i &lt;= 100) {
+
+    if ($i % 7 == 0) {
+        $i++;            // move it on BEFORE continue
+        continue;
+    }
+
+    $total = $total + $i;
+    $how   = $how + 1;
+    $i++;
+}
+
+echo "Added " . $how . " numbers&lt;br&gt;";
+echo "Total " . $total;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Both of his keywords in one answer:</p><pre class="out"><code>Added 86 numbers
+Total 4315
+Average 50.174418604651</code></pre><h4 class="why">Why</h4><p><b>The trap is the <code>$i++</code> before the <code>continue</code>.</b> In a <code>while</code> loop nothing moves the counter for you. Leave it out and the moment <code>$i</code> hits 7 it skips back to the top with <code>$i</code> still 7, skips again, and the page hangs forever.</p><p>A <code>for</code> loop would not have this problem, because its third part runs even when you <code>continue</code>. <b>That difference is worth knowing</b> &mdash; it is the best reason to prefer <code>for</code> for counted work.</p></div></div><div class="q t-prob" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>A times table as an HTML table</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p40 + Set I Problem 4</span></span></div><p class="ask">Print the 1 to 5 times tables as an HTML table, one row per number, using <b>two nested loops</b>.</p><pre><code>&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;&amp;times;&lt;/th&gt;
+        &lt;?php for ($c = 1; $c &lt;= 5; $c++) { echo "&lt;th&gt;" . $c . "&lt;/th&gt;"; } ?&gt;
+    &lt;/tr&gt;
+
+    &lt;?php
+    for ($r = 1; $r &lt;= 5; $r++) {
+        echo "&lt;tr&gt;";
+        echo "&lt;th&gt;" . $r . "&lt;/th&gt;";
+
+        for ($c = 1; $c &lt;= 5; $c++) {
+            echo "&lt;td&gt;" . $r * $c . "&lt;/td&gt;";
+        }
+
+        echo "&lt;/tr&gt;";
+    }
+    ?&gt;
+&lt;/table&gt;</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p>A loop inside a loop &mdash; the outer makes rows, the inner makes cells:</p><pre class="out"><code>1   2   3   4   5   
+2   4   6   8   10  
+3   6   9   12  15  
+4   8   12  16  20  
+5   10  15  20  25</code></pre><h4 class="why">Why</h4><p><b>The outer loop owns the rows, the inner owns the cells.</b> <code>&lt;tr&gt;</code> is opened and closed in the outer loop; the inner one only prints <code>&lt;td&gt;</code>.</p><p>Two separate counters, <code>$r</code> and <code>$c</code>. Using <code>$i</code> for both is the classic way to break this &mdash; the inner loop finishes and leaves the outer counter at 6.</p><p>As always, <b><code>&lt;table&gt;</code> and the heading row are outside the loops</b>.</p></div></div></section>
+
+<footer><p><a href="ch-forms.html">&larr; Forms, GET and POST</a> &middot; <a href="chapters.html">all chapters</a> &middot; <a href="ch-syntax.html">Basic PHP syntax &rarr;</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>

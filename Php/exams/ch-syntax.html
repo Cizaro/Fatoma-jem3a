@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic PHP syntax &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 1</p>
+<h1>Basic PHP syntax</h1>
+<p class="sub">Tags, echo, variables, quotes, and the comparison operators.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 3 &mdash; Introduction to PHP (48 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson3-intro.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson3-intro.pdf" title="Lesson 3 &amp;mdash; Introduction to PHP (48 pages)"></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> PHP lives between <code>&lt;?php</code> and
+<code>?&gt;</code>, every variable starts with <code>$</code>, every statement
+ends with <code>;</code>, and text is joined with <code>.</code></p>
+<ul>
+<li><code>&lt;?php &hellip; ?&gt;</code> wraps the code. Everything outside it
+  is plain HTML.</li>
+<li><code>echo</code> and <code>print</code> both output. Comments are
+  <code>//</code>, <code>#</code> and <code>/* &hellip; */</code>.</li>
+<li><b>Variables start with <code>$</code></b>, then a letter or underscore.
+  <b>Case matters</b> &mdash; <code>$Name</code> and <code>$name</code> are
+  different.</li>
+<li><b>Join text with <code>.</code>, not <code>+</code>.</b> On PHP 8,
+  <code>+</code> on text is a fatal error.</li>
+<li><b>Double quotes expand variables; single quotes do not.</b>
+  <code>"Hi $name"</code> shows the value; <code>'Hi $name'</code> prints the
+  dollar sign.</li>
+<li><code>==</code> compares the value; <code>===</code> compares the value
+  <b>and</b> the type.</li>
+<li>PHP is dynamically typed &mdash; a variable changes type when you assign a
+  different kind of value to it.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>The two characters that break the whole page</h3>
+<p>A <b>missing semicolon</b> is a parse error, and a parse error means the
+<b>entire page</b> is blank &mdash; not just that line. Same for a missing
+<code>$</code>. That is why both are in his pro-tips, and why a section III
+answer can legitimately be "nothing, it is a parse error".</p>
+<p>His page 9 shows it precisely: <code>$y = x + 5;</code> with no dollar on
+<code>x</code> is one thing, and <code>y = $x + 5;</code> with no dollar on
+<code>y</code> is a <b>parse error</b>.</p>
+
+<h3>Quotes</h3>
+<p>Double quotes look inside the string for variables and replace them with
+their values, and they understand escapes like <code>\n</code>. Single quotes
+hand back exactly what you typed. His pages 12 and 13 sit side by side on
+purpose &mdash; the same lines in both kinds of quote, with the output
+written on.</p>
+
+<h3>Joining, not adding</h3>
+<p><code>.</code> glues text together. <code>+</code> is arithmetic. They are
+not interchangeable, and getting it wrong is how most beginner pages die.</p>
+<p><b>Watch the brackets:</b> <code>echo "Sum = " . $a + $b;</code> joins
+first and then tries to add a number to a string, which on PHP 8 is fatal. You
+need <code>echo "Sum = " . ($a + $b);</code></p>
+
+<h3>== against ===</h3>
+<p><code>==</code> asks whether the values match <i>after</i> PHP has tried to
+make them comparable. <code>===</code> asks whether they match <b>and</b> are
+the same type. So <code>"5" == 5</code> is true but <code>"5" === 5</code> is
+false.</p>
+<p>His announcement lists <code>== vs ===</code> by name, so expect it.</p>
+
+<h3>Type juggling, and where his slide is out of date</h3>
+<p>PHP converts types on the fly when it needs to. <code>"5" + 2</code> is 7,
+because the string looks like a number. But <b><code>"sam" + 25</code> is a
+fatal TypeError on PHP 8</b>, where his Lesson 3 slide says it gives 25. That
+was true on old PHP and is not any more.</p>
+<p>The same change makes <code>"abc" == 0</code> <b>false</b> on PHP 8, where
+it used to be true. <b>He marks from his slide</b>, so learn his answer for the
+exam and know the real one for the lab.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td>L3 p3&ndash;4</td><td>PHP inside HTML, and PHP from the command
+ line.</td></tr>
+<tr><td>L3 p7&ndash;8</td><td>Keywords. <b>Variable naming rules</b>, with his
+ examples of bad ones.</td></tr>
+<tr><td><b>L3 p9&ndash;10</b></td><td><b>"Variable name weirdness"</b> &mdash;
+ the missing <code>$</code>. One gives 5, one is a parse error. Classic section
+ III.</td></tr>
+<tr><td><b>L3 p11&ndash;13</b></td><td><b>Single quotes against double
+ quotes</b>, side by side with the outputs written on.</td></tr>
+<tr><td>L3 p14</td><td>The three comment styles.</td></tr>
+<tr><td>L3 p15</td><td><code>echo</code> against <code>print</code>.</td></tr>
+<tr><td>L3 p26&ndash;31</td><td>Type juggling and FALSE variables. <b>See the
+ warning below &mdash; two of these slides give pre-PHP-8 answers.</b></td></tr>
+</table>
+<div class="note"><b>Two of his slides disagree with the machine.</b> Lesson 3
+pages 26&ndash;27 show <code>"sam" + 25</code> giving 25; on PHP 8 it is a
+fatal error. And <code>"abc" == 0</code> was true on old PHP, false now.
+<b>He marks from his slide.</b></div></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>The skeleton</h3><pre><code>&lt;h1&gt;My page&lt;/h1&gt;
+
+&lt;?php
+    $name = "Fatima";
+    echo "Hello " . $name;      // joined with a dot
+    print "&lt;br&gt;Still here";
+?&gt;
+
+&lt;p&gt;Back to plain HTML.&lt;/p&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Hello Fatima
+Still here</code></pre><h3>Double quotes against single &mdash; L3 p12&ndash;13</h3><pre><code>$expand = 12;
+
+echo "Variables do $expand";          // double
+echo 'Variables do not $expand';      // single
+echo "A newline: \n after this";      // double understands \n
+echo 'No newline: \n here';           // single does not</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Variables do 12
+Variables do not $expand
+A newline:
+after this
+No newline: \n here</code></pre><div class="note"><b>Double quotes look inside for variables and escapes. Single quotes hand back exactly what you typed.</b></div><h3>The missing dollar sign &mdash; L3 p9</h3><pre><code>$x = 2;
+$y = x + 5;     // no $ on x
+print $y;       // his slide says this prints 5
+
+$x = 2;
+y = $x + 5;     // no $ on y
+print $x;       // PARSE ERROR - the whole page is blank</code></pre><div class="note"><b>His slide's first answer was right on old PHP and is not any more.</b> A bare <code>x</code> used to be read as the string <code>"x"</code>, which counted as 0, so the sum gave 5. <b>On PHP 8 it is a fatal error: Undefined constant "x".</b> I ran it to check. The second one is a parse error on every version. &mdash; <b>He marks from his slide</b>, so say 5 if he asks; know it dies on the lab machine.<br><br>Either way his real point stands: <b>leave off a dollar sign and the page breaks, not just the line</b>.</div><h3>== against ===</h3><pre><code>var_dump("5" == 5);     var_dump("5" === 5);
+var_dump(0 == "");      var_dump("abc" == 0);
+var_dump(1 == true);    var_dump(1 === true);</code></pre><p class="olabel">What it prints</p><pre class="out"><code>bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)</code></pre><div class="note"><b><code>"abc" == 0</code> is false on PHP 8</b> &mdash; it used to be true, and older material (his included) may still say so.</div><h3>Joining, and the brackets that matter</h3><pre><code>$a = 100;
+$b = 15;
+
+echo "Sum = " . ($a + $b);    // correct
+// echo "Sum = " . $a + $b;   // FATAL on PHP 8
+
+echo "A" . FALSE . "B";       // false prints as nothing
+echo "X" . TRUE . "Y";        // true prints as 1
+echo "N" . NULL . "M";        // null prints as nothing</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Sum = 115
+AB
+X1Y
+NM</code></pre><div class="note"><b>FALSE and NULL print as nothing at all; TRUE prints as 1.</b> That is a ready-made trace question &mdash; his Lesson 3 has a whole slide called "Beware FALSE variables: they are detectable but not visible".</div><h3>Arithmetic and the increment trap</h3><pre><code>echo 45 / 6;        echo 45 % 6;
+echo (int)7.9;      echo 2 ** 3;
+
+$x = 12;
+$y = 15 + $x++;     // uses 12, THEN makes $x 13
+echo "x is " . $x . " and y is " . $y;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>7.5
+3
+7
+8
+x is 13 and y is 27</code></pre><div class="note"><code>$x++</code> is <b>use it, then add one</b>. So <code>$y</code> is 15 + 12 = 27, and <code>$x</code> ends up 13. Written <code>++$x</code> it would add first, giving 28.</div></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Which joins two pieces of text?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L3 p11</span></span></div><p class="ask">Which operator joins two strings in PHP?</p><ol class="ch" type="a"><li><code>+</code></li><li><code>&amp;</code></li><li><code>.</code></li><li><code>&amp;&amp;</code></li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(c) the full stop, <code>.</code></b></p><h4 class="why">Why</h4><p><code>+</code> is arithmetic, and on PHP 8 using it on text is a <b>fatal TypeError</b>. <code>&amp;&amp;</code> is logical AND.</p><p>His own slide says it: <i>Concatenation is the "." not "+"</i>.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>What is the difference between == and ===?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">his announcement</span></span></div><p class="ask">How do <code>==</code> and <code>===</code> differ?</p><ol class="ch" type="a"><li><code>==</code> is for numbers, <code>===</code> is for strings</li><li><code>==</code> compares values; <code>===</code> compares value and type</li><li><code>===</code> is assignment; <code>==</code> is comparison</li><li>They are the same; <code>===</code> is just clearer</li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(b)</b> &mdash; <code>==</code> compares the values after PHP tries to make them comparable; <code>===</code> compares value <b>and</b> type.</p><h4 class="why">Why</h4><p><code>"5" == 5</code> is <b>true</b> &mdash; the string is converted to a number first. <code>"5" === 5</code> is <b>false</b>, because one is a string and one is an integer.</p><p>Neither is assignment &mdash; that is a single <code>=</code>, and writing <code>=</code> where you meant <code>==</code> is its own classic bug.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>Single quotes show variable values</span><span><span class="kind k-tf">TF</span> <span class="ref">L3 p12&amp;ndash;13</span></span></div><p class="ask"><b>True or false:</b> <code>echo 'Hello $name';</code> prints the value stored in <code>$name</code>.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> Single quotes print the text exactly as typed, so it shows <code>Hello $name</code>. <b>Only double quotes expand variables.</b></p><h4 class="why">Why</h4><p>His two slides sit side by side so you can compare them. Single quotes also ignore escapes: <code>'\n'</code> prints a backslash and an n rather than starting a new line.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>A missing semicolon breaks one line</span><span><span class="kind k-tf">TF</span> <span class="ref">his pro-tip</span></span></div><p class="ask"><b>True or false:</b> if you forget a semicolon, only that one statement fails and the rest of the page still works.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False.</b> It is a <b>parse error</b>, and PHP refuses to run the file at all. <b>The whole page is blank</b>, including the HTML around the code.</p><h4 class="why">Why</h4><p>This is the difference between a parse error and a runtime error. A parse error happens before anything executes, so nothing executes.</p><p>It is also why <i>nothing prints</i> is a valid section III answer &mdash; and it is one of his three pro-tips.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>The invisible values</span><span><span class="kind k-out">OUT</span> <span class="ref">L3 p31</span></span></div><p class="ask">Trace all three. <b>Two of them print less than you expect.</b></p><pre><code>echo "A" . FALSE . "B";
+echo "X" . TRUE . "Y";
+echo "N" . NULL . "M";</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p>FALSE and NULL vanish; TRUE becomes 1:</p><pre class="out"><code>AB
+X1Y
+NM</code></pre><h4 class="why">Why</h4><p>Turned into text, <code>FALSE</code> and <code>NULL</code> both become the <b>empty string</b>, so they disappear completely. <code>TRUE</code> becomes <code>"1"</code>.</p><p>His slide calls this <i>Beware FALSE variables &mdash; they are detectable but not visible</i>, which is exactly what makes it a good trace question: the output looks like the variable was never there.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>The increment</span><span><span class="kind k-out">OUT</span> <span class="ref">L3, operators</span></span></div><p class="ask">Trace it. <b>Both numbers are the question.</b></p><pre><code>$x = 12;
+$y = 15 + $x++;
+echo "x is " . $x . " and y is " . $y;</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p>x is 13 and y is 27:</p><pre class="out"><code>x is 13 and y is 27</code></pre><h4 class="why">Why</h4><p><code>$x++</code> is the <b>post</b>-increment: it hands over the current value <b>first</b>, then adds one. So the sum uses 12, giving <code>$y = 27</code>, and afterwards <code>$x</code> is 13.</p><p>Written <code>++$x</code> it would add first and the sum would use 13, giving 28. <b>The position of the <code>++</code> is the entire question.</b></p></div></div><div class="q t-out" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>Division, remainder and casting</span><span><span class="kind k-out">OUT</span> <span class="ref">L3, operators</span></span></div><p class="ask">Trace all four.</p><pre><code>echo 45 / 6;
+echo 45 % 6;
+echo (int)7.9;
+echo 2 ** 3;</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p>Four different answers from nearly the same numbers:</p><pre class="out"><code>7.5
+3
+7
+8</code></pre><h4 class="why">Why</h4><p><code>/</code> gives the real answer including the decimal part. <code>%</code> gives the <b>remainder only</b>, which is why <code>$n % 2 == 0</code> is the even test.</p><p><b><code>(int)</code> truncates, it does not round</b> &mdash; 7.9 becomes 7, not 8. That is the one people get wrong, and it is the same cast that makes the digit-by-digit loops in Lesson 4 Problem 7 work.</p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>Fix the broken page</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p9 + his pro-tips</span></span></div><p class="ask">This page prints nothing at all. Find every fault and write the corrected version.</p><pre><code>&lt;?php
+$name = "Fatima";
+$mark = 17;
+
+echo "Student: " . $name . "&lt;br&gt;";
+echo "Mark: " . ($mark + 3) . "&lt;br&gt;";
+
+if ($mark &gt;= 16) {
+    echo "Grade A";
+}
+?&gt;</code></pre><div class="note">The broken original:<pre><code>&lt;?php
+name = "Fatima"
+$mark = 17;
+echo "Student: " + $name;
+echo "Mark: " . $mark + 3;
+if ($mark = 16) { echo "Grade A"; }
+?&gt;</code></pre></div><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p><b>Four faults.</b> The corrected page:</p><pre class="out"><code>Student: Fatima
+Mark: 20
+Grade A</code></pre><h4 class="why">Why</h4><p><b>1. <code>name = "Fatima"</code></b> &mdash; no <code>$</code>, and no semicolon. Either one alone is a parse error, which is why the page is completely blank.</p><p><b>2. <code>"Student: " + $name</code></b> &mdash; <code>+</code> on text is fatal on PHP 8. It must be <code>.</code></p><p><b>3. <code>. $mark + 3</code></b> &mdash; joining happens before adding, so it builds the text then tries to add 3 to it. Needs brackets: <code>. ($mark + 3)</code></p><p><b>4. <code>if ($mark = 16)</code></b> &mdash; a single <code>=</code> <b>assigns</b>. It would quietly overwrite the mark with 16 and then treat 16 as true. Needs <code>==</code> or, here, <code>&gt;=</code>.</p><p>Three of the four are straight off his pro-tip list: semicolons, dollar signs, and the comparison operators.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>A grade calculator</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p36</span></span></div><p class="ask">Three marks out of 20. Print the total, the average to two decimal places, and a grade: A for 16 or more, B for 12 or more, C for 10 or more, otherwise F.</p><pre><code>$m1 = 18;
+$m2 = 14;
+$m3 = 11;
+
+$total   = $m1 + $m2 + $m3;
+$average = $total / 3;
+
+echo "Total: " . $total . "&lt;br&gt;";
+echo "Average: " . round($average, 2) . "&lt;br&gt;";
+
+if ($average &gt;= 16) {
+    echo "Grade A";
+} else if ($average &gt;= 12) {
+    echo "Grade B";
+} else if ($average &gt;= 10) {
+    echo "Grade C";
+} else {
+    echo "Grade F";
+}</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Average first, then the ladder:</p><pre class="out"><code>Total: 43  Average: 14.33  Grade B
+Total: 54  Average: 18  Grade A
+Total: 15  Average: 5  Grade F</code></pre><h4 class="why">Why</h4><p><b>The ladder has to run downwards, highest first.</b> Put <code>&gt;= 10</code> at the top and an average of 18 would print Grade C, because only the first true branch runs.</p><p>Each <code>else if</code> already knows the ones above it were false, so you never have to write <code>&gt;= 12 &amp;&amp; &lt; 16</code>. That is the whole advantage of the chain.</p><p><code>round($average, 2)</code> is from his Lesson 4 maths page.</p></div></div><div class="q t-prob" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>Swap two variables and report the types</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L3 p8, p26</span></span></div><p class="ask">Given <code>$a = "10"</code> and <code>$b = 20</code>: swap them without losing either value, then show for each one whether it equals 10 with <code>==</code> and with <code>===</code>.</p><pre><code>$a = "10";
+$b = 20;
+
+$temp = $a;       // park $a somewhere
+$a    = $b;       // now safe to overwrite
+$b    = $temp;
+
+echo "a = " . $a . ", b = " . $b . "&lt;br&gt;";
+
+var_dump($b == 10);     // true  - value matches
+var_dump($b === 10);    // false - "10" is a string, 10 is an integer</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p>A third variable does the swap:</p><pre class="out"><code>a = 20, b = 10
+b == 10  : bool(true)
+b === 10 : bool(false)
+type of b: string</code></pre><h4 class="why">Why</h4><p><b>The third variable is the whole trick.</b> Write <code>$a = $b; $b = $a;</code> and both end up as 20 &mdash; the original <code>$a</code> was destroyed by the first line.</p><p>The comparison half is his <code>==</code> versus <code>===</code> point made concrete: <code>$b</code> holds the <b>string</b> <code>"10"</code>, so it equals 10 by value but not by type.</p><p>PHP being dynamically typed is what allows this at all &mdash; a variable takes whatever you put in it, and <code>gettype()</code> will tell you what that turned out to be.</p></div></div></section>
+
+<footer><p><a href="ch-loops.html">&larr; Control statements and loops</a> &middot; <a href="chapters.html">all chapters</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>

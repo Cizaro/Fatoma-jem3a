@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock exam F &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:0 0 20px;display:flex;gap:12px;align-items:center;
+flex-wrap:wrap}
+.clock{font:700 19px ui-monospace,Consolas,monospace;color:var(--am);
+font-variant-numeric:tabular-nums}
+.bar button{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:6px 13px;cursor:pointer;font-size:14px;
+font-weight:600;font-family:inherit}
+.bar button:hover{border-color:var(--ac);color:var(--ac)}
+.bar .sc{margin-left:auto;color:var(--d);font-size:14px}
+h2.sec{font-size:18px;margin:30px 0 12px;padding:9px 14px;
+background:var(--pan);border:1px solid var(--b);border-left:3px solid var(--ac);
+border-radius:8px}
+h2.sec small{display:block;color:var(--d);font-weight:400;font-size:13px;
+margin-top:2px}
+.rules{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:13px 16px;margin:0 0 6px;font-size:15px}
+.rules ul{margin:7px 0 0 18px;padding:0}
+.rules li{margin:4px 0}
+</style></head>
+<body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">MOCK FINAL &middot; PAPER F</p>
+<h1>MIT320 &mdash; Mock exam F</h1>
+<p class="sub">26 questions in his four sections &middot; 90 minutes
+&middot; all six topics, weighted as his paper is</p>
+
+<div class="bar">
+<span class="clock" id="clk">90:00</span>
+<button id="tb" onclick="toggle()">Start the 90 minutes</button>
+<button onclick="reset()">Reset</button>
+<button class="rv" id="allb" onclick="all()">Show all answers</button>
+<span class="sc" id="sc"></span>
+</div>
+
+<div class="rules"><b>How to sit this.</b>
+<ul>
+<li>Start the clock, answer everything <b>on paper</b>, and do not open a
+  single answer until the time is up or you have finished.</li>
+<li>Section II: a bare <i>False</i> earns nothing. <b>Write the one-line
+  reason.</b></li>
+<li>Section III: copy the output exactly, including the line breaks.</li>
+<li>Then open the answers one at a time and mark yourself honestly.</li>
+</ul></div>
+
+<h2 class="sec">Section I &mdash; Multiple choice <small>One mark each. Circle one letter.</small></h2><div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Which of these ends every PHP statement?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Topic 1</span></span></div><ol class="ch" type="a"><li>A full stop</li><li>A semicolon</li><li>A closing brace</li><li>A dollar sign</li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(b) the semicolon.</b></p><h4 class="why">Why</h4><p>Leave it out and it is a <b>parse error</b>, which blanks the whole page &mdash; not just that line. One of his three pro-tips.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>Which joins two strings together?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L3 p11</span></span></div><ol class="ch" type="a"><li><code>+</code></li><li><code>&amp;</code></li><li><code>.</code></li><li><code>++</code></li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(c) <code>.</code></b></p><h4 class="why">Why</h4><p>On PHP 8, using <code>+</code> on text is a fatal TypeError. His slide says it plainly: <i>concatenation is the "." not "+"</i>.</p></div></div><div class="q t-mcq" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>Which loop is guaranteed to run at least once?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L3 p38&amp;ndash;39</span></span></div><ol class="ch" type="a"><li><code>for</code></li><li><code>while</code></li><li><code>do-while</code></li><li><code>foreach</code></li></ol><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>(c) <code>do-while</code></b> &mdash; his <b>one-trip</b> loop.</p><h4 class="why">Why</h4><p>Its test is at the bottom, so the body has already run. <code>while</code> tests at the top, which is why he calls it a <b>zero-trip</b> loop.</p></div></div><div class="q t-mcq" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>Which function splits a string into an array?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L5 p26, L4 p7</span></span></div><ol class="ch" type="a"><li><code>implode()</code></li><li><code>explode()</code></li><li><code>substr()</code></li><li><code>array_push()</code></li></ol><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>(b) <code>explode()</code>.</b></p><h4 class="why">Why</h4><p><code>implode()</code> does the reverse &mdash; array back into a string. <code>substr()</code> cuts a piece out of a string and gives you a string, not an array.</p></div></div><div class="q t-mcq" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>Which sort throws the keys away?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L5 p22</span></span></div><ol class="ch" type="a"><li><code>sort()</code></li><li><code>asort()</code></li><li><code>ksort()</code></li><li><code>arsort()</code></li></ol><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p><b>(a) <code>sort()</code>.</b></p><h4 class="why">Why</h4><p>His slide says <i>sorts the array values (loses key)</i>. The <b>a</b> in the others means <b>keep the association</b>; <b>k</b> means by key.</p></div></div><div class="q t-mcq" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>Which superglobal holds values sent in the request body?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">his pro-tip</span></span></div><ol class="ch" type="a"><li><code>$_GET</code></li><li><code>$_POST</code></li><li><code>$_FORM</code></li><li><code>$_REQUESTBODY</code></li></ol><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p><b>(b) <code>$_POST</code>.</b></p><h4 class="why">Why</h4><p><code>$_GET</code> reads values off the <b>URL</b>, where they are visible. There is no <code>$_FORM</code>. This is the first of his three pro-tips.</p></div></div><div class="q t-mcq" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>Which SQL clause limits how many rows come back?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Lab 1 Task 7</span></span></div><ol class="ch" type="a"><li><code>WHERE</code></li><li><code>ORDER BY</code></li><li><code>COUNT</code></li><li><code>LIMIT</code></li></ol><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p><b>(d) <code>LIMIT</code>.</b></p><h4 class="why">Why</h4><p><code>WHERE</code> filters by condition, <code>ORDER BY</code> sorts, <code>COUNT</code> counts. The full order is <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY &hellip; LIMIT</code>.</p></div></div><div class="q t-mcq" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>Which function hands you one database row as an associative array?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L7, his five steps</span></span></div><ol class="ch" type="a"><li><code>mysqli_connect()</code></li><li><code>mysqli_query()</code></li><li><code>mysqli_fetch_assoc()</code></li><li><code>mysqli_num_rows()</code></li></ol><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p><b>(c) <code>mysqli_fetch_assoc()</code>.</b></p><h4 class="why">Why</h4><p><code>mysqli_query</code> gives you the whole result set; <code>fetch_assoc</code> pulls one row out of it at a time, keyed by <b>column name</b>, which is what <i>assoc</i> means. It returns nothing once the rows run out, which is how the <code>while</code> knows to stop.</p></div></div><h2 class="sec">Section II &mdash; True or false <small>One mark each. <b>Every false answer needs a one-line reason</b>, as he says in the announcement.</small></h2><div class="q t-tf" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>An index on a column guarantees its values are unique.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">L6 p14</span></span></div><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p><b>False.</b> An index speeds up searching and sorting. <b>It is the primary key that forces uniqueness</b>, not the index.</p></div></div><div class="q t-tf" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span><code>echo 'Total: $n';</code> prints the value stored in <code>$n</code>.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">L3 p12&amp;ndash;13</span></span></div><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p><b>False.</b> Single quotes print the text exactly as written, so it shows <code>Total: $n</code>. <b>Only double quotes expand variables.</b></p></div></div><div class="q t-tf" id="q11"><div class="qh"><span class="ttl"><span class="num">11.</span>A function can never change a variable created outside it.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">L4 p13&amp;ndash;15</span></span></div><button class="rv" id="b11" onclick="rv(11)">Show answer</button><div class="ans" id="a11"><h4>Answer</h4><p><b>False.</b> It can, two ways: take the parameter <b>by reference</b> with <code>&amp;</code>, or declare <code>global $name;</code> inside.</p></div></div><div class="q t-tf" id="q12"><div class="qh"><span class="ttl"><span class="num">12.</span>Running a SELECT that matches no rows is an error.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">L7</span></span></div><button class="rv" id="b12" onclick="rv(12)">Show answer</button><div class="ans" id="a12"><h4>Answer</h4><p><b>False.</b> The query succeeded and simply found nothing. It still returns a result set &mdash; an empty one &mdash; which is why you test <code>mysqli_num_rows($r) &gt; 0</code> and not <code>if ($r)</code>.</p></div></div><div class="q t-tf" id="q13"><div class="qh"><span class="ttl"><span class="num">13.</span><code>count($a)</code> gives the index of the last item in an indexed array.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">L5 p12</span></span></div><button class="rv" id="b13" onclick="rv(13)">Show answer</button><div class="ans" id="a13"><h4>Answer</h4><p><b>False.</b> It gives <b>how many</b> items there are. The last index is <code>count($a) - 1</code>, because indexes start at 0.</p></div></div><div class="q t-tf" id="q14"><div class="qh"><span class="ttl"><span class="num">14.</span>Leaving out <code>break</code> in a <code>switch</code> case is a syntax error.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">Topic 2</span></span></div><button class="rv" id="b14" onclick="rv(14)">Show answer</button><div class="ans" id="a14"><h4>Answer</h4><p><b>False.</b> It runs fine &mdash; it just <b>falls through</b> into the next case and keeps going until it hits a <code>break</code> or the end.</p></div></div><div class="q t-tf" id="q15"><div class="qh"><span class="ttl"><span class="num">15.</span><code>DELETE FROM employees;</code> removes one row.</span><span><span class="kind k-tf">TRUE / FALSE</span> <span class="ref">Lab 1, his CRITICAL WARNING</span></span></div><button class="rv" id="b15" onclick="rv(15)">Show answer</button><div class="ans" id="a15"><h4>Answer</h4><p><b>False.</b> With no <code>WHERE</code> there is no filter, so it <b>empties the entire table</b>, with no error and no warning.</p></div></div><h2 class="sec">Section III &mdash; Trace the output <small>Write the output exactly, line breaks included.</small></h2><div class="q t-out" id="q16"><div class="qh"><span class="ttl"><span class="num">16.</span>What does this print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">L4 p6</span></span></div><pre><code>$t = "Hello World";
+echo strlen($t) . "\n";
+echo strpos($t, "World") . "\n";
+echo substr($t, 0, 5) . "\n";</code></pre><button class="rv" id="b16" onclick="rv(16)">Show answer</button><div class="ans" id="a16"><h4>Answer</h4><p>Three lines:</p><pre class="out"><code>11
+6
+Hello</code></pre><h4 class="why">Why</h4><p><code>strlen</code> counts the <b>space</b> too, so 11. <code>strpos</code> counts from <b>0</b>, so World starting at the seventh character is 6. <code>substr(start, how many)</code>.</p></div></div><div class="q t-out" id="q17"><div class="qh"><span class="ttl"><span class="num">17.</span>What does this print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">L5 p12</span></span></div><pre><code>$a = array("Mon", "Tue", "Wed");
+array_push($a, "Thu");
+array_shift($a);
+unset($a[1]);
+print_r($a);
+echo count($a);</code></pre><button class="rv" id="b17" onclick="rv(17)">Show answer</button><div class="ans" id="a17"><h4>Answer</h4><p>Two lines, and the keys at the end are the question:</p><pre class="out"><code>Array
+(
+    [0] =&gt; Tue
+    [2] =&gt; Thu
+)
+count = 2</code></pre><h4 class="why">Why</h4><p>push adds Thu on the end. <b><code>array_shift</code> removes Mon <i>and renumbers</i></b>, so Tue, Wed, Thu become 0, 1, 2. <b><code>unset</code> removes Wed without renumbering</b>, leaving keys 0 and 2 &mdash; a hole.</p></div></div><div class="q t-out" id="q18"><div class="qh"><span class="ttl"><span class="num">18.</span>What does this print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">L4 p13</span></span></div><pre><code>function double($alias) { $alias = $alias * 2; return $alias; }
+function triple(&amp;$realthing) { $realthing = $realthing * 3; }
+
+$val = 10;
+echo double($val) . "\n";
+echo $val . "\n";
+triple($val);
+echo $val . "\n";</code></pre><button class="rv" id="b18" onclick="rv(18)">Show answer</button><div class="ans" id="a18"><h4>Answer</h4><p>Four lines:</p><pre class="out"><code>20
+10
+30</code></pre><h4 class="why">Why</h4><p><code>double</code> got a <b>copy</b>, so it returns 20 and leaves <code>$val</code> at 10. <code>triple</code> got the <b>variable itself</b> because of the <code>&amp;</code>, so it returns nothing and yet <code>$val</code> becomes 30.</p></div></div><div class="q t-out" id="q19"><div class="qh"><span class="ttl"><span class="num">19.</span>What does this print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">Topic 2</span></span></div><pre><code>$n = 3;
+switch ($n) {
+    case 3: echo "three";
+    case 4: echo "four";
+    case 5: echo "five"; break;
+    default: echo "other";
+}</code></pre><button class="rv" id="b19" onclick="rv(19)">Show answer</button><div class="ans" id="a19"><h4>Answer</h4><p>One line:</p><pre class="out"><code>threefourfive</code></pre><h4 class="why">Why</h4><p>It enters at <code>case 3</code> and <b>keeps running downwards</b>, because there is no <code>break</code> until case 5. The case labels are entry points, not walls &mdash; which is also why <code>default</code> never runs.</p></div></div><div class="q t-out" id="q20"><div class="qh"><span class="ttl"><span class="num">20.</span>What does this print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">L5 p16 + L3 p43</span></span></div><pre><code>$cart = array("pen" =&gt; 3, "book" =&gt; 12, "bag" =&gt; 25);
+$total = 0;
+foreach ($cart as $name =&gt; $price) {
+    if ($price &lt; 10) { continue; }
+    echo $name . " = " . $price . "\n";
+    $total = $total + $price;
+}
+echo "Total " . $total . "\n";</code></pre><button class="rv" id="b20" onclick="rv(20)">Show answer</button><div class="ans" id="a20"><h4>Answer</h4><p>Three lines:</p><pre class="out"><code>book = 12
+bag = 25
+Total 37</code></pre><h4 class="why">Why</h4><p><b>pen is skipped entirely</b> &mdash; <code>continue</code> ends that turn before the echo and before the total, so 3 is never added. The total is 12 + 25.</p></div></div><div class="q t-out" id="q21"><div class="qh"><span class="ttl"><span class="num">21.</span>The user clicks Search with the box left blank. Which letters print?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">Topic 5</span></span></div><pre><code>if (isset($_POST['go'])) {
+    echo "A";
+    if (empty($_POST['city']))    { echo "B"; }
+    if (isset($_POST['city']))    { echo "C"; }
+    if (isset($_POST['country'])) { echo "D"; }
+    echo "E";
+}</code></pre><button class="rv" id="b21" onclick="rv(21)">Show answer</button><div class="ans" id="a21"><h4>Answer</h4><p><b>ABCE</b>:</p><pre class="out"><code>ABCE</code></pre><h4 class="why">Why</h4><p>The blank box <b>did arrive</b>, so <code>isset</code> is true (C); it arrived with nothing in it, so <code>empty</code> is also true (B). <b>Both fire.</b> There is no country field anywhere, so D does not.</p></div></div><div class="q t-out" id="q22"><div class="qh"><span class="ttl"><span class="num">22.</span>His five employees are John Smith, Sarah Jones, Mike Brown, Emily Davis and Jessica Wilson. What does this return?</span><span><span class="kind k-out">OUTPUT</span> <span class="ref">Lab 1 Task 6</span></span></div><pre><code>SELECT full_name FROM employees WHERE full_name LIKE 'J%';</code></pre><button class="rv" id="b22" onclick="rv(22)">Show answer</button><div class="ans" id="a22"><h4>Answer</h4><p><b>Two rows</b>, not one:</p><pre class="out"><code>+----------------+
+| full_name      |
++----------------+
+| John Smith     |
+| Jessica Wilson |
++----------------+</code></pre><h4 class="why">Why</h4><p><code>LIKE 'J%'</code> means <i>J followed by anything</i>, so it matches <b>every</b> name starting with J. Sarah Jones does not match &mdash; her J is not at the start of the field.</p></div></div><h2 class="sec">Section IV &mdash; Write the code <small>Complete, working PHP. Marks for structure as well as the answer.</small></h2><div class="q t-prob" id="q23"><div class="qh"><span class="ttl"><span class="num">23.</span>Write a function <code>getMaximum($a, $b, $c)</code> that returns the largest of three numbers. <b>You may not use <code>max()</code>.</b> Show it working.</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L4 Problem 4 + Set I Problem 2</span></span></div><pre><code>function getMaximum($a, $b, $c) {
+    $largest = $a;
+    if ($b &gt; $largest) { $largest = $b; }
+    if ($c &gt; $largest) { $largest = $c; }
+    return $largest;
+}
+
+echo "The Maximum = " . getMaximum(4, 19, 7);</code></pre><button class="rv" id="b23" onclick="rv(23)">Show answer</button><div class="ans" id="a23"><h4>Answer</h4><p>The comparison walk:</p><pre class="out"><code>The Maximum = 19</code></pre><h4 class="why">Why</h4><p><b>Assume the first is the winner, then compare the rest against it one at a time.</b> Flip <code>&gt;</code> to <code>&lt;</code> for the minimum.</p><p><code>max()</code> is on his own Lesson 4 page 9, which is exactly why he bans it &mdash; the marks are for the loop, not the number.</p></div></div><div class="q t-prob" id="q24"><div class="qh"><span class="ttl"><span class="num">24.</span>Write a form with two number boxes and an ADD button. When it is submitted, print <i>The result = </i> followed by the sum. Validate that both boxes were filled.</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Set I Problem I</span></span></div><pre><code>&lt;form method="POST"&gt;
+    Number 1: &lt;input type="text" name="num1"&gt;&lt;br&gt;
+    Number 2: &lt;input type="text" name="num2"&gt;&lt;br&gt;
+    &lt;input type="submit" name="bt" value="ADD"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+
+    if (empty($num1) || empty($num2)) {
+        echo "&lt;p&gt;Please fill both boxes.&lt;/p&gt;";
+    } else {
+        echo "&lt;p&gt;The result = " . ($num1 + $num2) . "&lt;/p&gt;";
+    }
+}
+?&gt;</code></pre><button class="rv" id="b24" onclick="rv(24)">Show answer</button><div class="ans" id="a24"><h4>Answer</h4><p>Form and handler in one file:</p><pre class="out"><code>The result = 115</code></pre><h4 class="why">Why</h4><p>Marks: <b><code>isset</code> on the button</b> (not on a text box &mdash; a blank box still arrives); the validation; and <b>brackets round <code>($num1 + $num2)</code></b>, without which PHP joins first and then fails.</p><p><i>The result = 115</i> is his own stated output, so copy that wording.</p></div></div><div class="q t-prob" id="q25"><div class="qh"><span class="ttl"><span class="num">25.</span>Write the SQL to create a <code>students</code> table with an auto-numbering id, a first name, a last name and an enrolment year; insert two students; then select everyone enrolled after 2024, newest first.</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Lab 2</span></span></div><pre><code>CREATE TABLE students (
+  student_id  INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  first_name  VARCHAR(50),
+  last_name   VARCHAR(50),
+  enroll_year INT(4)
+);
+
+INSERT INTO students (first_name, last_name, enroll_year) VALUES
+  ('Rana',  'Haddad',  2025),
+  ('Omar',  'Darwish', 2023);
+
+SELECT * FROM students
+WHERE enroll_year &gt; 2024
+ORDER BY enroll_year DESC;</code></pre><button class="rv" id="b25" onclick="rv(25)">Show answer</button><div class="ans" id="a25"><h4>Answer</h4><p>Three statements:</p><h4 class="why">Why</h4><p>The id line carries three marks on its own: <b>AUTO_INCREMENT</b> and <b>PRIMARY KEY</b>, plus <code>VARCHAR</code> having a length.</p><p>Leave <code>student_id</code> out of the <code>INSERT</code>. Text quoted, numbers not. And the clause order never changes: <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY</code>.</p></div></div><div class="q t-prob" id="q26"><div class="qh"><span class="ttl"><span class="num">26.</span>Write the PHP that connects to <code>company_db</code>, prints every employee's name and salary, and says <i>No records found.</i> if the table is empty.</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L7, his five steps</span></span></div><pre><code>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "company_db");
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+$result = mysqli_query($conn, "SELECT full_name, salary FROM employees");
+
+if (mysqli_num_rows($result) &gt; 0) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo $row["full_name"] . " earns " . $row["salary"] . "&lt;br&gt;";
+    }
+} else {
+    echo "No records found.";
+}
+
+mysqli_close($conn);
+?&gt;</code></pre><button class="rv" id="b26" onclick="rv(26)">Show answer</button><div class="ans" id="a26"><h4>Answer</h4><p>His five steps:</p><pre class="out"><code>John Smith earns 55000
+Sarah Jones earns 72000
+Mike Brown earns 48000
+Emily Davis earns 85000
+Jessica Wilson earns 68000</code></pre><h4 class="why">Why</h4><p>Four arguments: <b>host, user, password, database</b>. On XAMPP the password is an empty string.</p><p><b>Guard with <code>mysqli_num_rows</code>, not <code>if ($result)</code></b> &mdash; an empty result set is still an object, so <code>if ($result)</code> would be true and the <i>No records found.</i> branch would never run.</p></div></div>
+
+<footer>
+<p><a href="chapters.html">&larr; all chapters</a> &middot;
+<a href="sheet.html">the one sheet</a></p>
+<p>Every question is built from his own lessons, labs and problem sheets, and
+every output was produced by running the code. These are not his questions and
+he has published no solutions.</p>
+</footer>
+</div><script>
+var LEFT=90*60, T=null;
+function fmt(s){var m=Math.floor(s/60);s=s%60;
+return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function tick(){ if(LEFT<=0){clearInterval(T);T=null;
+document.getElementById('clk').textContent='00:00 - time';return;}
+LEFT--; document.getElementById('clk').textContent=fmt(LEFT);}
+function toggle(){var b=document.getElementById('tb');
+if(T){clearInterval(T);T=null;b.textContent='Resume';}
+else{T=setInterval(tick,1000);b.textContent='Pause';}}
+function reset(){if(T){clearInterval(T);T=null;}LEFT=90*60;
+document.getElementById('clk').textContent=fmt(LEFT);
+document.getElementById('tb').textContent='Start the 90 minutes';}
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';
+count();}
+function all(){var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all':'Show all answers';
+count();}
+function count(){var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length;
+document.getElementById('sc').textContent=on+' of '+tot+' answers open';}
+window.addEventListener('DOMContentLoaded',function(){
+document.getElementById('clk').textContent=fmt(LEFT);count();});
+</script></body></html>

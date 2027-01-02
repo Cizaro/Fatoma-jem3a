@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML forms and server-side processing &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 5</p>
+<h1>HTML forms and server-side processing</h1>
+<p class="sub">Getting what the user typed out of the page and into PHP.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>PHP Problems Set I &mdash; the main source for this topic</span><span class="hint"></span></summary><div class="nopdf"><b>He never made a deck for forms.</b> It is a topic on his exam announcement with no lecture file behind it, so his problem sheets and his login lab are the material. <b>Problem I is the whole topic</b> &mdash; the same calculator written hardcoded, then with <code>$_GET</code>, then with <code>$_POST</code>.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/problems-set1.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/problems-set1.pdf" title="PHP Problems Set I &amp;mdash; the main source for this topic"></iframe></div></details><details class="pdf"><summary><span>Lesson 4 problems &mdash; every one is a form with fields and buttons</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-problems.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson4-problems.pdf" title="Lesson 4 problems &amp;mdash; every one is a form with fields and buttons"></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> every <code>name=</code> in the form becomes a key in
+<code>$_POST</code> or <code>$_GET</code>.</p>
+<ul>
+<li><code>&lt;form method="POST"&gt;</code> wraps the fields.
+  <b><code>action</code></b> says which file handles it; leave it out and the
+  form posts back to itself.</li>
+<li><b><code>name="num1"</code> becomes <code>$_POST['num1']</code>.</b> That
+  attribute is the only link between the two halves. No <code>name</code>, no
+  data.</li>
+<li><b>The submit button needs a name too</b>, or
+  <code>isset($_POST['bt'])</code> has nothing to test. Several buttons share
+  one <code>name</code> with different <code>value</code>s.</li>
+<li><code>isset()</code> asks <i>did it arrive at all</i>. <code>empty()</code>
+  asks <i>did it arrive with nothing useful in it</i> &mdash; and
+  <code>empty("0")</code> is <b>true</b>.</li>
+<li><b>GET</b> puts the values in the URL, where everyone can see them and you
+  can bookmark them. <b>POST</b> sends them in the request body, hidden from
+  the address bar. Anything private, or anything that changes data, uses
+  POST.</li>
+<li>His form elements: <code>&lt;form&gt;</code>,
+  <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>,
+  <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>,
+  <code>&lt;select&gt;</code> and the submit button.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>The two halves and the one thing joining them</h3>
+<p>A form is HTML; the handling is PHP. They never see each other directly.
+The browser collects every field that has a <code>name</code>, sends them, and
+PHP puts them in an array. So <code>name="email"</code> on the left becomes
+<code>$_POST['email']</code> on the right, and that is the whole
+mechanism.</p>
+<p>The consequence: <b>a field with no <code>name</code> is simply not
+sent</b>. Not empty &mdash; absent.</p>
+
+<h3>GET versus POST, which he asks about by name</h3>
+<p><b>GET</b> sticks the values on the end of the URL:
+<code>page.php?num1=100&amp;num2=10</code>. Visible, bookmarkable, limited in
+length. Good for a search you might want to share.</p>
+<p><b>POST</b> sends them in the body of the request. Not in the address bar,
+no length limit in practice. Use it for passwords, for anything private, and
+for anything that changes data.</p>
+<p>It is the first of his three pro-tips, so expect it as a multiple choice or
+a true/false.</p>
+
+<h3>Why every answer starts with isset</h3>
+<p>The first time the page loads, nobody has submitted anything, so
+<code>$_POST</code> is empty. Reach into it anyway and PHP warns about an
+undefined key. <code>if (isset($_POST['bt']))</code> means <i>only do the
+working-out if the form was actually sent</i>.</p>
+<p>Test the <b>button</b>, not a text field &mdash; a text field can be left
+blank and still arrive, but the button is only there when submitted.</p>
+
+<h3>isset against empty</h3>
+<p><code>isset()</code> is about existence; <code>empty()</code> is about
+emptiness. A blank text box <b>is</b> set (it arrived) but <b>is</b> empty (it
+has nothing in it). So <code>isset</code> guards the whole block, and
+<code>empty</code> checks the individual fields.</p>
+<p>The catch he can build on: <b><code>empty("0")</code> is true</b>. The
+string zero is a perfectly good answer to "how many?", but <code>empty</code>
+calls it empty.</p>
+
+<h3>One button or four</h3>
+<p>His calculator has ADD, SUB, MULT and DIV. All four carry
+<code>name="bt"</code> and differ only in <code>value</code>. So one
+<code>isset($_POST['bt'])</code> covers the lot, and then
+<code>$_POST['bt']</code> tells you which one was pressed.</p>
+
+<h3>Forms that take no input at all</h3>
+<p>Half his form problems have no fields: Set I Problems 4 and 5 just run a
+loop on page load and build an HTML table. The rule there is that the
+<code>&lt;table&gt;</code> and the heading row are written <b>once, outside</b>
+the loop, and only the <code>&lt;tr&gt;</code> goes inside.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td><b>Set I p1</b></td><td><b>Problem I, three ways.</b> Hardcoded, then
+ <code>$_GET</code> through the URL, then <code>$_POST</code> through a form
+ with four buttons. <b>Reading all three side by side is the topic.</b> His
+ stated output: <i>The result = 115</i>.</td></tr>
+<tr><td>Set I p2</td><td>Problem 2 &mdash; five prices by POST, with the ban on
+ <code>min()</code> and <code>max()</code>. Problem 3 &mdash; one number by
+ POST, odd or even.</td></tr>
+<tr><td>Set I p2&ndash;3</td><td>Problems 4 and 5 &mdash; <b>no input</b>. A
+ loop that builds an HTML table on page load.</td></tr>
+<tr><td>L4 Problems p2&ndash;4</td><td>Problems 1 to 3 &mdash; each one is
+ fields plus a button, which is the shape of all his form questions.</td></tr>
+<tr><td><b>L4 Problems p5</b></td><td>Problem 4 &mdash; <b>two files and an
+ <code>include</code></b>, stated as a requirement.</td></tr>
+<tr><td>L4 deck p15</td><td>His note that <code>$_GET</code> is the exception to
+ variable scope &mdash; it is visible inside a function without
+ <code>global</code>.</td></tr>
+<tr><td>Lesson 7 p18&ndash;22</td><td><b>Lab 01, the login page.</b> A real form
+ posting to real PHP that reads a real table &mdash; the whole topic in one
+ example.</td></tr>
+</table></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>The shape every form answer takes &mdash; Set I Problem I</h3><pre><code>&lt;form method="POST"&gt;
+    Number 1: &lt;input type="text" name="num1"&gt;&lt;br&gt;
+    Number 2: &lt;input type="text" name="num2"&gt;&lt;br&gt;
+    &lt;input type="submit" name="bt" value="ADD"&gt;
+    &lt;input type="submit" name="bt" value="SUB"&gt;
+    &lt;input type="submit" name="bt" value="MULT"&gt;
+    &lt;input type="submit" name="bt" value="DIV"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $bt   = $_POST['bt'];
+
+    if (empty($num1) || empty($num2)) {
+        echo "&lt;p&gt;Please fill both boxes.&lt;/p&gt;";
+    } else if ($bt == "ADD") {
+        echo "&lt;p&gt;The result = " . ($num1 + $num2) . "&lt;/p&gt;";
+    } else if ($bt == "SUB") {
+        echo "&lt;p&gt;The result = " . ($num1 - $num2) . "&lt;/p&gt;";
+    } else if ($bt == "MULT") {
+        echo "&lt;p&gt;The result = " . ($num1 * $num2) . "&lt;/p&gt;";
+    } else if ($bt == "DIV") {
+        if ($num2 == 0) {
+            echo "&lt;p&gt;Cannot divide by zero&lt;/p&gt;";
+        } else {
+            echo "&lt;p&gt;The result = " . ($num1 / $num2) . "&lt;/p&gt;";
+        }
+    }
+}
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Calculator
+
+    Number 1:
+
+    Number 2:
+
+The result = 115</code></pre><div class="note">Really submitted with 100, 15 and ADD. <b><i>The result = 115</i> is his own stated output</b>, so that wording is free marks &mdash; copy it.</div><h3>The same thing with GET &mdash; Set I Problem I, approach 2</h3><pre><code>&lt;?php
+// visited as   page.php?num1=100&amp;num2=10
+if (isset($_GET['num1']) &amp;&amp; isset($_GET['num2'])) {
+    $num1 = $_GET['num1'];
+    $num2 = $_GET['num2'];
+    echo "&lt;p&gt;Sum = " . ($num1 + $num2) . "&lt;/p&gt;";
+} else {
+    echo "&lt;p&gt;Add ?num1=100&amp;num2=10 to the address.&lt;/p&gt;";
+}
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Sum = 110</code></pre><div class="note">Identical code to the POST version except for the word <code>$_GET</code>. The difference is <b>where the values travelled</b>: here they are sitting in the address bar for anyone to read.</div><h3>All his form elements in one form</h3><pre><code>&lt;form action="handle.php" method="POST"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Student details&lt;/legend&gt;
+
+    &lt;label for="fname"&gt;First name&lt;/label&gt;
+    &lt;input type="text" id="fname" name="fname"&gt;
+
+    &lt;label for="year"&gt;Enrolment year&lt;/label&gt;
+    &lt;select id="year" name="year"&gt;
+      &lt;option value="2025"&gt;2025&lt;/option&gt;
+      &lt;option value="2026"&gt;2026&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;input type="submit" name="bt" value="Save"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre><div class="note"><code>&lt;fieldset&gt;</code> groups the fields, <code>&lt;legend&gt;</code> titles the group, and <code>&lt;label for="x"&gt;</code> points at an input whose <code>id</code> is <code>x</code>. <b>But it is <code>name</code>, not <code>id</code>, that PHP receives</b> &mdash; <code>$_POST['year']</code>.</div><h3>isset against empty</h3><pre><code>$_POST['a'] = "hello";
+$_POST['b'] = "";
+$_POST['c'] = "0";
+// 'd' was never sent at all</code></pre><p class="olabel">What it prints</p><pre class="out"><code>'a'  isset: yes   empty: no
+'b'  isset: yes   empty: yes
+'c'  isset: yes   empty: yes
+'d'  isset: no   empty: yes</code></pre><div class="note"><b>Look at <code>'c'</code>.</b> The string <code>"0"</code> is set, and <code>empty()</code> still calls it empty. If 0 is a valid answer to your question, <code>empty()</code> is the wrong test.</div><h3>A form with no input at all &mdash; Set I Problem 4</h3><pre><code>&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;th&gt;N&lt;/th&gt;&lt;th&gt;Square&lt;/th&gt;&lt;th&gt;Cube&lt;/th&gt;&lt;/tr&gt;
+    &lt;?php
+    for ($n = 0; $n &lt;= 5; $n++) {
+        echo "&lt;tr&gt;";
+        echo "&lt;td&gt;" . $n . "&lt;/td&gt;";
+        echo "&lt;td&gt;" . $n * $n . "&lt;/td&gt;";
+        echo "&lt;td&gt;" . $n * $n * $n . "&lt;/td&gt;";
+        echo "&lt;/tr&gt;";
+    }
+    ?&gt;
+&lt;/table&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Data Science Dashboard
+
+    N	Square	Cube
+
+    0	0	0
+1	1	1
+2	4	8
+3	9	27
+4	16	64
+5	25	125</code></pre><div class="note"><b>The table tag and the heading row are outside the loop.</b> Only the <code>&lt;tr&gt;</code> goes inside. Printing the headings six times is the mistake this question catches. And <code>$n &lt;= 5</code>, not <code>&lt; 5</code> &mdash; he asked for 0 to 5, which is six rows.</div></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Where do GET values travel?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">his pro-tip</span></span></div><p class="ask">What is the difference between GET and POST?</p><ol class="ch" type="a"><li>GET is for text, POST is for numbers</li><li>GET puts the values in the URL; POST sends them in the request body</li><li>GET is faster; POST is more accurate</li><li>GET is for forms; POST is for links</li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(b)</b> &mdash; GET puts the values in the URL where they are visible; POST sends them in the request body, where they are not.</p><h4 class="why">Why</h4><p>It is the first of his three pro-tips, written in his own announcement, so it is almost certainly on the paper.</p><p>The practical consequence: <b>never send a password by GET</b>, because it ends up in the address bar, in the history, and in the server log.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>Which attribute connects the field to PHP?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Set I p1</span></span></div><p class="ask">You write <code>&lt;input type="text" id="email" name="user_mail"&gt;</code>. What reads the value in PHP?</p><ol class="ch" type="a"><li><code>$_POST['email']</code></li><li><code>$_POST['text']</code></li><li><code>$_POST['user_mail']</code></li><li><code>$_POST[0]</code></li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(c) <code>$_POST['user_mail']</code>.</b></p><h4 class="why">Why</h4><p><b>It is <code>name</code> that is sent, not <code>id</code>.</b> <code>id</code> is for the <code>&lt;label for=""&gt;</code> and for CSS; the browser never sends it.</p><p>This question is built so the two attributes disagree on purpose &mdash; which is exactly how he would write it.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>A field with no name still arrives</span><span><span class="kind k-tf">TF</span> <span class="ref">Set I p1</span></span></div><p class="ask"><b>True or false:</b> an <code>&lt;input&gt;</code> with no <code>name</code> attribute arrives in <code>$_POST</code> as an empty value.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> It does not arrive at all. The browser only sends fields that have a <code>name</code>, so the key is <b>missing</b> from <code>$_POST</code> &mdash; not present and empty.</p><h4 class="why">Why</h4><p>The distinction matters because it decides which test fails. A missing key fails <code>isset()</code>; a blank one passes <code>isset()</code> and fails <code>empty()</code>.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>empty() on the string zero</span><span><span class="kind k-tf">TF</span> <span class="ref">isset and empty</span></span></div><p class="ask"><b>True or false:</b> if the user types <code>0</code> into a text box, <code>empty($_POST['qty'])</code> is false.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False</b> &mdash; it is <b>true</b>. <code>empty()</code> treats the string <code>"0"</code> as empty, even though the user typed something.</p><h4 class="why">Why</h4><p>So if zero is a legitimate answer &mdash; a quantity, a score, a day count &mdash; <code>empty()</code> will wrongly reject it. Use <code>isset()</code> plus a comparison with <code>""</code> instead.</p><p><code>empty()</code> is true for <code>0</code>, <code>"0"</code>, <code>""</code>, <code>null</code> and <code>false</code>. It is false for <code>"hello"</code> and even for <code>"false"</code>, which is a non-empty string.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>The form is submitted with the box left blank</span><span><span class="kind k-out">OUT</span> <span class="ref">isset and empty</span></span></div><p class="ask">The user clicks Search <b>without typing anything</b>. Which letters print?</p><pre><code>if (isset($_POST['go'])) {
+    echo "A";
+    if (empty($_POST['city']))    { echo "B"; }
+    if (isset($_POST['city']))    { echo "C"; }
+    if (isset($_POST['country'])) { echo "D"; }
+    echo "E";
+}</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p><b>ABCE</b> &mdash; B and C both print, D does not:</p><pre class="out"><code>ABCE</code></pre><h4 class="why">Why</h4><p><b>A</b> &mdash; the button was pressed, so it is set.</p><p><b>B</b> &mdash; the box arrived but with nothing in it, so <code>empty</code> is true.</p><p><b>C</b> &mdash; it still <i>arrived</i>, so <code>isset</code> is also true. <b>B and C are both true at the same time</b>, and that is the point of the question.</p><p><b>No D</b> &mdash; there is no field called country anywhere in the form, so that key does not exist.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>Which button was pressed?</span><span><span class="kind k-out">OUT</span> <span class="ref">Set I Problem I</span></span></div><p class="ask">The four buttons all share <code>name="bt"</code>. The user types 100 and 15 and clicks <b>ADD</b>. What prints?</p><pre><code>&lt;input type="submit" name="bt" value="ADD"&gt;
+&lt;input type="submit" name="bt" value="SUB"&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+    if ($_POST['bt'] == "ADD") {
+        echo "The result = " . ($_POST['num1'] + $_POST['num2']);
+    } else if ($_POST['bt'] == "SUB") {
+        echo "The result = " . ($_POST['num1'] - $_POST['num2']);
+    }
+}
+?&gt;</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p><i>The result = 115</i> &mdash; his own stated output:</p><pre class="out"><code>The result = 115</code></pre><h4 class="why">Why</h4><p>Only the button that was actually clicked gets sent, so <code>$_POST['bt']</code> holds <code>"ADD"</code> and nothing else.</p><p>That is why they share a name: <b>one <code>isset</code> covers all four</b>, and the value tells you which. Give them four different names and you need four separate checks.</p><p>Note the brackets round <code>($_POST['num1'] + $_POST['num2'])</code>. Without them PHP joins the text first and then tries to add, which on PHP 8 is a fatal error.</p></div></div><div class="q t-prob" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>The calculator, all three ways</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Set I Problem I</span></span></div><p class="ask">Write his calculator three times: with the numbers hardcoded, with <code>$_GET</code>, and with a <code>$_POST</code> form carrying ADD, SUB, MULT and DIV buttons.</p><pre><code>&lt;form method="POST"&gt;
+    Number 1: &lt;input type="text" name="num1"&gt;&lt;br&gt;
+    Number 2: &lt;input type="text" name="num2"&gt;&lt;br&gt;
+    &lt;input type="submit" name="bt" value="ADD"&gt;
+    &lt;input type="submit" name="bt" value="SUB"&gt;
+    &lt;input type="submit" name="bt" value="MULT"&gt;
+    &lt;input type="submit" name="bt" value="DIV"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $bt   = $_POST['bt'];
+
+    if (empty($num1) || empty($num2)) {
+        echo "&lt;p&gt;Please fill both boxes.&lt;/p&gt;";
+    } else if ($bt == "ADD") {
+        echo "&lt;p&gt;The result = " . ($num1 + $num2) . "&lt;/p&gt;";
+    } else if ($bt == "SUB") {
+        echo "&lt;p&gt;The result = " . ($num1 - $num2) . "&lt;/p&gt;";
+    } else if ($bt == "MULT") {
+        echo "&lt;p&gt;The result = " . ($num1 * $num2) . "&lt;/p&gt;";
+    } else if ($bt == "DIV") {
+        if ($num2 == 0) {
+            echo "&lt;p&gt;Cannot divide by zero&lt;/p&gt;";
+        } else {
+            echo "&lt;p&gt;The result = " . ($num1 / $num2) . "&lt;/p&gt;";
+        }
+    }
+}
+?&gt;</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p><b>1. Hardcoded</b> &mdash; no input at all:</p><pre><code>$num1 = 100;
+$num2 = 10;
+echo "Sum = " . ($num1 + $num2);</code></pre><p><b>2. GET</b> &mdash; visited as <code>page.php?num1=100&amp;num2=10</code>:</p><pre><code>if (isset($_GET['num1']) &amp;&amp; isset($_GET['num2'])) {
+    echo "Sum = " . ($_GET['num1'] + $_GET['num2']);
+}</code></pre><p><b>3. POST</b> &mdash; the full version:</p><pre class="out"><code>Calculator
+
+    Number 1:
+
+    Number 2:
+
+The result = 115</code></pre><h4 class="why">Why</h4><p><b>The three versions differ in one word.</b> That is the lesson: hardcoded has no input, GET reads the URL, POST reads the body, and the arithmetic is identical.</p><p>Marks live in: <code>isset</code> on the button; <b>brackets round every calculation</b>; the divide-by-zero guard; and his exact wording <i>The result = </i>.</p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>Five prices, no min() and no max()</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Set I Problem 2</span></span></div><p class="ask">Five prices arrive by POST. Show the highest in green and the lowest in red. <b>His constraint: only <code>if</code> and the comparison operators. Do not use <code>min()</code> or <code>max()</code>.</b></p><pre><code>&lt;form method="POST"&gt;
+    Price 1: &lt;input type="text" name="p1"&gt;&lt;br&gt;
+    Price 2: &lt;input type="text" name="p2"&gt;&lt;br&gt;
+    Price 3: &lt;input type="text" name="p3"&gt;&lt;br&gt;
+    Price 4: &lt;input type="text" name="p4"&gt;&lt;br&gt;
+    Price 5: &lt;input type="text" name="p5"&gt;&lt;br&gt;
+    &lt;input type="submit" name="submit" value="Submit"&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['submit'])) {
+
+    $p1 = $_POST['p1'];  $p2 = $_POST['p2'];  $p3 = $_POST['p3'];
+    $p4 = $_POST['p4'];  $p5 = $_POST['p5'];
+
+    // highest - only if and &gt;
+    $max = $p1;
+    if ($p2 &gt; $max) { $max = $p2; }
+    if ($p3 &gt; $max) { $max = $p3; }
+    if ($p4 &gt; $max) { $max = $p4; }
+    if ($p5 &gt; $max) { $max = $p5; }
+
+    // lowest - the same walk with &lt;
+    $min = $p1;
+    if ($p2 &lt; $min) { $min = $p2; }
+    if ($p3 &lt; $min) { $min = $p3; }
+    if ($p4 &lt; $min) { $min = $p4; }
+    if ($p5 &lt; $min) { $min = $p5; }
+
+    echo "&lt;p style='color:green'&gt;Highest price = $" . $max . "&lt;/p&gt;";
+    echo "&lt;p style='color:red'&gt;Lowest price = $" . $min . "&lt;/p&gt;";
+}
+?&gt;</code></pre><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p>The comparison walk, done twice:</p><pre class="out"><code>Highest price = $132.00
+Lowest price = $9.99</code></pre><h4 class="why">Why</h4><p><b>Assume the first one is the winner, then compare the rest against it one at a time.</b> Four lines for the highest, the same four with the sign flipped for the lowest.</p><p><code>max()</code> is on his own Lesson 4 page 9, which is exactly <i>why</i> he bans it here &mdash; he is testing the loop, not the answer. Using it gives the right number and scores nothing.</p><p>Watch the quotes: the echo string is in double quotes, so the inline style uses single ones.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>A form that writes to the database</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">Set I + L7 Lab 01</span></span></div><p class="ask">Write a page with a form that takes a name, a department and a salary, and inserts the employee into the database when it is submitted. <b>This is the shape of his hardest section IV question</b>, because it joins topic 5 to topic 6.</p><pre><code>&lt;form method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;New employee&lt;/legend&gt;
+        &lt;label for="n"&gt;Name&lt;/label&gt;
+        &lt;input type="text" id="n" name="full_name"&gt;&lt;br&gt;
+        &lt;label for="d"&gt;Department&lt;/label&gt;
+        &lt;input type="text" id="d" name="department"&gt;&lt;br&gt;
+        &lt;label for="s"&gt;Salary&lt;/label&gt;
+        &lt;input type="text" id="s" name="salary"&gt;&lt;br&gt;
+        &lt;input type="submit" name="bt" value="Add"&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST['bt'])) {
+
+    if (empty($_POST['full_name']) || empty($_POST['department'])) {
+        echo "&lt;p&gt;Please fill in the name and the department.&lt;/p&gt;";
+    } else {
+
+        $conn = mysqli_connect("localhost", "root", "", "company_db");
+
+        if (!$conn) {
+            die("Connection failed: " . mysqli_connect_error());
+        }
+
+        $stmt = mysqli_prepare($conn,
+            "INSERT INTO employees (full_name, department, salary)
+             VALUES (?, ?, ?)");
+        mysqli_stmt_bind_param($stmt, "ssi",
+            $_POST['full_name'], $_POST['department'], $_POST['salary']);
+        mysqli_stmt_execute($stmt);
+
+        echo "&lt;p&gt;Added. New id is " . mysqli_insert_id($conn) . "&lt;/p&gt;";
+
+        mysqli_close($conn);
+    }
+}
+?&gt;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Form, guard, connect, insert, report:</p><pre class="out"><code>Added. New id is 8
+Rana Haddad | IT | 61000
+Rana Haddad | IT | 61000
+Rana Haddad | IT | 61000</code></pre><h4 class="why">Why</h4><p><b>This is two topics in one answer</b>, and his announcement says section IV covers exactly that: <i>HTML form handling, connection Database and PHP/MySQL database integration</i>.</p><p>The order never changes: <b>guard with <code>isset</code>, validate with <code>empty</code>, connect, check the connection, run the statement, report, close.</b></p><p><b>Use a prepared statement here</b>, not string joining &mdash; this is user input going straight into the database, which is the textbook injection hole. <code>"ssi"</code> is one letter per <code>?</code>: string, string, integer, in that order.</p><p><code>mysqli_insert_id</code> gives the id the <code>AUTO_INCREMENT</code> just handed out &mdash; a good detail to include.</p></div></div><div class="q t-mcq" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>What does action do?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Set I p1</span></span></div><p class="ask">In <code>&lt;form action="handle.php" method="POST"&gt;</code>, what is <code>action</code> for?</p><ol class="ch" type="a"><li>The file the data is sent to for processing</li><li>What the submit button says</li><li>Whether the form uses GET or POST</li><li>The name the values arrive under in PHP</li></ol><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p><b>(a)</b> &mdash; it names the file that will receive and process the submitted data.</p><h4 class="why">Why</h4><p><code>method</code> decides GET or POST; <code>action</code> decides <b>where it goes</b>.</p><p><b>Leave <code>action</code> out and the form submits to itself</b> &mdash; the same file handles both showing the form and processing it. That is what all of his Set I problems do, which is why the form and the <code>if (isset(...))</code> block live in one file.</p></div></div></section>
+
+<footer><p><a href="ch-functions.html">&larr; Functions</a> &middot; <a href="chapters.html">all chapters</a> &middot; <a href="ch-loops.html">Control statements and loops &rarr;</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>

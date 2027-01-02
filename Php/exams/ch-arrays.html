@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrays and strings &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149;--pu:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.62 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+a{color:var(--ac)}
+h1{font-size:26px;margin:0 0 3px}
+.topic{color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.07em}
+.sub{color:var(--d);font-size:14.5px;margin:2px 0 0}
+.crumb{font-size:13.5px;color:var(--d);margin:0 0 12px}
+nav.steps{position:sticky;top:0;background:rgba(13,17,23,.97);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:14px 0 22px;z-index:20;display:flex;gap:7px;flex-wrap:wrap}
+nav.steps a{text-decoration:none;font-size:13px;border:1px solid var(--b);
+border-radius:18px;padding:4px 12px;color:var(--ac);white-space:nowrap}
+nav.steps a:hover{border-color:var(--ac);background:var(--pan)}
+section{margin:0 0 26px}
+h2.step{font-size:19px;margin:0 0 10px;padding-bottom:7px;
+border-bottom:2px solid var(--b);display:flex;align-items:center;gap:9px}
+h2.step .n{background:var(--ac);color:#06121f;border-radius:50%;
+width:25px;height:25px;display:inline-flex;align-items:center;
+justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+details.pdf{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+overflow:hidden}
+details.pdf>summary{cursor:pointer;padding:13px 16px;font-weight:600;
+font-size:15.5px;list-style:none;display:flex;justify-content:space-between;
+align-items:center;gap:10px}
+details.pdf>summary::-webkit-details-marker{display:none}
+details.pdf>summary:hover{background:#1c2430}
+details.pdf>summary .hint{color:var(--d);font-weight:400;font-size:13px}
+details.pdf[open]>summary{border-bottom:1px solid var(--b)}
+details.pdf[open]>summary .hint::after{content:" \2014 click to hide"}
+details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
+.frame{height:78vh;min-height:440px;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
+border-top:1px solid var(--b)}
+.nopdf code{font-size:12.5px}
+.pdflist{display:flex;flex-direction:column;gap:9px}
+.sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
+padding:14px 17px}
+.sum ul{margin:7px 0 0 18px;padding:0}
+.sum li{margin:5px 0}
+.sum li b{color:#9ecbff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12px;
+padding:4px 7px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.05em}
+td{border-bottom:1px solid #21262d;padding:6px 7px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+tr.skip td{color:var(--d)}
+tr.skip td:first-child{color:var(--d)}
+.exp p{margin:9px 0}
+.exp h3,.snip h3{font-size:15.5px;margin:18px 0 6px;color:var(--pu)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:7px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+code{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre code{white-space:pre}
+p code,li code,td code,.ask code{background:#0d1117;border:1px solid var(--b);
+padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal}
+pre.out{background:#0a1a0f;border-color:#2c6e3f}
+pre.out code{color:#9ff0b8}
+.olabel{font-size:11.5px;color:var(--ok);text-transform:uppercase;
+letter-spacing:.06em;font-weight:700;margin:10px 0 0}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:9px;
+padding:14px 16px;margin:0 0 12px;border-left:3px solid var(--b)}
+.q.t-mcq{border-left-color:#3a6ea5}
+.q.t-tf{border-left-color:#8a6d1f}
+.q.t-out{border-left-color:#2c6e3f}
+.q.t-prob{border-left-color:#8a3232}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+align-items:baseline;margin-bottom:7px}
+.qh .ttl{font-size:16.5px;font-weight:600}
+.qh .ttl .num{color:var(--ac);margin-right:6px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:11px;
+padding:2px 9px;white-space:nowrap}
+.k-mcq{background:#0f2942;border:1px solid #3a6ea5;color:#9ecbff}
+.k-tf{background:#33290a;border:1px solid #8a6d1f;color:#e8c55a}
+.k-out{background:#11301c;border:1px solid #2c6e3f;color:#7ee2a0}
+.k-prob{background:#3a1416;border:1px solid #8a3232;color:#ff9a93}
+.ref{font-size:11.5px;color:var(--d);border:1px solid var(--b);
+border-radius:11px;padding:2px 9px;white-space:nowrap}
+.ask{margin:0 0 8px;font-size:15.5px}
+ol.ch{margin:6px 0 2px 20px;padding:0}
+ol.ch li{margin:3px 0;font-size:15px}
+button.rv{background:#21262d;border:1px solid var(--b);color:var(--t);
+border-radius:7px;padding:7px 15px;cursor:pointer;font-size:14.5px;
+font-weight:600;margin-top:5px;font-family:inherit}
+button.rv:hover{border-color:var(--ac);color:var(--ac)}
+.ans{display:none;margin-top:11px;border-top:1px solid var(--b);padding-top:11px}
+.ans.on{display:block}
+.ans h4{font-size:12px;color:var(--ok);margin:0 0 6px;
+text-transform:uppercase;letter-spacing:.06em}
+.ans h4.why{color:var(--am);margin-top:14px}
+.note{background:#2a1215;border:1px solid #6e2329;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.note b{color:var(--no)}
+.vid{background:#1a1226;border:1px solid #4a2f6e;border-radius:7px;
+padding:9px 12px;margin:10px 0;font-size:14.2px}
+.vid b{color:var(--pu)}
+footer{margin-top:36px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+@media(max-width:620px){.frame{height:60vh}.qh .ttl{font-size:15.5px}}
+</style></head><body><div class="wrap">
+<p class="crumb"><a href="chapters.html">&larr; all chapters</a></p>
+<p class="topic">EXAM TOPIC 3</p>
+<h1>Arrays and strings</h1>
+<p class="sub">Lists of things, text, and the functions he expects you to know by name.</p>
+<nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
+
+<section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 5 &mdash; PHP Arrays (28 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson5-arrays.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson5-arrays.pdf" title="Lesson 5 &amp;mdash; PHP Arrays (28 pages)"></iframe></div></details><details class="pdf"><summary><span>Lesson 4 &mdash; pages 6 to 9 are the string and maths functions</span><span class="hint"></span></summary><div class="nopdf">There is no strings deck. <b>Pages 6&ndash;8 are every string function on his exam list and page 9 is every maths one</b>, each line with his expected output printed beside it.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-functions.pdf#page=6" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson4-functions.pdf#page=6" title="Lesson 4 &amp;mdash; pages 6 to 9 are the string and maths functions"></iframe></div></details></div></section>
+
+<section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
+<div class="sum">
+<p><b>In one breath:</b> an array is one variable holding many values; a string
+is text you can measure, cut and change with his named functions.</p>
+<ul>
+<li><b>Three kinds of array.</b> <b>Indexed</b> &mdash; numbered from 0.
+  <b>Associative</b> &mdash; named keys, <code>"key" =&gt; "value"</code>.
+  <b>Multidimensional</b> &mdash; arrays inside arrays.</li>
+<li><b>Indexes start at 0</b>, so <code>$a[1]</code> is the second item and the
+  last one is <code>count($a) - 1</code>.</li>
+<li>Walk an indexed array with <code>for ($i = 0; $i &lt; count($a); $i++)</code>
+  and an associative one with <code>foreach ($a as $k =&gt; $v)</code>.
+  <code>foreach</code> works on both.</li>
+<li><b>push and pop work on the end, unshift and shift on the front.</b> The
+  <code>un</code> ones add; the bare ones remove.</li>
+<li><code>sort</code> loses the keys, <code>asort</code> keeps them,
+  <code>ksort</code> sorts by key. <b>a</b> = keep association, <b>k</b> = by
+  key, <b>r</b> = reverse.</li>
+<li><code>explode</code> turns text into an array, <code>implode</code> turns
+  it back.</li>
+<li><b>strlen is for strings, count is for arrays.</b> Mixing them up is the
+  most common slip in this topic.</li>
+</ul></div></section>
+
+<section id="exp"><h2 class="step"><span class="n">3</span>Explanation</h2>
+<div class="exp">
+<h3>Why arrays exist</h3>
+<p>Without them you would need <code>$day1</code>, <code>$day2</code>,
+<code>$day3</code>&hellip; and no way to loop over them. An array gives you one
+name and a number, so a loop can visit every item.</p>
+
+<h3>The counting-from-zero problem</h3>
+<p><code>$days[0]</code> is the first day. With three items the valid indexes
+are 0, 1 and 2, so the last one is always <code>count($a) - 1</code>. That is
+why his counted loop uses <code>$i &lt; count($a)</code> with a <b>less
+than</b>: write <code>&lt;=</code> and the last turn asks for an index that does
+not exist.</p>
+
+<h3>Named keys, and why foreach exists</h3>
+<p>An associative array has no index 0, so a counted loop has nothing to count
+with. <code>foreach</code> does not care what the keys are &mdash; it just
+visits every pair. <code>foreach ($a as $v)</code> gives you the values;
+<code>foreach ($a as $k =&gt; $v)</code> gives you the key as well.</p>
+
+<h3>Adding and removing, and what happens to the keys</h3>
+<p>This is where he can build a question that looks harmless. <b>array_shift
+renumbers the array; unset does not.</b> After <code>unset($a[1])</code> the
+keys run 0, 2 &mdash; there is a hole, <code>count()</code> has gone down but
+the highest key has not. If you need the numbering closed up again, that is
+what <code>array_values()</code> is for.</p>
+
+<h3>Sorting</h3>
+<p>The names are a system, not a list. <b>a</b> means keep the association
+between key and value, <b>k</b> means work on the keys, <b>r</b> means reverse.
+So <code>sort</code> is by value and throws the keys away,
+<code>asort</code> is by value and keeps them, <code>ksort</code> is by key, and
+<code>arsort</code> is by value, descending, keys kept.</p>
+
+<h3>Strings are almost arrays</h3>
+<p>You can reach one character with <code>$text[0]</code>, exactly like an
+array &mdash; or with <code>substr($text, 0, 1)</code>, which is his way. The
+difference that matters: <b><code>strlen</code> counts characters in a string,
+<code>count</code> counts items in an array</b>. Ask <code>count()</code> for
+the length of a word and you get 1.</p>
+
+<h3>The strpos trap</h3>
+<p><code>strpos</code> returns <b>where</b> it found the text, counting from 0.
+So finding something at the very start returns <code>0</code> &mdash; and an
+<code>if</code> reads 0 as false. It looks like "not found" when it is the most
+found it could possibly be. Compare with <code>!== false</code>.</p></div></section>
+
+<section id="ref"><h2 class="step"><span class="n">4</span>Where it is in his PDF</h2>
+
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td><b>L5 p2</b></td><td><b>The three array types.</b> One slide, very
+ likely a multiple choice.</td></tr>
+<tr><td>L5 p5&ndash;6</td><td>Adding to the end. Skipping an index. Deleting,
+ and <code>array_values()</code> renumbering.</td></tr>
+<tr><td>L5 p7&ndash;9</td><td>Indexed arrays. Keys default to 0, 1, 2. Don't mix
+ <code>"1"</code> with <code>1</code>.</td></tr>
+<tr><td>L5 p10</td><td><code>var_dump</code> and <code>bool(false)</code>.</td></tr>
+<tr><td><b>L5 p11&ndash;12</b></td><td><b>The counted loop</b>, and his table of
+ push / pop / shift / unshift / unset.</td></tr>
+<tr><td>L5 p13&ndash;15</td><td>Associative arrays. <code>var_dump</code> versus
+ <code>print_r</code>.</td></tr>
+<tr><td><b>L5 p16&ndash;17</b></td><td><b><code>foreach ($a as $k =&gt;
+ $v)</code></b>, and his "compare these arrays" slide.</td></tr>
+<tr><td>L5 p18&ndash;20</td><td>Multidimensional arrays.</td></tr>
+<tr><td><b>L5 p22</b></td><td><b>count, sort, ksort, shuffle, asort.</b> Learn
+ this page.</td></tr>
+<tr><td>L5 p23&ndash;24</td><td><code>array_key_exists</code>,
+ <code>isset</code>, <code>is_array</code>.</td></tr>
+<tr><td>L5 p25</td><td>His sort example &mdash; <b>but see the warning in the
+ snippets below</b>.</td></tr>
+<tr><td><b>L5 p26</b></td><td><b><code>explode</code></b>.</td></tr>
+<tr><td>L5 p28</td><td>His Exercise I.</td></tr>
+<tr><td><b>L4 p6&ndash;8</b></td><td><b>Every string function on his exam
+ list</b>, each with his expected output written next to it.</td></tr>
+<tr><td><b>L4 p9</b></td><td><b>Every maths function on his list</b>, same
+ format.</td></tr>
+</table></section>
+
+<section id="snip"><h2 class="step"><span class="n">5</span>Snippets</h2>
+<div class="snip"><h3>The three kinds, side by side</h3><pre><code>$days   = array("Mon", "Tue", "Wed");          // indexed
+$person = array("name" =&gt; "Tarraf",
+                "course" =&gt; "PHP");            // associative
+$weeks  = array(array("Mon", "Tue"),
+                array("Wed", "Thu"));          // multidimensional
+
+echo $days[1];            // Tue
+echo $person["course"];   // PHP
+echo $weeks[1][0];        // Wed</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Tue
+PHP
+Wed</code></pre><h3>His two ways to walk an array &mdash; L5 p12 and p16</h3><pre><code>// indexed - a counted loop
+for ($i = 0; $i &lt; count($stuff); $i++) {
+    echo "I=" . $i . " Val=" . $stuff[$i] . "&lt;br&gt;";
+}
+
+// associative - foreach
+foreach ($person as $k =&gt; $v) {
+    echo "Key=" . $k . " Val=" . $v . "&lt;br&gt;";
+}</code></pre><p class="olabel">What it prints</p><pre class="out"><code>I=0 Val=Tarraf
+I=1 Val=PHP
+Key=name Val=Tarraf
+Key=course Val=PHP</code></pre><h3>Adding and removing &mdash; L5 p12</h3><pre><code>$a = array("Mon", "Tue", "Wed");
+array_push($a, "Thu");       // on the end
+array_unshift($a, "Sun");    // on the front
+array_shift($a);             // off the front - RENUMBERS
+array_pop($a);               // off the end
+unset($a[1]);                // by key - does NOT renumber
+print_r($a);</code></pre><p class="olabel">What it prints</p><pre class="out"><code>Array
+(
+    [0] =&gt; Mon
+    [2] =&gt; Wed
+)
+count is 2 but the highest key is 2</code></pre><div class="note">Look at the keys: <b>0 and 2</b>. <code>unset</code> left a hole. <code>array_values($a)</code> would close it up.</div><h3>Sorting &mdash; L5 p22</h3><pre><code>$za = array("b" =&gt; 3, "a" =&gt; 1, "c" =&gt; 2);
+
+sort($za);    // by value  - KEYS LOST, renumbered 0,1,2
+asort($za);   // by value  - keys kept
+ksort($za);   // by key</code></pre><p class="olabel">What it prints</p><pre class="out"><code>sort  Array
+(
+    [0] =&gt; 1
+    [1] =&gt; 2
+    [2] =&gt; 3
+)
+asort Array
+(
+    [a] =&gt; 1
+    [c] =&gt; 2
+    [b] =&gt; 3
+)
+ksort Array
+(
+    [a] =&gt; 1
+    [b] =&gt; 3
+    [c] =&gt; 2
+)</code></pre><div class="note"><b>His Lesson 5 page 25 prints this example and the output on the slide does not match what PHP 8 really does.</b> Above is the real machine. Learn the rule; if he asks you to reproduce his slide, give his.</div><h3>His string functions &mdash; L4 p6&ndash;8</h3><pre><code>$text = "Hello World";
+echo strlen($text);              // 11 - the space counts
+echo strpos($text, "World");     // 6  - counting from 0
+echo strtoupper($text);
+echo strtolower($text);
+echo ucfirst("hello world");
+echo ucwords("hello php world");
+echo substr($text, 0, 5);        // start, how many
+echo substr($text, 6);           // to the end
+echo trim("   padded   ");
+echo implode("-", array("2026", "10", "29"));
+print_r(explode(",", "apple,banana,cherry"));</code></pre><p class="olabel">What it prints</p><pre class="out"><code>11
+6
+HELLO WORLD
+hello world
+Hello world
+Hello Php World
+Hello
+World
+[padded]
+2026-10-29
+Array
+(
+    [0] =&gt; apple
+    [1] =&gt; banana
+    [2] =&gt; cherry
+)</code></pre><h3>His maths functions &mdash; L4 p9</h3><pre><code>echo abs(-15.5);            echo pow(2, 3);
+echo sqrt(64);              echo fmod(5.7, 1.3);
+echo round(3.14159, 2);     echo round(3.5);
+echo ceil(4.2);             echo floor(4.8);
+echo min(2, 8, -4, 10);     echo max(array(10, 45, 23));</code></pre><p class="olabel">What it prints</p><pre class="out"><code>15.5
+8
+8
+0.5
+3.14
+4
+5
+4
+-4
+45</code></pre><div class="note"><code>min</code> and <code>max</code> are on his own slide &mdash; which is exactly why <b>Problems Set I bans them</b> in one question. He is testing the comparison loop, not the answer.</div><h3>array_sum and count &mdash; both on his exam list</h3><pre><code>$marks = array(12, 18, 9, 20);
+echo count($marks);                    // how many
+echo array_sum($marks);                // added up
+echo array_sum($marks) / count($marks); // the average</code></pre><p class="olabel">What it prints</p><pre class="out"><code>4
+59
+14.75</code></pre></div></section>
+
+<section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
+<p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
+<div class="q t-mcq" id="q1"><div class="qh"><span class="ttl"><span class="num">1.</span>Which index is the second item?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L5 p9</span></span></div><p class="ask"><code>$days = array("Mon", "Tue", "Wed");</code> &mdash; which one gives you <code>Tue</code>?</p><ol class="ch" type="a"><li><code>$days[2]</code></li><li><code>$days[1]</code></li><li><code>$days(1)</code></li><li><code>$days{2}</code></li></ol><button class="rv" id="b1" onclick="rv(1)">Show answer</button><div class="ans" id="a1"><h4>Answer</h4><p><b>(b) <code>$days[1]</code>.</b></p><h4 class="why">Why</h4><p>Indexes start at <b>0</b>, so Mon is 0, Tue is 1, Wed is 2. Square brackets, never round ones &mdash; round brackets are for functions.</p></div></div><div class="q t-mcq" id="q2"><div class="qh"><span class="ttl"><span class="num">2.</span>Which one loses the keys?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L5 p22</span></span></div><p class="ask">You sort an associative array. Which function throws the keys away and renumbers from 0?</p><ol class="ch" type="a"><li><code>sort()</code></li><li><code>asort()</code></li><li><code>ksort()</code></li><li><code>array_values()</code></li></ol><button class="rv" id="b2" onclick="rv(2)">Show answer</button><div class="ans" id="a2"><h4>Answer</h4><p><b>(a) <code>sort()</code>.</b></p><h4 class="why">Why</h4><p>His own slide says <i>sorts the array values (loses key)</i>. The <b>a</b> in <code>asort</code> means keep the association; <code>ksort</code> sorts by key. <code>array_values()</code> does renumber, but it does not sort &mdash; so it is not the answer to this question.</p></div></div><div class="q t-tf" id="q3"><div class="qh"><span class="ttl"><span class="num">3.</span>count() gives the last index</span><span><span class="kind k-tf">TF</span> <span class="ref">L5 p12</span></span></div><p class="ask"><b>True or false:</b> for an indexed array, <code>count($a)</code> is the index of the last item.</p><button class="rv" id="b3" onclick="rv(3)">Show answer</button><div class="ans" id="a3"><h4>Answer</h4><p><b>False.</b> <code>count()</code> is <b>how many</b> items there are; the last index is <code>count($a) - 1</code>, because counting starts at 0.</p><h4 class="why">Why</h4><p>This is the off-by-one in words instead of code, and it is why his counted loop is <code>$i &lt; count($a)</code> and not <code>&lt;=</code>. Remember section II needs the reason, not just the word.</p></div></div><div class="q t-tf" id="q4"><div class="qh"><span class="ttl"><span class="num">4.</span>strlen works on an array</span><span><span class="kind k-tf">TF</span> <span class="ref">L4 p6</span></span></div><p class="ask"><b>True or false:</b> <code>strlen()</code> tells you how many items are in an array.</p><button class="rv" id="b4" onclick="rv(4)">Show answer</button><div class="ans" id="a4"><h4>Answer</h4><p><b>False.</b> <code>strlen()</code> counts the characters in a <b>string</b>. For an array you want <code>count()</code>.</p><h4 class="why">Why</h4><p>Easy to say, easy to slip on under time pressure &mdash; and he can hide it inside a bigger question, where you need the number of words (<code>count</code>) and the length of one word (<code>strlen</code>) in the same answer.</p></div></div><div class="q t-out" id="q5"><div class="qh"><span class="ttl"><span class="num">5.</span>explode with a gap in it</span><span><span class="kind k-out">OUT</span> <span class="ref">L5 p26</span></span></div><p class="ask">How many pieces, and what are they?</p><pre><code>$csv = "pen,book,,bag";
+$items = explode(",", $csv);
+echo count($items);
+print_r($items);</code></pre><button class="rv" id="b5" onclick="rv(5)">Show answer</button><div class="ans" id="a5"><h4>Answer</h4><p><b>Four</b>, and the third one is an empty string:</p><pre class="out"><code>4
+Array
+(
+    [0] =&gt; pen
+    [1] =&gt; book
+    [2] =&gt; 
+    [3] =&gt; bag
+)</code></pre><h4 class="why">Why</h4><p>Three commas means four pieces. <code>explode</code> splits at every separator it finds and <b>does not skip blanks</b> &mdash; the gap between the two commas becomes an empty string, which is still an item.</p></div></div><div class="q t-out" id="q6"><div class="qh"><span class="ttl"><span class="num">6.</span>The strpos that looks like a failure</span><span><span class="kind k-out">OUT</span> <span class="ref">L4 p6</span></span></div><p class="ask">Trace all four lines. <b>Two of them are traps.</b></p><pre><code>$t = "Hello World";
+echo strpos($t, "World");
+echo strpos($t, "Hello");
+var_dump(strpos($t, "zz"));
+if (strpos($t, "Hello")) { echo "found"; } else { echo "not found"; }</code></pre><button class="rv" id="b6" onclick="rv(6)">Show answer</button><div class="ans" id="a6"><h4>Answer</h4><p>Watch lines 2 and 4:</p><pre class="out"><code>6
+0
+bool(false)
+not found</code></pre><h4 class="why">Why</h4><p><code>strpos($t, "Hello")</code> returns <b>0</b>, because Hello starts at the very first character. And <code>0</code> is falsy, so the <code>if</code> prints <b>not found</b> &mdash; when it was found in the best possible place.</p><p>When it really is absent, <code>strpos</code> returns <b>false</b>, which <code>var_dump</code> shows as <code>bool(false)</code>. So the correct test is <code>if (strpos($t, "Hello") !== false)</code>.</p></div></div><div class="q t-out" id="q7"><div class="qh"><span class="ttl"><span class="num">7.</span>What are the keys at the end?</span><span><span class="kind k-out">OUT</span> <span class="ref">L5 p12</span></span></div><p class="ask">Trace it, and say what <code>count()</code> is and what the highest key is.</p><pre><code>$a = array("Mon", "Tue", "Wed");
+array_push($a, "Thu");
+array_shift($a);
+unset($a[1]);
+print_r($a);
+echo count($a);</code></pre><button class="rv" id="b7" onclick="rv(7)">Show answer</button><div class="ans" id="a7"><h4>Answer</h4><p>The keys are <b>0 and 2</b> &mdash; there is a hole:</p><pre class="out"><code>Array
+(
+    [0] =&gt; Tue
+    [2] =&gt; Thu
+)
+count = 2</code></pre><h4 class="why">Why</h4><p>Step by step: push makes it Mon, Tue, Wed, Thu. <b><code>array_shift</code> removes Mon <i>and renumbers</i></b>, so Tue, Wed, Thu are now 0, 1, 2. <code>unset($a[1])</code> removes Wed <b>without</b> renumbering, leaving keys 0 and 2.</p><p>So <code>count()</code> is 2 while the highest key is 2 &mdash; they no longer line up, and a counted loop would now break. That is the whole point of the question.</p></div></div><div class="q t-prob" id="q8"><div class="qh"><span class="ttl"><span class="num">8.</span>Average, highest and lowest of a list of marks</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L5 p12, p22 + L4 p9</span></span></div><p class="ask">Given <code>$marks = array(12, 18, 9, 20, 15);</code> print how many marks there are, their total, their average, and the highest and lowest &mdash; <b>finding the highest and lowest with a loop, not with min() or max()</b>.</p><pre><code>$marks = array(12, 18, 9, 20, 15);
+
+echo "How many : " . count($marks) . "&lt;br&gt;";
+echo "Total    : " . array_sum($marks) . "&lt;br&gt;";
+echo "Average  : " . array_sum($marks) / count($marks) . "&lt;br&gt;";
+
+$high = $marks[0];
+$low  = $marks[0];
+
+for ($i = 1; $i &lt; count($marks); $i++) {
+    if ($marks[$i] &gt; $high) { $high = $marks[$i]; }
+    if ($marks[$i] &lt; $low)  { $low  = $marks[$i]; }
+}
+
+echo "Highest  : " . $high . "&lt;br&gt;";
+echo "Lowest   : " . $low;</code></pre><button class="rv" id="b8" onclick="rv(8)">Show answer</button><div class="ans" id="a8"><h4>Answer</h4><p>Count and total come free; the highest and lowest use his comparison pattern:</p><pre class="out"><code>How many : 5
+Total    : 74
+Average  : 14.8
+Highest  : 20
+Lowest   : 9</code></pre><h4 class="why">Why</h4><p><b>The pattern to memorise: assume the first item wins, then compare the rest against it one at a time.</b> Four lines for the highest, the same four with the sign flipped for the lowest. It answers this, it answers Set I Problem 2, and it answers Lesson 4 Problem 4.</p><p>Start the loop at <code>$i = 1</code>, not 0 &mdash; item 0 is already the current winner, so comparing it with itself is wasted.</p></div></div><div class="q t-prob" id="q9"><div class="qh"><span class="ttl"><span class="num">9.</span>Walk an associative array and total it</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L5 p16</span></span></div><p class="ask"><code>$cart = array("pen" =&gt; 3, "book" =&gt; 12, "bag" =&gt; 25);</code> &mdash; print every item as <i>name costs N</i>, then the total and the most expensive item's name.</p><pre><code>$cart = array("pen" =&gt; 3, "book" =&gt; 12, "bag" =&gt; 25);
+
+$total    = 0;
+$dearest  = "";
+$highest  = 0;
+
+foreach ($cart as $name =&gt; $price) {
+    echo $name . " costs " . $price . "&lt;br&gt;";
+    $total = $total + $price;
+
+    if ($price &gt; $highest) {
+        $highest = $price;
+        $dearest = $name;
+    }
+}
+
+echo "Total: " . $total . "&lt;br&gt;";
+echo "Dearest: " . $dearest . " at " . $highest;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p><code>foreach</code>, because the keys are words:</p><pre class="out"><code>pen costs 3
+book costs 12
+bag costs 25
+Total: 40
+Dearest: bag at 25</code></pre><h4 class="why">Why</h4><p>A counted loop cannot do this: there is no <code>$cart[0]</code>. <code>foreach ($cart as $name =&gt; $price)</code> hands you both halves of each pair.</p><p>The neat part is keeping <b>two</b> variables for the dearest &mdash; the price to compare against, and the name to report. Update them together inside the same <code>if</code>, or you will report the wrong name.</p><p>His exam announcement names <i>associative array processing</i> in section IV specifically, so this shape is worth practising.</p></div></div><div class="q t-prob" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>Initials from a sentence</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L5 p26 + L4 p6&amp;ndash;8</span></span></div><p class="ask">Take <code>"bat cave dog egg"</code>. Split it into words, and for each word print its <b>first letter only</b> &mdash; in capitals if it is a b or a c, otherwise as it is. Then print how many letters are in the first word.</p><pre><code>$words = "bat cave dog egg";
+$list  = explode(" ", $words);
+$out   = "";
+
+for ($i = 0; $i &lt; count($list); $i++) {
+    $w     = $list[$i];
+    $first = substr($w, 0, 1);
+
+    if ($first == "b" || $first == "c") {
+        $out = $out . strtoupper($first) . " ";
+    } else {
+        $out = $out . $first . " ";
+    }
+}
+
+echo $out . "&lt;br&gt;";
+echo strlen($list[0]);</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p>Explode, loop, take one character:</p><pre class="out"><code>B C d e 
+letters in the first word: 3</code></pre><h4 class="why">Why</h4><p>Three of his ideas stacked, which is how a section IV question gets hard without needing anything new:</p><p><b>1.</b> <code>explode(" ", ...)</code> turns the sentence into an array of words.<br><b>2.</b> <code>substr($w, 0, 1)</code> takes the first character. <code>$w[0]</code> does the same, because a string can be indexed like an array.<br><b>3.</b> Build the answer up with <code>.</code> inside the loop and echo <b>once</b> at the end.</p><p><code>strlen($list[0])</code> is 3, the letters in <i>bat</i>. <code>count($list)</code> would have been 4, the number of words. <b>That pair is the trap</b> &mdash; strlen for strings, count for arrays.</p></div></div></section>
+
+<footer><p><a href="ch-database.html">&larr; Database</a> &middot; <a href="chapters.html">all chapters</a> &middot; <a href="ch-functions.html">Functions &rarr;</a></p>
+<p>He has published no solutions to anything. Every answer here was written to
+his material, and every output shown was produced by running the code.</p></footer>
+</div><script>
+function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
+a.classList.toggle('on');
+b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
+function all(){
+var tot=document.querySelectorAll('.ans').length;
+var on=document.querySelectorAll('.ans.on').length<tot;
+document.querySelectorAll('.ans').forEach(function(a){a.classList.toggle('on',on)});
+document.querySelectorAll('button.rv').forEach(function(b){
+ if(b.id!=='allb')b.textContent=on?'Hide answer':'Show answer'});
+document.getElementById('allb').textContent=on?'Hide all answers':'Show all answers';}
+</script></body></html>
