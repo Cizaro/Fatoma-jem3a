@@ -117,7 +117,7 @@ color:var(--d);font-size:14px}
 <nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
 
 <section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
-<div class="pdflist"><details class="pdf"><summary><span>Lesson 6 &mdash; Database Basics with MySQL (36 pages)</span><span class="hint"></span></summary><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson6-database.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/lesson6-database.pdf" title="Lesson 6 &amp;mdash; Database Basics with MySQL (36 pages)"></iframe></div></div></details><details class="pdf"><summary><span>MySQL Assignment I &mdash; Lab 1 and Lab 2 (6 pages)</span><span class="hint"></span></summary><div class="nopdf">Two labs in one file. Pages 1&ndash;3 are Lab 1, the Employees database. Pages 4&ndash;6 are Lab 2, the Student Enrollment System.</div><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/mysql-labs.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/mysql-labs.pdf" title="MySQL Assignment I &amp;mdash; Lab 1 and Lab 2 (6 pages)"></iframe></div></div></details></div>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 6 &mdash; Database Basics with MySQL (36 pages)</span><span class="hint"></span></summary><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson6-database.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/lesson6-database.pdf" title="Lesson 6 &amp;mdash; Database Basics with MySQL (36 pages)"></iframe></div></div></details><details class="pdf"><summary><span>MySQL Assignment I &mdash; Lab 1 and Lab 2 (6 pages)</span><span class="hint"></span></summary><div class="nopdf">Two labs in one file. Pages 1&ndash;3 are Lab 1, the Employees database. Pages 4&ndash;6 are Lab 2, the Student Enrollment System.</div><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/mysql-labs.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/mysql-labs.pdf" title="MySQL Assignment I &amp;mdash; Lab 1 and Lab 2 (6 pages)"></iframe></div></div></details><details class="pdf"><summary><span>Lesson 7 &mdash; Building a Dynamic Webpage with a MySQL Database (23 pages, 45 slides)</span><span class="hint"></span></summary><div class="nopdf"><b>This is the PHP-and-database file</b>, and it is where the <code>?</code> placeholder lives. Opens at page 13, the SQL injection section. <b>His own Lab 01 is on pages 19&ndash;22</b> &mdash; the screenshot still has his email in it.</div><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson7-dynamic.pdf#page=13" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/lesson7-dynamic.pdf#page=13" title="Lesson 7 &amp;mdash; Building a Dynamic Webpage with a MySQL Database (23 pages, 45 slides)"></iframe></div></div></details></div>
 <details class="pdf" id="vids"><summary>
 <span>His two videos &mdash; what is in them, start to finish</span>
 <span class="hint"></span></summary>
@@ -356,6 +356,54 @@ matter what is in it.</p></div></section>
 <tr><td><b>Video, Lesson 11/12</b></td><td><b>Intro to MySQL.</b> His SQL
  Summary slide, ORDER BY, COUNT(*), LIMIT, data types, and a full live
  walkthrough of Lab 1 in phpMyAdmin.</td></tr>
+<tr><td colspan="2" style="background:#11203a"><b>Lesson 7 &mdash;
+ the PHP side.</b> Page numbers below are the PDF's pages; each holds two
+ slides.</td></tr>
+<tr><td>L7 p2</td><td>The three PHP MySQL APIs &mdash; the old
+ <code>mysql</code> one, <b><code>mysqli</code></b>, and PDO. <b>You use
+ mysqli.</b></td></tr>
+<tr><td>L7 p3&ndash;6</td><td>Command line, phpMyAdmin, Workbench. <b>Skip
+ these</b> unless he asks which tools exist.</td></tr>
+<tr><td><b>L7 p7</b></td><td><b>The Database Connection Algorithm &mdash; his
+ five numbered steps.</b> Connect, handle errors, run the query, process the
+ results, close. <b>Every section IV database answer is these five
+ steps.</b></td></tr>
+<tr><td>L7 p8</td><td><code>mysqli_connect($host, $user, $pass, $database)</code>
+ side by side with the PDO version.</td></tr>
+<tr><td>L7 p9</td><td><b>Storing connection details</b> &mdash;
+ <code>define()</code> in a separate <code>config.php</code> rather than
+ hard-coding.</td></tr>
+<tr><td>L7 p10</td><td>Connection errors two ways:
+ <code>mysqli_connect_error()</code> and <code>mysqli_connect_errno()</code>.
+ His note: <b><code>die()</code> is equivalent to <code>exit()</code></b>.</td></tr>
+<tr><td>L7 p11</td><td><b>Execute the query.</b> <code>mysqli_query</code>
+ returns a <b>result set</b>, which he calls a cursor or pointer to the
+ data.</td></tr>
+<tr><td>L7 p12</td><td>Queries that return no data &mdash;
+ <code>mysqli_affected_rows()</code> after an UPDATE.</td></tr>
+<tr><td>L7 p13</td><td><b>Integrating user data.</b> The form value glued
+ straight into the SQL. His words: <i>while this does work, it opens our site
+ to one of the most common web security attacks</i>.</td></tr>
+<tr><td><b>L7 p14</b></td><td><b>The SQL injection illustration</b> &mdash; his
+ four-step diagram ending in <code>TRUNCATE TABLE Users #</code> and every
+ record gone. Then <b>Defend against attack</b>: sanitize, or use prepared
+ statements.</td></tr>
+<tr><td>L7 p15</td><td><code>mysqli_real_escape_string()</code>, and
+ <b>why prepared statements are better</b> &mdash; faster when repeated, and
+ sanitization is automatic.</td></tr>
+<tr><td><b>L7 p16</b></td><td><b>The prepared statement slide.</b>
+ <code>WHERE ID=?</code>, <code>mysqli_prepare</code>,
+ <code>mysqli_stmt_bind_param</code>, <code>mysqli_stmt_execute</code>. His own
+ comment names the letters: <b>s string, b blob, i int</b>.</td></tr>
+<tr><td>L7 p17</td><td>Two placeholder styles compared: <code>?</code> by
+ position, or named <code>:isbn</code>.</td></tr>
+<tr><td>L7 p18</td><td><b>Process query results</b> &mdash;
+ <code>mysqli_fetch_assoc</code> in a while loop. His note: <b>the keys match
+ the field names from the table</b>.</td></tr>
+<tr><td><b>L7 p19&ndash;22</b></td><td><b>Lab 01, the login page &mdash; his
+ own code, not the textbook's.</b> Login.html with fieldset, legend and label,
+ then Login.php in three steps. <b>It uses a prepared statement</b>, so the
+ defence and the lab are the same lesson.</td></tr>
 </table>
 <div class="vid"><b>The two videos he sent.</b> The long one is him doing
 <b>all of Lab 1 live in phpMyAdmin</b>, phase by phase &mdash; if she watches one
@@ -447,7 +495,48 @@ mysqli_stmt_bind_param($stmt, "s", $name);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 ?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>glued in  : 5 rows
-through ? : 0 rows</code></pre><div class="note">Someone typed <code>' OR '1'='1</code>. Glued in, it returns <b>every row in the table</b>. Through a <code>?</code> it returns none. &mdash; His slide prints <code>mysqli_stmt_bindm</code>; the real function is <code>mysqli_stmt_bind_param</code>.</div></div></section>
+through ? : 0 rows</code></pre><div class="note">Someone typed <code>' OR '1'='1</code>. Glued in, it returns <b>every row in the table</b>. Through a <code>?</code> it returns none. &mdash; His slide prints <code>mysqli_stmt_bindm</code>; the real function is <code>mysqli_stmt_bind_param</code>.</div><h3>Lab 01, his login page &mdash; L7 p19&ndash;22</h3><pre><code>&lt;!-- Login.html --&gt;
+&lt;form action="login.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Login Form&lt;/legend&gt;
+    &lt;p&gt;&lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label for="password"&gt;password&lt;/label&gt;
+    &lt;input type="password" name="password" required&gt;&lt;/p&gt;
+    &lt;input type="submit" value="login"&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;
+
+&lt;?php   // login.php
+$email    = $_POST['email'];
+$password = $_POST['password'];
+
+// Database connection here
+$con = new mysqli("localhost", "root", "", "database2");
+
+if ($con-&gt;connect_error) {
+    die("Failed to connect" . $con-&gt;connect_error);
+} else {
+    $st = $con-&gt;prepare("select * from registration where email=?");
+    $st-&gt;bind_param("s", $email);
+    $st-&gt;execute();
+    $st_result = $st-&gt;get_result();
+
+    if ($st_result-&gt;num_rows &gt; 0) {
+        $data = $st_result-&gt;fetch_assoc();
+        if ($data['password'] === $password) {
+            echo "&lt;h2&gt; Login Successfully&lt;/h2&gt;";
+        } else {
+            echo "&lt;h2&gt; Invalid Email or password &lt;/h2&gt;";
+        }
+    } else {
+        echo "&lt;h2&gt; Invalid Email and Password &lt;h2&gt;";
+    }
+}
+?&gt;</code></pre><p class="olabel">What it prints</p><pre class="out"><code>right email, right password  -&gt; Login Successfully
+right email, wrong password  -&gt; Invalid Email or password
+email not in the table       -&gt; Invalid Email and Password
+the classic injection string -&gt; Invalid Email and Password</code></pre><div class="note"><b>This is his own code, not the textbook's</b> &mdash; the phpMyAdmin screenshot on his slide still has his email in it. I rebuilt his <code>registration</code> table and ran all four cases.<br><br><b>Notice there are three different messages, not two.</b> Wrong password says <i>Invalid Email or password</i>; an email that is not in the table at all says <i>Invalid Email and Password</i>. The <code>num_rows</code> test is what separates them.</div></div></section>
 
 <section id="q"><h2 class="step"><span class="n">6</span>Solved questions</h2>
 <p><button class="rv" id="allb" onclick="all()">Show all answers</button></p>
@@ -530,7 +619,39 @@ SELECT full_name FROM employees WHERE salary &gt; 60000;</code></pre><button cla
 | Sarah Jones    |
 | Emily Davis    |
 | Jessica Wilson |
-+----------------+</code></pre><h4 class="why">Why</h4><p><b><code>COUNT(*)</code> returns one row with one number.</b> It is not a list, and it does not tell you <i>who</i> &mdash; only how many.</p><p>The <code>WHERE</code> does the same job in both: it filters first, and only then does <code>COUNT</code> count what is left. Drop the <code>WHERE</code> and you get 5.</p><p>His video slide uses <code>COUNT(*)</code> with a <code>WHERE</code> exactly like this.</p></div></div></section>
++----------------+</code></pre><h4 class="why">Why</h4><p><b><code>COUNT(*)</code> returns one row with one number.</b> It is not a list, and it does not tell you <i>who</i> &mdash; only how many.</p><p>The <code>WHERE</code> does the same job in both: it filters first, and only then does <code>COUNT</code> count what is left. Drop the <code>WHERE</code> and you get 5.</p><p>His video slide uses <code>COUNT(*)</code> with a <code>WHERE</code> exactly like this.</p></div></div><div class="q t-mcq" id="q13"><div class="qh"><span class="ttl"><span class="num">13.</span>What is the ? in a prepared statement?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">L7 p16</span></span></div><p class="ask">In <code>"SELECT Title FROM Books WHERE ID=?"</code>, what is the <code>?</code>?</p><ol class="ch" type="a"><li>A wildcard matching any single character</li><li>A placeholder for a value bound separately</li><li>A typing mistake for <code>%</code></li><li>A marker that the query may fail</li></ol><button class="rv" id="b13" onclick="rv(13)">Show answer</button><div class="ans" id="a13"><h4>Answer</h4><p><b>(b)</b> &mdash; a placeholder for a value that is sent separately and bound to the statement afterwards.</p><h4 class="why">Why</h4><p><b>That separation is the entire defence.</b> The query is sent to MySQL and compiled <i>first</i>, with a hole in it. The value goes afterwards and is only ever treated as a value, so it cannot turn into an instruction.</p><p><code>%</code> is the <code>LIKE</code> wildcard, which is a completely different thing &mdash; that is the trap here.</p><p>His slide gives the bind letters too: <b><code>s</code> string, <code>b</code> blob, <code>i</code> int</b>. One letter per <code>?</code>, in order.</p></div></div><div class="q t-tf" id="q14"><div class="qh"><span class="ttl"><span class="num">14.</span>Prepared statements are only about security</span><span><span class="kind k-tf">TF</span> <span class="ref">L7 p15</span></span></div><p class="ask"><b>True or false:</b> the only reason to use a prepared statement is to stop SQL injection.</p><button class="rv" id="b14" onclick="rv(14)">Show answer</button><div class="ans" id="a14"><h4>Answer</h4><p><b>False.</b> His slide leads with <b>performance</b>: a prepared statement is compiled and optimised once, so running it many times is faster. Sanitization is the second benefit, which he describes as coming <i>automatically</i> on top.</p><h4 class="why">Why</h4><p>His exact framing: <i>a prepared statement is actually a way to improve performance for queries that need to be executed multiple times &hellip; it also integrates sanitization into each user input automatically</i>.</p><p>So if he asks <i>why use a prepared statement</i>, the full-mark answer is <b>both</b>: faster when repeated, and safe from injection.</p></div></div><div class="q t-prob" id="q15"><div class="qh"><span class="ttl"><span class="num">15.</span>His login page, written from scratch</span><span><span class="kind k-prob">PROBLEM</span> <span class="ref">L7 p19&amp;ndash;22, Lab 01</span></span></div><p class="ask">Write the login page from his Lab 01: a form taking an email and a password, and PHP that checks them against a <code>registration</code> table. <b>Use a prepared statement</b>, and give a different message for a wrong password and for an email that is not registered.</p><pre><code>&lt;?php
+$email    = $_POST['email'];
+$password = $_POST['password'];
+
+$con = new mysqli("localhost", "root", "", "database2");
+
+if ($con-&gt;connect_error) {
+    die("Failed to connect" . $con-&gt;connect_error);
+} else {
+
+    $st = $con-&gt;prepare("select * from registration where email=?");
+    $st-&gt;bind_param("s", $email);
+    $st-&gt;execute();
+    $st_result = $st-&gt;get_result();
+
+    if ($st_result-&gt;num_rows &gt; 0) {
+
+        $data = $st_result-&gt;fetch_assoc();
+
+        if ($data['password'] === $password) {
+            echo "&lt;h2&gt; Login Successfully&lt;/h2&gt;";
+        } else {
+            echo "&lt;h2&gt; Invalid Email or password &lt;/h2&gt;";
+        }
+
+    } else {
+        echo "&lt;h2&gt; Invalid Email and Password &lt;h2&gt;";
+    }
+}
+?&gt;</code></pre><button class="rv" id="b15" onclick="rv(15)">Show answer</button><div class="ans" id="a15"><h4>Answer</h4><p>His own answer, in his object style:</p><pre class="out"><code>right email, right password  -&gt; Login Successfully
+right email, wrong password  -&gt; Invalid Email or password
+email not in the table       -&gt; Invalid Email and Password
+the classic injection string -&gt; Invalid Email and Password</code></pre><h4 class="why">Why</h4><p><b>This is the one question that joins every topic on his paper</b> &mdash; a form, <code>$_POST</code>, a connection, a prepared statement, <code>===</code>, and nested <code>if</code>. If you can write this page from memory you can write his section IV.</p><p><b>Why it is nested rather than one big condition:</b> the outer <code>if</code> asks <i>does this email exist</i>, the inner one asks <i>does the password match</i>. That is what lets him give two different messages.</p><p>He uses <b><code>===</code></b>, not <code>==</code>, on the password &mdash; the same operator his announcement singles out. With <code>==</code>, some odd pairs of strings compare equal and you have a way in.</p><p><b>This is object style</b> &mdash; <code>new mysqli</code> and <code>-&gt;</code> &mdash; while his Lesson 6 uses the procedural <code>mysqli_connect</code> style. <b>Both are on his material, and either should score.</b> Pick one and stay in it; mixing them in one answer is what loses marks.</p></div></div></section>
 
 <footer><p><a href="chapters.html">all chapters</a> &middot; <a href="ch-arrays.html">Arrays and strings &rarr;</a></p>
 <p>He has published no solutions to anything. Every answer here was written to
