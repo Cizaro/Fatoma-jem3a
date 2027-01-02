@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIT320 Final &mdash; everything, in order</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:36px 18px 60px}
+h1{font-size:28px;margin:0 0 6px}
+.meta{color:var(--d);font-size:15px;margin:0 0 4px}
+.count{display:inline-block;background:#2a2310;border:1px solid #6b5313;
+border-radius:6px;padding:6px 12px;margin:14px 0 22px;font-size:15px}
+.count b{color:var(--am)}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--pan);
+border:1px solid var(--b);border-radius:10px;padding:16px 18px;margin:12px 0}
+a.card:hover{border-color:var(--ac)}
+a.card .n{color:var(--ac);font-size:13px;font-weight:600;letter-spacing:.04em}
+a.card h2{font-size:19px;margin:3px 0 6px}
+a.card p{margin:0;color:var(--d);font-size:15px}
+.pair{display:flex;gap:12px}
+.pair a.card{flex:1}
+h3.grp{font-size:14px;color:var(--d);margin:30px 0 2px;
+text-transform:uppercase;letter-spacing:.06em}
+.old{font-size:15px;color:var(--d);margin:10px 0 0}
+.old a{color:var(--ac)}
+footer{margin-top:40px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+</style></head><body><div class="wrap">
+
+<h1>The final &mdash; in the order to do it</h1>
+<p class="meta">MIT320 Information Systems Development &middot; Wednesday
+14 January, 8:30 &middot; 90 minutes &middot; rooms C308 / C310 / C313 / C508</p>
+<p class="count"><b id="left"></b></p>
+
+<h3 class="grp">Read these two</h3>
+
+<a class="card" href="php-basics.html">
+  <span class="n">TOPICS 1&ndash;5</span>
+  <h2>PHP basics</h2>
+  <p>Syntax, control statements and loops, arrays, functions, forms. His
+     examples, plus every trap he sets. Every output on the page was produced by
+     running the code.</p>
+</a>
+
+<a class="card" href="db-basics.html">
+  <span class="n">TOPIC 6</span>
+  <h2>Database basics</h2>
+  <p>Create the table, SELECT, connect from PHP, insert / update / delete,
+     prepared statements &mdash; and both of his MySQL labs solved step by step.</p>
+</a>
+
+<h3 class="grp">Then work through these</h3>
+
+<a class="card" href="solved.html">
+  <span class="n">SECTION IV</span>
+  <h2>His twelve problems, solved</h2>
+  <p>Problems Set I and the Lesson 4 problem sheet, worked end to end. Run on a
+     real server with real form input, so the output shown is what the page
+     really prints.</p>
+</a>
+
+<h3 class="grp">Then sit these, one a day</h3>
+
+<div class="pair">
+<a class="card" href="mock-final-d.html">
+  <span class="n">90 MINUTES</span>
+  <h2>Paper D</h2>
+  <p>Leans on the database half.</p>
+</a>
+<a class="card" href="mock-final-e.html">
+  <span class="n">90 MINUTES</span>
+  <h2>Paper E</h2>
+  <p>Leans on the PHP half.</p>
+</a>
+</div>
+
+<p class="old">Three earlier papers are still here &mdash;
+<a href="mock-final-a.html">A</a>, <a href="mock-final-b.html">B</a>,
+<a href="mock-final-c.html">C</a> &mdash; written before his Lesson 6 and the
+two labs turned up, so they are thin on the database side. Use them for extra
+drilling once D and E are done. The older
+<a href="../final.html">full revision site</a> has the self-marking question
+bank if she wants more of it.</p>
+
+<footer>
+<p><b>His four sections:</b> I multiple choice &middot; II true or false, with a
+brief justification required for anything marked false &middot; III code output
+tracing &middot; IV practical coding problems.</p>
+<p><b>His six topics:</b> basic PHP syntax &middot; control statements and loops
+&middot; arrays &middot; using functions &middot; HTML forms and server-side
+processing &middot; SQL queries and MySQL integration.</p>
+<p><b>His pro-tips:</b> know GET from POST &middot; never write UPDATE or DELETE
+without a WHERE &middot; watch the semicolons and the dollar signs.</p>
+</footer>
+</div>
+<script>
+var exam = new Date(2027, 0, 14, 8, 30);
+var days = Math.ceil((exam - new Date()) / 86400000);
+document.getElementById('left').textContent =
+  days > 1  ? days + ' days to go' :
+  days === 1 ? 'tomorrow' :
+  days === 0 ? 'today' : 'good luck';
+</script>
+</body></html>

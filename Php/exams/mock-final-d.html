@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final D &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 70px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px}
+h1{font-size:27px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+nav.toc{margin:18px 0 8px;background:var(--pan);border:1px solid var(--b);
+border-radius:8px;padding:12px 16px;font-size:14px;line-height:2}
+nav.toc a{color:var(--ac);text-decoration:none;margin-right:16px;white-space:nowrap}
+nav.toc a:hover{text-decoration:underline}
+section{margin:40px 0 0}
+h2{font-size:21px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--b)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--ac)}
+h4{font-size:15px;margin:16px 0 4px;color:var(--d)}
+p.lead{color:var(--d)}
+p.exl{margin:14px 0 2px;font-size:15px}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+pre.out{border-color:#1f6f33;background:#0c1a10}
+pre.php{border-left:3px solid var(--ac)}
+pre.sql{border-left:3px solid var(--am)}
+pre.html{border-left:3px solid #a371f7}
+code{font:13.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+p code,li code,td code,h3 code,h4 code,summary code{background:#161b22;
+padding:1px 5px;border-radius:4px;font-size:13px;white-space:normal}
+table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.kv td,table.kv th{border:1px solid var(--b);padding:7px 10px;
+vertical-align:top;text-align:left}
+table.kv td:first-child{white-space:nowrap;color:var(--am);font-weight:600;width:1%}
+table.kv.plain td:first-child{color:var(--t);font-weight:400;white-space:normal}
+table.kv th{background:var(--pan);color:var(--d);font-size:13px}
+ol.steps,ul.why2{margin:8px 0 8px 20px;padding:0}
+ol.steps li,ul.why2 li{margin:5px 0}
+.task{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:2px 16px 12px;margin:18px 0}
+.task h3{margin-top:14px}
+p.ask{border-left:3px solid var(--d);padding:2px 0 2px 12px;color:var(--d);
+font-style:italic;margin:6px 0 10px}
+p.note{font-size:15px;margin:8px 0 0}
+.tip,.warn,.danger{border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+.tip{background:#0d1d2b;border:1px solid #1f4f7a}
+.warn{background:#2a2310;border:1px solid #6b5313}
+.danger{background:#2a1011;border:1px solid #6b2020}
+.tip h3,.warn h3,.danger h3{margin-top:4px;color:inherit;font-size:16px}
+details{margin:10px 0;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:var(--pan)}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+details[open] summary{margin-bottom:8px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+footer{margin-top:48px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+
+h2.sec{font-size:20px;margin:36px 0 4px;padding-top:14px;border-top:1px solid var(--b)}
+h2.sec span{color:var(--d);font-size:14px;font-weight:400;display:block}
+.q{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 16px;margin:14px 0}
+.qn{color:var(--ac);font-weight:600;font-size:14px}
+.qt{margin:6px 0 10px}
+.rule{background:#2a2310;border:1px solid #6b5313;border-radius:8px;
+padding:10px 14px;font-size:15px}
+.marks{margin-top:10px;font-size:14px;color:var(--d);
+border-left:3px solid var(--am);padding-left:10px}
+.rules{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:14px 18px;margin:18px 0;font-size:15px}
+.rules b{color:var(--am)}
+</style></head><body><div class="wrap">
+<header><h1>Mock Final D</h1>
+<p class="meta">MIT320 Information Systems Development &middot; 90 minutes &middot;
+his four sections, his six topics</p></header>
+<div class="rules">
+<p><b>Sit it properly.</b> Start the clock, no notes, no XAMPP, paper and pen
+for Section IV. Mark Sections I and II as you go &mdash; the reason appears with
+the answer. Check Sections III and IV only at the end.</p>
+<p><b>Paper D leans on the database half</b> &mdash; his Lesson 6 and the two MySQL labs, which arrived after papers A, B and C were written. Sit this one after you have read the database page.</p>
+<p class="meta">Every tracing answer on this paper was produced by running the
+code on PHP 8.2, and every SQL answer by running the query. The small grey tag
+on each question says which of his lessons it came from.</p>
+</div>
+<h2 class="sec" id="s1">Section I &mdash; Multiple choice <span>12 marks &middot; pick one</span></h2>
+<div class="q"><div class="qn">1<span class="src">L06 p3</span></div><div class="qt">Which four operations does CRUD stand for?</div><button class="opt" data-j="0" onclick="mark('m',0,0,this)">Create, Read, Update, Delete</button><button class="opt" data-j="1" onclick="mark('m',0,1,this)">Connect, Run, Update, Drop</button><button class="opt" data-j="2" onclick="mark('m',0,2,this)">Create, Retrieve, Undo, Delete</button><button class="opt" data-j="3" onclick="mark('m',0,3,this)">Count, Read, Union, Delete</button><div class="why" id="w-m0">Create adds, Read requests, Update modifies, Delete removes. Watch the SQL words though: the one for Read is <b>SELECT</b>.</div></div>
+<div class="q"><div class="qn">2<span class="src">L06 p12</span></div><div class="qt">What guarantees that no two rows in a table are the same record?</div><button class="opt" data-j="0" onclick="mark('m',1,0,this)">The primary key</button><button class="opt" data-j="1" onclick="mark('m',1,1,this)">The table index</button><button class="opt" data-j="2" onclick="mark('m',1,2,this)">The AUTO_INCREMENT setting</button><button class="opt" data-j="3" onclick="mark('m',1,3,this)">The data dictionary</button><div class="why" id="w-m1">The primary key is a <b>constraint</b>, and the constraint is what performs the uniqueness test. An index only makes retrieval faster &mdash; it does not ensure uniqueness. That pair is his favourite trap.</div></div>
+<div class="q"><div class="qn">3<span class="src">Lab 1 T6</span></div><div class="qt">The employees table holds John Smith, Sarah Jones, Mike Brown, Emily Davis and Jessica Wilson. How many rows does this return?</div><pre class="sql"><code>SELECT * FROM employees WHERE full_name LIKE &#x27;J%&#x27;;</code></pre><button class="opt" data-j="0" onclick="mark('m',2,0,this)">1</button><button class="opt" data-j="1" onclick="mark('m',2,1,this)">2</button><button class="opt" data-j="2" onclick="mark('m',2,2,this)">3</button><button class="opt" data-j="3" onclick="mark('m',2,3,this)">0</button><div class="why" id="w-m2"><code>'J%'</code> means J followed by anything, so it matches <b>John Smith and Jessica Wilson</b> &mdash; two rows. Answering one is the mistake the task is designed to catch.</div></div>
+<div class="q"><div class="qn">4<span class="src">Lab 1 T8</span></div><div class="qt">Which of these changes exactly one row?</div><button class="opt" data-j="0" onclick="mark('m',3,0,this)">UPDATE employees SET salary = 60000 WHERE id = 3;</button><button class="opt" data-j="1" onclick="mark('m',3,1,this)">UPDATE employees SET salary = 60000;</button><button class="opt" data-j="2" onclick="mark('m',3,2,this)">UPDATE employees SET salary = 60000 WHERE salary &lt; 60000;</button><button class="opt" data-j="3" onclick="mark('m',3,3,this)">UPDATE employees WHERE id = 3 SET salary = 60000;</button><div class="why" id="w-m3">The id is unique, so <code>WHERE id = 3</code> reaches one row. The second has no WHERE and changes every row. The third changes every row under 60000. The fourth is not valid SQL &mdash; SET comes before WHERE.</div></div>
+<div class="q"><div class="qn">5<span class="src">L07 p7</span></div><div class="qt">What are the five steps of his database connection algorithm, in order?</div><button class="opt" data-j="0" onclick="mark('m',4,0,this)">Connect, handle errors, execute the query, process the results, free resources and close</button><button class="opt" data-j="1" onclick="mark('m',4,1,this)">Open, select, fetch, print, exit</button><button class="opt" data-j="2" onclick="mark('m',4,2,this)">Connect, execute, close, process, free</button><button class="opt" data-j="3" onclick="mark('m',4,3,this)">Import, connect, query, commit, close</button><div class="why" id="w-m4">He can ask for these as words with no code at all. Learn them as a list.</div></div>
+<div class="q"><div class="qn">6<span class="src">L07 p29</span></div><div class="qt">Which PHP function sanitises a user input before it goes into a MySQL query?</div><button class="opt" data-j="0" onclick="mark('m',5,0,this)">mysqli_real_escape_string()</button><button class="opt" data-j="1" onclick="mark('m',5,1,this)">htmlspecialchars()</button><button class="opt" data-j="2" onclick="mark('m',5,2,this)">mysqli_clean()</button><button class="opt" data-j="3" onclick="mark('m',5,3,this)">strip_tags()</button><div class="why" id="w-m5">That is the one he names, alongside PDO's <code>quote()</code>. His slide calls sanitising <i>quick and easy</i> and prepared statements <i>better in general</i>.</div></div>
+<div class="q"><div class="qn">7<span class="src">L05</span></div><div class="qt">Which sort keeps each value attached to its own key?</div><button class="opt" data-j="0" onclick="mark('m',6,0,this)">asort()</button><button class="opt" data-j="1" onclick="mark('m',6,1,this)">sort()</button><button class="opt" data-j="2" onclick="mark('m',6,2,this)">rsort()</button><button class="opt" data-j="3" onclick="mark('m',6,3,this)">array_reverse()</button><div class="why" id="w-m6">The <b>a</b> is for association. Plain <code>sort()</code> throws the keys away and renumbers from 0, which wrecks an associative array.</div></div>
+<div class="q"><div class="qn">8<span class="src">L04 p13</span></div><div class="qt">What does this print?</div><pre class="php"><code>function doubleIt($n) { $n = $n * 2; }
+$val = 10;
+doubleIt($val);
+echo $val;</code></pre><button class="opt" data-j="0" onclick="mark('m',7,0,this)">10</button><button class="opt" data-j="1" onclick="mark('m',7,1,this)">20</button><button class="opt" data-j="2" onclick="mark('m',7,2,this)">nothing</button><button class="opt" data-j="3" onclick="mark('m',7,3,this)">an error</button><div class="why" id="w-m7">Call by value: the function works on a <b>copy</b>, so the original is untouched. To change it you would write <code>&amp;$n</code> in the definition, or return the new value and assign it.</div></div>
+<div class="q"><div class="qn">9<span class="src">L03</span></div><div class="qt">Which of these joins two pieces of text in PHP?</div><button class="opt" data-j="0" onclick="mark('m',8,0,this)">$a . $b</button><button class="opt" data-j="1" onclick="mark('m',8,1,this)">$a + $b</button><button class="opt" data-j="2" onclick="mark('m',8,2,this)">$a &amp; $b</button><button class="opt" data-j="3" onclick="mark('m',8,3,this)">$a ++ $b</button><div class="why" id="w-m8">PHP concatenates with a dot. <code>+</code> is arithmetic only, and on PHP 8 using it on text is a fatal TypeError.</div></div>
+<div class="q"><div class="qn">10<span class="src">Set I P1</span></div><div class="qt">A form is written as <code>&lt;input type="text" name="num1"&gt;</code> inside a <code>method="POST"</code> form. How does the PHP read it?</div><button class="opt" data-j="0" onclick="mark('m',9,0,this)">$_POST['num1']</button><button class="opt" data-j="1" onclick="mark('m',9,1,this)">$_GET['num1']</button><button class="opt" data-j="2" onclick="mark('m',9,2,this)">$num1</button><button class="opt" data-j="3" onclick="mark('m',9,3,this)">$_POST[0]</button><div class="why" id="w-m9">The <code>name</code> attribute is the only link between the two sides, and the method decides which array it lands in. Spell it identically, capitals included.</div></div>
+<div class="q"><div class="qn">11<span class="src">L07 p18</span></div><div class="qt">A SELECT runs successfully but matches no rows. What does <code>if ($result)</code> do?</div><button class="opt" data-j="0" onclick="mark('m',10,0,this)">It is true &mdash; the query succeeded, it just found nothing</button><button class="opt" data-j="1" onclick="mark('m',10,1,this)">It is false, because there are no rows</button><button class="opt" data-j="2" onclick="mark('m',10,2,this)">It raises a warning</button><button class="opt" data-j="3" onclick="mark('m',10,3,this)">It returns null</button><div class="why" id="w-m10">An empty result set is still a result set, so it is truthy. The only thing that tells you whether anything matched is <code>mysqli_num_rows()</code>. 'Did it work' and 'did it find anything' are two different questions.</div></div>
+<div class="q"><div class="qn">12<span class="src">L06 p30</span></div><div class="qt">What is a view?</div><button class="opt" data-j="0" onclick="mark('m',11,0,this)">A saved query that behaves like a read-only table</button><button class="opt" data-j="1" onclick="mark('m',11,1,this)">A stored procedure that updates several tables</button><button class="opt" data-j="2" onclick="mark('m',11,2,this)">A copy of a table kept for backup</button><button class="opt" data-j="3" onclick="mark('m',11,3,this)">The phpMyAdmin screen that shows a table</button><div class="why" id="w-m11">A view can only select. If data has to change, that is a procedure's job &mdash; that distinction is the examinable half.</div></div>
+<h2 class="sec" id="s2">Section II &mdash; True or false <span>7 marks &middot; a false answer needs a one-line reason</span></h2>
+<p class="rule">He says it in the announcement: <b>a brief justification is required for every statement you mark false</b>. Write the reason before you click.</p>
+<div class="q"><div class="qn">1<span class="src">Lab 1 T9</span></div><div class="qt">An <code>UPDATE</code> without a <code>WHERE</code> clause changes every row in the table.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',0,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',0,1,this)">False</button></div><div class="why" id="w-t0"><b>True</b>, and he puts a CRITICAL WARNING box on it in both labs. The same is true of <code>DELETE FROM employees;</code> with no WHERE &mdash; it empties the table, with no undo.</div></div>
+<div class="q"><div class="qn">2<span class="src">L06 p15</span></div><div class="qt">A table index guarantees that every row in the table is unique.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',1,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',1,1,this)">False</button></div><div class="why" id="w-t1"><b>False.</b> An index makes searching and sorting faster. Uniqueness is enforced by the <b>primary key</b>, which is a constraint.</div></div>
+<div class="q"><div class="qn">3<span class="src">Lab 1 T3</span></div><div class="qt">You leave the <code>id</code> column out of an INSERT because it is set to AUTO_INCREMENT.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',2,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',2,1,this)">False</button></div><div class="why" id="w-t2"><b>True.</b> MySQL supplies the next unused number itself. That is exactly why his Task 3 command lists only the other three columns.</div></div>
+<div class="q"><div class="qn">4<span class="src">Lab 1 T9</span></div><div class="qt">After you delete the row with id 1, the next row you insert will be given id 1 again.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',3,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',3,1,this)">False</button></div><div class="why" id="w-t3"><b>False.</b> Auto-increment never goes back and fills a gap &mdash; the new row gets the next unused number. The hole is permanent.</div></div>
+<div class="q"><div class="qn">5<span class="src">Lab 2 S8</span></div><div class="qt">To find the students who have no email recorded you write <code>WHERE email = NULL</code>.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',4,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',4,1,this)">False</button></div><div class="why" id="w-t4"><b>False.</b> It must be <code>IS NULL</code>. NULL is the absence of a value, so nothing is ever equal to it &mdash; <code>= NULL</code> returns zero rows and gives no error, which is what makes it dangerous.</div></div>
+<div class="q"><div class="qn">6<span class="src">L07 p30</span></div><div class="qt">A prepared statement protects against SQL injection because the value never becomes part of the SQL text.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',5,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',5,1,this)">False</button></div><div class="why" id="w-t5"><b>True.</b> The query and the value travel separately, so an input like <code>' OR '1'='1</code> is treated as an ordinary piece of text that simply matches nothing.</div></div>
+<div class="q"><div class="qn">7<span class="src">L03</span></div><div class="qt"><code>empty("0")</code> is false, because the string is not empty.</div><div class="tfrow"><button class="opt" data-j="0" onclick="mark('t',6,0,this)">True</button><button class="opt" data-j="1" onclick="mark('t',6,1,this)">False</button></div><div class="why" id="w-t6"><b>False.</b> <code>"0"</code> is one of PHP's falsy values, so <code>empty("0")</code> is <b>true</b>. That is why you should not use <code>empty()</code> to check a number field &mdash; a genuine zero would be rejected.</div></div>
+<h2 class="sec" id="s3">Section III &mdash; What does it print? <span>6 marks &middot; write the exact output</span></h2>
+<div class="q"><div class="qn">1<span class="src">Lab 1 T7</span></div><div class="qt">The five employees are loaded as in his Task 3. What does the client show?</div><pre class="sql"><code>SELECT full_name, salary FROM employees ORDER BY salary DESC LIMIT 2;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a0')">Show the output</button><div class="ans" id="a0"><pre class="out"><code>+-------------+--------+
+| full_name   | salary |
++-------------+--------+
+| Emily Davis |  85000 |
+| Sarah Jones |  72000 |
++-------------+--------+</code></pre><p class="note">ORDER BY happens first, LIMIT takes the top of the sorted list. Swap DESC for ASC and you get the two lowest paid instead.</p></div></div>
+<div class="q"><div class="qn">2<span class="src">Lab 1 T8</span></div><div class="qt">Starting from the same five rows:</div><pre class="sql"><code>UPDATE employees SET department = &#x27;Management&#x27; WHERE id = 3;
+SELECT id, full_name, department FROM employees;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a1')">Show the output</button><div class="ans" id="a1"><pre class="out"><code>+----+----------------+------------+
+| id | full_name      | department |
++----+----------------+------------+
+|  1 | John Smith     | Sales      |
+|  2 | Sarah Jones    | Marketing  |
+|  3 | Mike Brown     | Management |
+|  4 | Emily Davis    | IT         |
+|  5 | Jessica Wilson | Marketing  |
++----+----------------+------------+</code></pre><p class="note">Only id 3 moves. Everything else is exactly as it was.</p></div></div>
+<div class="q"><div class="qn">3<span class="src">L07 p18</span></div><pre class="php"><code>&lt;?php
+$conn = mysqli_connect(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;mit320_lab&quot;);
+$r = mysqli_query($conn, &quot;SELECT * FROM employees WHERE department = &#x27;Sales&#x27;&quot;);
+echo mysqli_num_rows($r) . &quot;\n&quot;;
+while ($row = mysqli_fetch_assoc($r)) { echo $row[&quot;full_name&quot;] . &quot;\n&quot;; }
+while ($row = mysqli_fetch_assoc($r)) { echo &quot;again: &quot; . $row[&quot;full_name&quot;] . &quot;\n&quot;; }
+echo &quot;end&quot;;
+?&gt;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a2')">Show the output</button><div class="ans" id="a2"><pre class="out"><code>2
+John Smith
+Mike Brown
+end</code></pre><p class="note">The second loop prints nothing. Every fetch moves the pointer forward and the first loop ran it to the end &mdash; a result set can be walked once.</p></div></div>
+<div class="q"><div class="qn">4<span class="src">L05</span></div><pre class="php"><code>&lt;?php
+$q = array(&quot;pen&quot;, &quot;book&quot;, &quot;bag&quot;, &quot;ink&quot;);
+array_shift($q);
+$q[] = &quot;pad&quot;;
+print_r($q);
+echo count($q);
+?&gt;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a3')">Show the output</button><div class="ans" id="a3"><pre class="out"><code>Array
+(
+    [0] =&gt; book
+    [1] =&gt; bag
+    [2] =&gt; ink
+    [3] =&gt; pad
+)
+4</code></pre><p class="note"><code>array_shift</code> removes the first item <b>and renumbers</b> the rest from 0, so the appended item lands at key 3, not 4.</p></div></div>
+<div class="q"><div class="qn">5<span class="src">L04 p12</span></div><pre class="php"><code>&lt;?php
+function tax($amount, $rate = 11) {
+    return $amount * $rate / 100;
+}
+echo tax(200) . &quot;\n&quot;;
+echo tax(200, 5) . &quot;\n&quot;;
+echo tax(200, 0);
+?&gt;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a4')">Show the output</button><div class="ans" id="a4"><pre class="out"><code>22
+10
+0</code></pre><p class="note">The default is used only when the argument is left out. Passing 0 passes 0 &mdash; it does not fall back to the default.</p></div></div>
+<div class="q"><div class="qn">6<span class="src">L03</span></div><pre class="php"><code>&lt;?php
+$i = 1;
+$total = 0;
+while ($i &lt;= 6) {
+    if ($i % 2 == 0) { $i++; continue; }
+    $total = $total + $i;
+    $i++;
+}
+echo $total;
+?&gt;</code></pre><textarea rows="4" placeholder="your answer"></textarea><button class="rev" onclick="reveal('a5')">Show the output</button><div class="ans" id="a5"><pre class="out"><code>9</code></pre><p class="note">Only the odd numbers are added: 1 + 3 + 5. Note the <code>$i++</code> before the <code>continue</code> &mdash; without it the loop would never end.</p></div></div>
+<h2 class="sec" id="s4">Section IV &mdash; Write the code <span>3 questions &middot; paper and pen</span></h2>
+<div class="q"><div class="qn">Problem 1<span class="src">Lab 1 &middot; Phases 1&ndash;4</span></div><div class="qt">A company keeps its staff in a database called <code>company_db</code>. Write the SQL to: (a) create a table <code>employees</code> with an auto-incrementing <code>id</code> as the primary key, a <code>full_name</code>, a <code>department</code> and a <code>salary</code>; (b) insert two employees in a single statement; (c) list the names and salaries of everyone in Sales, highest paid first; (d) give the employee with id 2 a salary of 70000; (e) remove the employee with id 1.</div><button class="rev" onclick="reveal('p0')">Show a model answer</button><div class="ans" id="p0"><pre class="sql"><code>-- (a)
+CREATE TABLE employees (
+  id          INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name   VARCHAR(100),
+  department  VARCHAR(50),
+  salary      INT(12)
+);
+
+-- (b)
+INSERT INTO employees (full_name, department, salary)
+VALUES (&#x27;Rana Saad&#x27;, &#x27;Sales&#x27;, 61000),
+       (&#x27;Omar Khoury&#x27;, &#x27;IT&#x27;, 74000);
+
+-- (c)
+SELECT full_name, salary
+FROM employees
+WHERE department = &#x27;Sales&#x27;
+ORDER BY salary DESC;
+
+-- (d)
+UPDATE employees SET salary = 70000 WHERE id = 2;
+
+-- (e)
+DELETE FROM employees WHERE id = 1;</code></pre><div class="marks">Marks go on: the <code>id</code> being INT, PRIMARY KEY and AUTO_INCREMENT; the <code>id</code> column being <b>left out</b> of the INSERT; single quotes on the text and none on the numbers; one INSERT with two bracketed groups rather than two statements; and the <code>WHERE</code> on both (d) and (e). Losing the WHERE is the biggest single loss on this question.</div></div></div>
+<div class="q"><div class="qn">Problem 2<span class="src">L07 Lab 01 &middot; L06 p43</span></div><div class="qt">Write a PHP page with a form that asks for a department name and, when the button is clicked, lists every employee in that department with their salary. Use a prepared statement. If nobody works there, say so.</div><button class="rev" onclick="reveal('p1')">Show a model answer</button><div class="ans" id="p1"><pre class="php"><code>&lt;form method=&quot;POST&quot;&gt;
+    Department: &lt;input type=&quot;text&quot; name=&quot;dept&quot;&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Search&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;submit&#x27;])) {
+
+    // 1. connect
+    $conn = mysqli_connect(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;company_db&quot;);
+
+    // 2. handle connection errors
+    if (!$conn) {
+        die(&quot;Connection failed: &quot; . mysqli_connect_error());
+    }
+
+    $dept = $_POST[&#x27;dept&#x27;];
+
+    // 3. execute the query - prepared, so the input is never part of the SQL
+    $stmt = mysqli_prepare($conn,
+        &quot;SELECT full_name, salary FROM employees WHERE department = ?&quot;);
+    mysqli_stmt_bind_param($stmt, &quot;s&quot;, $dept);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    // 4. process the results
+    if (mysqli_num_rows($result) &gt; 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo &quot;&lt;p&gt;&quot; . $row[&#x27;full_name&#x27;] . &quot; - &quot; . $row[&#x27;salary&#x27;] . &quot;&lt;/p&gt;&quot;;
+        }
+    } else {
+        echo &quot;&lt;p&gt;No employees in that department.&lt;/p&gt;&quot;;
+    }
+
+    // 5. free resources and close
+    mysqli_close($conn);
+}
+?&gt;</code></pre><div class="marks">This is his five-step algorithm with a form bolted on the front, and writing the five comments is free marks. Watch: the submit button needs a <code>name</code> for <code>isset</code> to test; the <code>?</code> with <code>"s"</code> bound to it, not the variable pasted into the string; <code>num_rows</code> &mdash; not <code>if ($result)</code> &mdash; to decide whether anything matched; and <code>fetch_assoc</code> inside a <code>while</code>, because one call gives one row. The object-oriented spelling (<code>$con->prepare</code>, <code>$st->bind_param</code>, <code>$st->get_result</code>) is equally his and equally correct.</div></div></div>
+<div class="q"><div class="qn">Problem 3<span class="src">L04 Problem 7 &middot; L04 p12</span></div><div class="qt">Write a PHP program with one input box and two buttons, Even/Odd and Prime. Each check is a separate function that returns true or false. The page prints a sentence saying what the number is. Reject anything that is not a number.</div><button class="rev" onclick="reveal('p2')">Show a model answer</button><div class="ans" id="p2"><pre class="php"><code>&lt;?php
+function isEven($n) {
+    if ($n % 2 == 0) {
+        return true;
+    }
+    return false;
+}
+
+function isPrime($n) {
+    if ($n &lt; 2) {
+        return false;
+    }
+    for ($i = 2; $i &lt;= $n / 2; $i++) {
+        if ($n % $i == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Enter a number &lt;input type=&quot;number&quot; name=&quot;num&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;ODD&quot;&gt;Odd / Even&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;PRI&quot;&gt;Prime&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $num = $_POST[&quot;num&quot;];
+    $bt  = $_POST[&quot;bt&quot;];
+
+    if (!is_numeric($num)) {
+        echo &quot;Please enter a number.&quot;;
+    } else if ($bt == &quot;ODD&quot;) {
+        if (isEven($num)) {
+            echo $num . &quot; is an Even number&quot;;
+        } else {
+            echo $num . &quot; is an Odd number&quot;;
+        }
+    } else if ($bt == &quot;PRI&quot;) {
+        if (isPrime($num)) {
+            echo $num . &quot; is a Prime number&quot;;
+        } else {
+            echo $num . &quot; is NOT a Prime number&quot;;
+        }
+    }
+}
+?&gt;</code></pre><div class="marks">The shape is his: both buttons share <code>name="bt"</code> with different values, so one <code>isset($_POST["bt"])</code> covers the lot and an <code>else if</code> ladder picks the action. Each function <b>returns</b> true or false and does no echoing &mdash; the printing happens once, outside. His own definitions: even means divisible by 2; prime means divisible only by 1 and itself, and <b>0 and 1 are not prime</b>, which is what the <code>$n &lt; 2</code> line is for.</div></div></div>
+<footer><p><a href="php-basics.html">PHP basics</a> &middot;
+<a href="db-basics.html">Database basics</a> &middot;
+<a href="solved.html">Solved questions</a> &middot;
+<a href="index.html">all the finals material</a></p></footer>
+</div>
+<div class="score"><span id="sc"></span>
+<span><span class="time" id="clock">90:00</span>
+<button id="tbtn" onclick="startTimer()">Start 90 min</button></span></div>
+<script>
+var DATA = {"m": [{"a": 0}, {"a": 0}, {"a": 1}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}, {"a": 0}], "t": [{"a": 0}, {"a": 1}, {"a": 0}, {"a": 1}, {"a": 1}, {"a": 0}, {"a": 1}]};
+var done = {}, right = 0;
+function mark(sec,i,j,el){
+  var k = sec+i; if(done[k]) return; done[k]=1;
+  var it = DATA[sec][i], ok = (j === it.a);
+  if(ok) right++;
+  var bs = el.parentNode.getElementsByTagName('button');
+  for(var n=0;n<bs.length;n++){
+    if(bs[n].dataset.j == it.a) bs[n].className='opt right';
+    else if(bs[n]===el) bs[n].className='opt wrong';
+  }
+  document.getElementById('w-'+sec+i).className='why on';
+  score();
+}
+function reveal(id){
+  var e=document.getElementById(id);
+  e.className = e.className.indexOf('on')<0 ? 'ans on' : 'ans';
+}
+function score(){
+  var tot = DATA.m.length + DATA.t.length, ans = Object.keys(done).length;
+  document.getElementById('sc').innerHTML =
+    '<b>'+right+'</b> right of '+ans+' answered  \u00b7  '+(tot-ans)+' left';
+}
+var t0=null, tick=null;
+function startTimer(){
+  if(tick){clearInterval(tick);tick=null;
+    document.getElementById('tbtn').textContent='Start 90 min';
+    document.getElementById('clock').textContent='90:00';return;}
+  t0 = Date.now()+90*60*1000;
+  document.getElementById('tbtn').textContent='Stop';
+  tick = setInterval(function(){
+    var s = Math.round((t0-Date.now())/1000);
+    if(s<=0){clearInterval(tick);tick=null;
+      document.getElementById('clock').textContent="time's up";return;}
+    var m = Math.floor(s/60); s = s%60;
+    document.getElementById('clock').textContent = m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+score();
+</script></body></html>

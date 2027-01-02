@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>His problems, solved &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 70px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px}
+h1{font-size:27px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+nav.toc{margin:18px 0 8px;background:var(--pan);border:1px solid var(--b);
+border-radius:8px;padding:12px 16px;font-size:14px;line-height:2}
+nav.toc a{color:var(--ac);text-decoration:none;margin-right:16px;white-space:nowrap}
+nav.toc a:hover{text-decoration:underline}
+section{margin:40px 0 0}
+h2{font-size:21px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--b)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--ac)}
+h4{font-size:15px;margin:16px 0 4px;color:var(--d)}
+p.lead{color:var(--d)}
+p.exl{margin:14px 0 2px;font-size:15px}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+pre.out{border-color:#1f6f33;background:#0c1a10}
+pre.php{border-left:3px solid var(--ac)}
+pre.sql{border-left:3px solid var(--am)}
+pre.html{border-left:3px solid #a371f7}
+code{font:13.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+p code,li code,td code,h3 code,h4 code,summary code{background:#161b22;
+padding:1px 5px;border-radius:4px;font-size:13px;white-space:normal}
+table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.kv td,table.kv th{border:1px solid var(--b);padding:7px 10px;
+vertical-align:top;text-align:left}
+table.kv td:first-child{white-space:nowrap;color:var(--am);font-weight:600;width:1%}
+table.kv.plain td:first-child{color:var(--t);font-weight:400;white-space:normal}
+table.kv th{background:var(--pan);color:var(--d);font-size:13px}
+ol.steps,ul.why2{margin:8px 0 8px 20px;padding:0}
+ol.steps li,ul.why2 li{margin:5px 0}
+.task{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:2px 16px 12px;margin:18px 0}
+.task h3{margin-top:14px}
+p.ask{border-left:3px solid var(--d);padding:2px 0 2px 12px;color:var(--d);
+font-style:italic;margin:6px 0 10px}
+p.note{font-size:15px;margin:8px 0 0}
+.tip,.warn,.danger{border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+.tip{background:#0d1d2b;border:1px solid #1f4f7a}
+.warn{background:#2a2310;border:1px solid #6b5313}
+.danger{background:#2a1011;border:1px solid #6b2020}
+.tip h3,.warn h3,.danger h3{margin-top:4px;color:inherit;font-size:16px}
+details{margin:10px 0;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:var(--pan)}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+details[open] summary{margin-bottom:8px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+footer{margin-top:48px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+</style></head><body><div class="wrap">
+<header><h1>His problems, solved</h1><p class="meta">MIT320 &middot; the twelve problems he actually set &mdash; Problems Set I (five) and the Lesson 4 problem sheet (seven).<br>Every answer below was run on a real PHP 8.2 server with real form input, and the output shown is what the page actually produced.</p></header>
+<nav class="toc"><a href="#set1">Problems Set I &mdash; his five</a>
+<a href="#l04">Lesson 4 &mdash; his seven problems</a></nav>
+<section id="set1"><h2>Problems Set I &mdash; his five</h2>
+<div class="warn"><b>Read this once.</b> He has never handed out solutions to
+any of these. Every answer below was written <b>to his problem statement</b>, in
+the style of the code he does show &mdash; the login page in Lesson 7, and the
+worked examples in his Lesson 4 deck. They are not his answers, and nobody
+should tell you otherwise. Three files on this laptop look like his answer keys
+and are not; they were generated here.</div>
+
+<p class="lead">The sheet with <b>RABIH@TARRAF</b> in the header. Problem I is
+really three problems: the same calculator written three ways, so he can ask you
+to tell hardcoded, GET and POST apart.</p>
+<div class="task" id="s1p1a"><h3>Problem I, approach 1 &mdash; hardcoded<span class="src">Set I p1</span></h3><p class="ask">Define two numbers as ordinary variables inside the script, then render the sum, product, difference and quotient into the page with echo.</p><pre class="php"><code>&lt;h2&gt;Basic Arithmetic Calculator&lt;/h2&gt;
+
+&lt;?php
+$num1 = 100;
+$num2 = 10;
+
+echo &quot;&lt;p&gt;Sum = &quot;        . ($num1 + $num2) . &quot;&lt;/p&gt;&quot;;
+echo &quot;&lt;p&gt;Difference = &quot; . ($num1 - $num2) . &quot;&lt;/p&gt;&quot;;
+echo &quot;&lt;p&gt;Product = &quot;    . ($num1 * $num2) . &quot;&lt;/p&gt;&quot;;
+echo &quot;&lt;p&gt;Quotient = &quot;   . ($num1 / $num2) . &quot;&lt;/p&gt;&quot;;
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">no input - runs on load</span></p><pre class="out"><code>Basic Arithmetic Calculator
+
+Sum = 110
+Difference = 90
+Product = 1000
+Quotient = 10</code></pre><div class="marks">Brackets round each calculation. Without them <code>"Sum = " . $num1 + $num2</code> concatenates first and then tries to add a number to a string, which on PHP 8 is a fatal error.</div></div><div class="task" id="s1p1b"><h3>Problem I, approach 2 &mdash; GET, through the URL<span class="src">Set I p1</span></h3><p class="ask">Take the two numbers from URL query parameters &mdash; his example is <code>&amp;num1=100&amp;num2=10</code> &mdash; using $_GET.</p><pre class="php"><code>&lt;h2&gt;Calculator - GET&lt;/h2&gt;
+
+&lt;?php
+if (isset($_GET[&#x27;num1&#x27;]) &amp;&amp; isset($_GET[&#x27;num2&#x27;])) {
+
+    $num1 = $_GET[&#x27;num1&#x27;];
+    $num2 = $_GET[&#x27;num2&#x27;];
+
+    echo &quot;&lt;p&gt;Sum = &quot;        . ($num1 + $num2) . &quot;&lt;/p&gt;&quot;;
+    echo &quot;&lt;p&gt;Difference = &quot; . ($num1 - $num2) . &quot;&lt;/p&gt;&quot;;
+    echo &quot;&lt;p&gt;Product = &quot;    . ($num1 * $num2) . &quot;&lt;/p&gt;&quot;;
+
+    if ($num2 == 0) {
+        echo &quot;&lt;p&gt;Quotient = cannot divide by zero&lt;/p&gt;&quot;;
+    } else {
+        echo &quot;&lt;p&gt;Quotient = &quot; . ($num1 / $num2) . &quot;&lt;/p&gt;&quot;;
+    }
+
+} else {
+    echo &quot;&lt;p&gt;Add ?num1=100&amp;num2=10 to the address.&lt;/p&gt;&quot;;
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">?num1=100&amp;num2=10</span></p><pre class="out"><code>Calculator - GET
+
+Sum = 110
+Difference = 90
+Product = 1000
+Quotient = 10</code></pre><div class="marks"><code>isset</code> on <b>both</b> values, or the first visit throws undefined-index warnings. The divide-by-zero guard costs one line and he notices it. Nothing here is private, which is exactly why GET is acceptable for this one.</div></div><div class="task" id="s1p1c"><h3>Problem I, approach 3 &mdash; POST, through a form<span class="src">Set I p1</span></h3><p class="ask">An HTML form with <code>method="POST"</code>, text fields and action buttons ADD, SUB, MULT and DIV. Output in the form <i>The result = 115</i>.</p><pre class="php"><code>&lt;h2&gt;Calculator - POST&lt;/h2&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Number 1: &lt;input type=&quot;text&quot; name=&quot;num1&quot;&gt;&lt;br&gt;&lt;br&gt;
+    Number 2: &lt;input type=&quot;text&quot; name=&quot;num2&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;ADD&quot;&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;SUB&quot;&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;MULT&quot;&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;DIV&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;bt&#x27;])) {
+
+    $num1 = $_POST[&#x27;num1&#x27;];
+    $num2 = $_POST[&#x27;num2&#x27;];
+    $bt   = $_POST[&#x27;bt&#x27;];
+
+    if (!is_numeric($num1) || !is_numeric($num2)) {
+        echo &quot;&lt;p&gt;Please enter two numbers.&lt;/p&gt;&quot;;
+    } else if ($bt == &quot;ADD&quot;) {
+        echo &quot;&lt;p&gt;The result = &quot; . ($num1 + $num2) . &quot;&lt;/p&gt;&quot;;
+    } else if ($bt == &quot;SUB&quot;) {
+        echo &quot;&lt;p&gt;The result = &quot; . ($num1 - $num2) . &quot;&lt;/p&gt;&quot;;
+    } else if ($bt == &quot;MULT&quot;) {
+        echo &quot;&lt;p&gt;The result = &quot; . ($num1 * $num2) . &quot;&lt;/p&gt;&quot;;
+    } else if ($bt == &quot;DIV&quot;) {
+        if ($num2 == 0) {
+            echo &quot;&lt;p&gt;Cannot divide by zero&lt;/p&gt;&quot;;
+        } else {
+            echo &quot;&lt;p&gt;The result = &quot; . ($num1 / $num2) . &quot;&lt;/p&gt;&quot;;
+        }
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST num1=100, num2=15, bt=ADD</span></p><pre class="out"><code>Calculator - POST
+
+    Number 1:
+
+    Number 2:
+
+The result = 115</code></pre><div class="marks"><b>The result = 115</b> is his own worked example, so getting that exact wording right is free. All four buttons share <code>name="bt"</code> with different values, which is how one <code>isset</code> covers the lot. Validation first, then the ladder.</div></div><div class="task" id="s1p2"><h3>Problem 2 &mdash; the E-Commerce Price Filter<span class="src">Set I p2</span></h3><p class="ask">Five prices by POST. Find the cheapest and the dearest. <b>Constraint: only basic if / else and the comparison operators &lt; and &gt;. Do not use built-in functions like min() or max().</b> Show the highest in green and the lowest in red.</p><pre class="php"><code>&lt;h2&gt;E-Commerce Price Filter&lt;/h2&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Price 1: &lt;input type=&quot;text&quot; name=&quot;p1&quot;&gt;&lt;br&gt;
+    Price 2: &lt;input type=&quot;text&quot; name=&quot;p2&quot;&gt;&lt;br&gt;
+    Price 3: &lt;input type=&quot;text&quot; name=&quot;p3&quot;&gt;&lt;br&gt;
+    Price 4: &lt;input type=&quot;text&quot; name=&quot;p4&quot;&gt;&lt;br&gt;
+    Price 5: &lt;input type=&quot;text&quot; name=&quot;p5&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;submit&#x27;])) {
+
+    $p1 = $_POST[&#x27;p1&#x27;];
+    $p2 = $_POST[&#x27;p2&#x27;];
+    $p3 = $_POST[&#x27;p3&#x27;];
+    $p4 = $_POST[&#x27;p4&#x27;];
+    $p5 = $_POST[&#x27;p5&#x27;];
+
+    if (!is_numeric($p1) || !is_numeric($p2) || !is_numeric($p3)
+        || !is_numeric($p4) || !is_numeric($p5)) {
+
+        echo &quot;&lt;p&gt;Please enter five prices.&lt;/p&gt;&quot;;
+
+    } else {
+
+        // highest - only if and &gt; , as the constraint demands
+        $max = $p1;
+        if ($p2 &gt; $max) { $max = $p2; }
+        if ($p3 &gt; $max) { $max = $p3; }
+        if ($p4 &gt; $max) { $max = $p4; }
+        if ($p5 &gt; $max) { $max = $p5; }
+
+        // lowest - the same walk with &lt;
+        $min = $p1;
+        if ($p2 &lt; $min) { $min = $p2; }
+        if ($p3 &lt; $min) { $min = $p3; }
+        if ($p4 &lt; $min) { $min = $p4; }
+        if ($p5 &lt; $min) { $min = $p5; }
+
+        echo &quot;&lt;p style=&#x27;color:green&#x27;&gt;Highest price = $&quot; . $max . &quot;&lt;/p&gt;&quot;;
+        echo &quot;&lt;p style=&#x27;color:red&#x27;&gt;Lowest price = $&quot; . $min . &quot;&lt;/p&gt;&quot;;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST p1=24.50, p2=9.99, p3=132.00, p4=45, p5=18.75, submit=Submit</span></p><pre class="out"><code>E-Commerce Price Filter
+
+    Price 1:
+
+    Price 2:
+
+    Price 3:
+
+    Price 4:
+
+    Price 5:
+
+Highest price = $132.00
+Lowest price = $9.99</code></pre><div class="marks">The pattern to memorise: <b>assume the first one is the winner, then compare the rest against it one at a time.</b> It is the same four lines for the maximum and the minimum with the sign flipped, and it is what his Lesson 4 problems want too. Using <code>max()</code> here loses the marks even though the number is right. Watch the quotes: the echo string is in double quotes so <code>style='color:green'</code> uses single ones.</div></div><div class="task" id="s1p3"><h3>Problem 3 &mdash; the Smart-Home Smart Plug<span class="src">Set I p2</span></h3><p class="ask">One integer, the day of the month. Odd or even, using the modulus operator. Render a status message like <i>Day 14 is EVEN: Extra power mode active!</i></p><pre class="php"><code>&lt;h2&gt;Smart Plug&lt;/h2&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Day of the month: &lt;input type=&quot;number&quot; name=&quot;day&quot;&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Check&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;submit&#x27;])) {
+
+    $day = $_POST[&#x27;day&#x27;];
+
+    if (!is_numeric($day)) {
+        echo &quot;&lt;p&gt;Please enter a number.&lt;/p&gt;&quot;;
+    } else if ($day % 2 == 0) {
+        echo &quot;&lt;p style=&#x27;color:green&#x27;&gt;Day &quot; . $day
+           . &quot; is EVEN: Extra power mode active!&lt;/p&gt;&quot;;
+    } else {
+        echo &quot;&lt;p style=&#x27;color:orange&#x27;&gt;Day &quot; . $day
+           . &quot; is ODD: Eco-conservation mode active!&lt;/p&gt;&quot;;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST day=14, submit=Check</span></p><pre class="out"><code>Smart Plug
+
+    Day of the month:
+
+Day 14 is EVEN: Extra power mode active!</code></pre><div class="marks"><code>%</code> gives the remainder, so <code>$day % 2 == 0</code> is the even test. He writes the message out in full in the problem &mdash; copy his wording exactly, including the exclamation mark.</div></div><div class="task" id="s1p4"><h3>Problem 4 &mdash; the Data Science Dashboard<span class="src">Set I p2</span></h3><p class="ask">Square and cube every integer from 0 to 5 with a loop. No user input &mdash; it runs on load. Generate an HTML5 table.</p><pre class="php"><code>&lt;h2&gt;Data Science Dashboard&lt;/h2&gt;
+
+&lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;
+        &lt;th&gt;N&lt;/th&gt;
+        &lt;th&gt;Square&lt;/th&gt;
+        &lt;th&gt;Cube&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;?php
+    for ($n = 0; $n &lt;= 5; $n++) {
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $n * $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $n * $n * $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+    }
+    ?&gt;
+&lt;/table&gt;</code></pre><p class="exl">What the page prints: <span class="src">no input - runs on load</span></p><pre class="out"><code>Data Science Dashboard
+
+        N
+        Square
+        Cube
+
+    0	0	0
+1	1	1
+2	4	8
+3	9	27
+4	16	64
+5	25	125</code></pre><div class="marks"><code>&lt;table&gt;</code> and the heading row are written once, in plain HTML, <b>outside</b> the loop. Only the <code>&lt;tr&gt;</code> goes inside. Printing the headings six times is the mistake. <code>$n &lt;= 5</code>, not <code>&lt; 5</code> &mdash; he asked for 0 to 5, which is six rows.</div></div><div class="task" id="s1p5"><h3>Problem 5 &mdash; the Cloud Storage Pricing Tier Generator<span class="src">Set I p3</span></h3><p class="ask">Loop node counts 1 to 6. For each, work out 10 &times; N storage GB, 100 &times; N bandwidth TB and 1000 &times; N API requests. Runs on load. Output an HTML5 table.</p><pre class="php"><code>&lt;h2&gt;Cloud Storage Pricing Tiers&lt;/h2&gt;
+
+&lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Nodes&lt;/th&gt;
+        &lt;th&gt;Storage (GB)&lt;/th&gt;
+        &lt;th&gt;Bandwidth (TB)&lt;/th&gt;
+        &lt;th&gt;API Requests&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;?php
+    for ($n = 1; $n &lt;= 6; $n++) {
+        echo &quot;&lt;tr&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . 10 * $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . 100 * $n . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;td&gt;&quot; . number_format(1000 * $n) . &quot;&lt;/td&gt;&quot;;
+        echo &quot;&lt;/tr&gt;&quot;;
+    }
+    ?&gt;
+&lt;/table&gt;</code></pre><p class="exl">What the page prints: <span class="src">no input - runs on load</span></p><pre class="out"><code>Cloud Storage Pricing Tiers
+
+        Nodes
+        Storage (GB)
+        Bandwidth (TB)
+        API Requests
+
+    1	10	100	1,000
+2	20	200	2,000
+3	30	300	3,000
+4	40	400	4,000
+5	50	500	5,000
+6	60	600	6,000</code></pre><div class="marks">Same shape as Problem 4 with four columns instead of three. Note the loop starts at <b>1</b> here, not 0 &mdash; he said nodes 1 to 6. <code>number_format</code> on the last column is for display only; plain <code>1000 * $n</code> would also be accepted.</div></div></section>
+<section id="l04"><h2>Lesson 4 &mdash; his seven problems</h2>
+<p class="lead">The problem sheet at the back of his Using Functions deck. Every
+one of them wants the same thing: <b>the work in a function that returns a
+value</b>, and the printing done once, outside. Problem 4 adds a stated
+requirement &mdash; two files and an <code>include</code>.</p>
+<div class="task" id="l4p1"><h3>Problem 1 &mdash; quadratic solutions<span class="src">L04 Problems p2</span></h3><p class="ask">Three input fields for two coefficients and a constant. Output whether the quadratic has one solution, two solutions or none &mdash; and show them.</p><pre class="php"><code>&lt;?php
+function getDiscriminant($a, $b, $c) {
+    return $b * $b - 4 * $a * $c;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    a &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;a&quot;&gt;
+    b &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;b&quot;&gt;
+    c &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;c&quot;&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;SOLVE&quot;&gt;Solve&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $a = $_POST[&quot;a&quot;];
+    $b = $_POST[&quot;b&quot;];
+    $c = $_POST[&quot;c&quot;];
+
+    if (!is_numeric($a) || !is_numeric($b) || !is_numeric($c)) {
+        echo &quot;Please enter three numbers.&quot;;
+    } else if ($a == 0) {
+        echo &quot;This is not a quadratic equation.&quot;;
+    } else {
+
+        $d = getDiscriminant($a, $b, $c);
+
+        if ($d &gt; 0) {
+            $x1 = (-$b + sqrt($d)) / (2 * $a);
+            $x2 = (-$b - sqrt($d)) / (2 * $a);
+            echo &quot;Two solutions : x1 = &quot; . $x1 . &quot; and x2 = &quot; . $x2;
+        } else if ($d == 0) {
+            $x = -$b / (2 * $a);
+            echo &quot;One solution : x = &quot; . $x;
+        } else {
+            echo &quot;No real solution&quot;;
+        }
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST a=1, b=-5, c=6, bt=SOLVE</span></p><pre class="out"><code>a
+    b
+    c
+    Solve
+
+Two solutions : x1 = 3 and x2 = 2</code></pre><div class="marks">Three cases, in this order: <code>&gt; 0</code> two,  <code>== 0</code> one, otherwise none. The <code>$a == 0</code> check first is worth a mark on its own &mdash; divide by <code>2 * $a</code> with a zero <code>a</code> and the page breaks. <code>sqrt()</code> is the built-in you need here.</div></div><div class="task" id="l4p2"><h3>Problem 2 &mdash; integerPower(base, exponent)<span class="src">L04 Problems p3</span></h3><p class="ask">Write a function <code>integerPower(base, exponent)</code> that returns base to the power exponent &mdash; <code>integerPower(3, 4)</code> is 3&times;3&times;3&times;3. <b>It must use a for or while statement</b> to control the calculation. Two text fields and a button.</p><pre class="php"><code>&lt;?php
+function integerPower($base, $exponent) {
+    $result = 1;
+    for ($i = 1; $i &lt;= $exponent; $i++) {
+        $result = $result * $base;
+    }
+    return $result;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Base &lt;input type=&quot;number&quot; name=&quot;base&quot;&gt;
+    Exponent &lt;input type=&quot;number&quot; name=&quot;exponent&quot;&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;CALC&quot;&gt;Calculate&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $base     = $_POST[&quot;base&quot;];
+    $exponent = $_POST[&quot;exponent&quot;];
+
+    if (!is_numeric($base) || !is_numeric($exponent)) {
+        echo &quot;Please enter two integers.&quot;;
+    } else {
+        echo integerPower($base, $exponent);
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST base=3, exponent=4, bt=CALC</span></p><pre class="out"><code>Base
+    Exponent
+    Calculate
+
+81</code></pre><div class="marks"><b>He asks for the loop explicitly</b>, so <code>return pow($base, $exponent);</code> answers a different question and scores nothing. Start <code>$result</code> at <b>1</b>, not 0 &mdash; start at 0 and everything multiplies to zero. An exponent of 0 then correctly gives 1, because the loop never runs.</div></div><div class="task" id="l4p3"><h3>Problem 3 &mdash; Celsius and Fahrenheit<span class="src">L04 Problems p4</span></h3><p class="ask">Two functions, using his exact formulas: <code>C = 5.0 / 9.0 * (F - 32)</code> and <code>F = 9.0 / 5.0 * C + 32</code>. Two buttons, one each way.</p><pre class="php"><code>&lt;?php
+function Celsius($f) {
+    return 5.0 / 9.0 * ($f - 32);
+}
+
+function Fahrenheit($c) {
+    return 9.0 / 5.0 * $c + 32;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Temperature &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;temp&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;F2C&quot;&gt;Fahrenheit to Celsius&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;C2F&quot;&gt;Celsius to Fahrenheit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $temp = $_POST[&quot;temp&quot;];
+    $bt   = $_POST[&quot;bt&quot;];
+
+    if (!is_numeric($temp)) {
+        echo &quot;Please enter a number.&quot;;
+    } else if ($bt == &quot;F2C&quot;) {
+        echo $temp . &quot;F = &quot; . round(Celsius($temp), 2) . &quot;C&quot;;
+    } else if ($bt == &quot;C2F&quot;) {
+        echo $temp . &quot;C = &quot; . round(Fahrenheit($temp), 2) . &quot;F&quot;;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST temp=98.6, bt=F2C</span></p><pre class="out"><code>Temperature
+
+    Fahrenheit to Celsius
+    Celsius to Fahrenheit
+
+98.6F = 37C</code></pre><div class="marks">Copy his formulas character for character, brackets included. <code>5.0 / 9.0</code> rather than <code>5 / 9</code> is his writing and costs nothing to keep. The two buttons share <code>name="bt"</code>. <code>round(&hellip;, 2)</code> keeps the answer readable.</div></div><div class="task" id="l4p4"><h3>Problem 4 &mdash; sum, difference, product, division, max, min, average<span class="src">L04 Problems p5</span></h3><p class="ask">Three decimal numbers through three input fields, and seven buttons. <b>Note: develop two PHP files and use the include function for the processing stage.</b></p><pre class="php"><code>&lt;?php
+// ---------- File 1 : process4.php ----------
+
+function getSum($a, $b, $c)     { return $a + $b + $c; }
+function getDifference($a, $b, $c) { return $a - $b - $c; }
+function getProduct($a, $b, $c) { return $a * $b * $c; }
+
+function getDivision($a, $b, $c) {
+    if ($b == 0 || $c == 0) {
+        return &quot;Cannot divide by zero&quot;;
+    }
+    return $a / $b / $c;
+}
+
+function getMaximum($a, $b, $c) {
+    $largest = $a;
+    if ($b &gt; $largest) { $largest = $b; }
+    if ($c &gt; $largest) { $largest = $c; }
+    return $largest;
+}
+
+function getMinimum($a, $b, $c) {
+    $smallest = $a;
+    if ($b &lt; $smallest) { $smallest = $b; }
+    if ($c &lt; $smallest) { $smallest = $c; }
+    return $smallest;
+}
+
+function getAverage($a, $b, $c)  { return ($a + $b + $c) / 3; }
+?&gt;
+
+
+&lt;?php
+// ---------- File 2 : problem4.php ----------
+include &quot;process4.php&quot;;
+?&gt;
+
+&lt;form action=&quot;problem4.php&quot; method=&quot;POST&quot;&gt;
+    &lt;label&gt;First number &lt;/label&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n1&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;label&gt;Second number &lt;/label&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n2&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;label&gt;Third number &lt;/label&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n3&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;SUM&quot;&gt;SUM&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;DIF&quot;&gt;DIFFERENCE&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;PRO&quot;&gt;PRODUCT&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;DIV&quot;&gt;DIVISION&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;MAX&quot;&gt;MAXIMUM&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;MIN&quot;&gt;MINIMUM&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;AVG&quot;&gt;AVERAGE&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $n1 = $_POST[&quot;n1&quot;];
+    $n2 = $_POST[&quot;n2&quot;];
+    $n3 = $_POST[&quot;n3&quot;];
+    $bt = $_POST[&quot;bt&quot;];
+
+    if (!is_numeric($n1) || !is_numeric($n2) || !is_numeric($n3)) {
+        echo &quot;Please enter three numbers.&quot;;
+    } else if ($bt == &quot;SUM&quot;) {
+        echo &quot;The Sum = &quot; . getSum($n1, $n2, $n3);
+    } else if ($bt == &quot;DIF&quot;) {
+        echo &quot;The Difference = &quot; . getDifference($n1, $n2, $n3);
+    } else if ($bt == &quot;PRO&quot;) {
+        echo &quot;The Product = &quot; . getProduct($n1, $n2, $n3);
+    } else if ($bt == &quot;DIV&quot;) {
+        echo &quot;The Division = &quot; . getDivision($n1, $n2, $n3);
+    } else if ($bt == &quot;MAX&quot;) {
+        echo &quot;The Maximum = &quot; . getMaximum($n1, $n2, $n3);
+    } else if ($bt == &quot;MIN&quot;) {
+        echo &quot;The Minimum = &quot; . getMinimum($n1, $n2, $n3);
+    } else if ($bt == &quot;AVG&quot;) {
+        echo &quot;The Average = &quot; . getAverage($n1, $n2, $n3);
+    }
+}
+?&gt;</code></pre><p class="exl">Clicking MAXIMUM with 4, 19 and 7 &mdash; run as two real files, so the <code>include</code> is genuinely exercised: <span class="src">POST n1=4, n2=19, n3=7, bt=MAX</span></p><pre class="out"><code>First number
+
+    Second number
+
+    Third number
+
+    SUM
+    DIFFERENCE
+    PRODUCT
+    DIVISION
+    MAXIMUM
+    MINIMUM
+    AVERAGE
+
+The Maximum = 19</code></pre><div class="marks"><b>The two files and the include are stated requirements</b>, so write the filenames in as comments and the <code>include</code> line at the top. <code>step="any"</code> is what lets the fields take decimals. The maximum and minimum are found with plain <code>if</code> and a comparison, which is the pattern worth memorising. The divide-by-zero guard lives inside <code>getDivision</code> &mdash; the function that knows about it is the one that should check.</div></div><div class="task" id="l4p5"><h3>Problem 5 &mdash; palindrome text or number<span class="src">L04 Problems p6</span></h3><p class="ask">Read text or a number and say whether it is a palindrome. His examples: 12321, ABCCBA, AB161BA.</p><pre class="php"><code>&lt;?php
+function isPalindrome($text) {
+
+    // strip the spaces and put everything in one case
+    $clean = &quot;&quot;;
+    for ($i = 0; $i &lt; strlen($text); $i++) {
+        $ch = $text[$i];
+        if ($ch != &quot; &quot;) {
+            $clean = $clean . strtoupper($ch);
+        }
+    }
+
+    // build it backwards
+    $reverse = &quot;&quot;;
+    for ($i = strlen($clean) - 1; $i &gt;= 0; $i--) {
+        $reverse = $reverse . $clean[$i];
+    }
+
+    if ($clean == $reverse) {
+        return true;
+    }
+    return false;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Enter a text or a number
+    &lt;input type=&quot;text&quot; name=&quot;value&quot;&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;CHECK&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $value = $_POST[&quot;value&quot;];
+
+    if ($value == &quot;&quot;) {
+        echo &quot;Please enter a text or a number.&quot;;
+    } else if (isPalindrome($value)) {
+        echo $value . &quot; is a Palindrome&quot;;
+    } else {
+        echo $value . &quot; is NOT a Palindrome&quot;;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST value=AB161BA, bt=CHECK</span></p><pre class="out"><code>Enter a text or a number
+
+    Check
+
+AB161BA is a Palindrome</code></pre><div class="marks"><code>$text[$i]</code> reaches one character of a string the same way it reaches one item of an array. The backwards loop is the one to get right: start at <code>strlen - 1</code>, stop at <code>&gt;= 0</code>, step down. <code>strrev()</code> would do the whole job in one line, but the chapter is about writing the loop yourself &mdash; if he bans built-ins you already have it.</div></div><div class="task" id="l4p6"><h3>Problem 6 &mdash; is the password valid<span class="src">L04 Problems p7</span></h3><p class="ask">A function that takes the password as its only parameter. Valid means at least 8 characters with at least one uppercase, one lowercase and one digit. Return <i>your password is valid</i> and show the username and password, otherwise <i>Your password is not valid, please try again!</i></p><pre class="php"><code>&lt;?php
+function checkPassword($password) {
+
+    $long  = false;
+    $upper = false;
+    $lower = false;
+    $digit = false;
+
+    if (strlen($password) &gt;= 8) {
+        $long = true;
+    }
+
+    for ($i = 0; $i &lt; strlen($password); $i++) {
+        $ch = $password[$i];
+        if ($ch &gt;= &quot;A&quot; &amp;&amp; $ch &lt;= &quot;Z&quot;) { $upper = true; }
+        if ($ch &gt;= &quot;a&quot; &amp;&amp; $ch &lt;= &quot;z&quot;) { $lower = true; }
+        if ($ch &gt;= &quot;0&quot; &amp;&amp; $ch &lt;= &quot;9&quot;) { $digit = true; }
+    }
+
+    if ($long &amp;&amp; $upper &amp;&amp; $lower &amp;&amp; $digit) {
+        return &quot;your password is valid&quot;;
+    }
+    return &quot;Your password is not valid, please try again!&quot;;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Username &lt;input type=&quot;text&quot; name=&quot;username&quot;&gt;&lt;br&gt;&lt;br&gt;
+    Password &lt;input type=&quot;text&quot; name=&quot;password&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;CHECK&quot;&gt;Check password&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $username = $_POST[&quot;username&quot;];
+    $password = $_POST[&quot;password&quot;];
+
+    $result = checkPassword($password);
+
+    if ($result == &quot;your password is valid&quot;) {
+        echo $result . &quot; Username : &quot; . $username
+           . &quot; Password : &quot; . $password;
+    } else {
+        echo $result;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST username=fatima, password=Maaref2027, bt=CHECK</span></p><pre class="out"><code>Username
+
+    Password
+
+    Check password
+
+your password is valid Username : fatima Password : Maaref2027</code></pre><div class="marks">Four flags, all starting <code>false</code>, one pass through the string, then one <code>&amp;&amp;</code> at the end. He specifies the two return strings word for word &mdash; copy them exactly, lower-case <i>your</i> in the first and the capital and exclamation mark in the second. The function takes the password as its <b>only</b> parameter, so the username is printed outside it.</div></div><div class="task" id="l4p7"><h3>Problem 7 &mdash; palindrome, odd/even, Armstrong, prime<span class="src">L04 Problems p8</span></h3><p class="ask">One number, four buttons, one function each. His definitions: a palindrome number reads the same reversed; even means divisible by 2; an Armstrong number equals the sum of the cubes of its digits; a prime is divisible only by 1 and itself, and <b>0 and 1 are not prime</b>.</p><pre class="php"><code>&lt;?php
+function isPalindromeNumber($n) {
+    $reverse = 0;
+    $temp = $n;
+    while ($temp &gt; 0) {
+        $digit   = $temp % 10;
+        $reverse = ($reverse * 10) + $digit;
+        $temp    = (int)($temp / 10);
+    }
+    if ($reverse == $n) { return true; }
+    return false;
+}
+
+function isEven($n) {
+    if ($n % 2 == 0) { return true; }
+    return false;
+}
+
+function isArmstrong($n) {
+    $sum  = 0;
+    $temp = $n;
+    while ($temp &gt; 0) {
+        $digit = $temp % 10;
+        $sum   = $sum + ($digit * $digit * $digit);
+        $temp  = (int)($temp / 10);
+    }
+    if ($sum == $n) { return true; }
+    return false;
+}
+
+function isPrime($n) {
+    if ($n &lt; 2) { return false; }
+    for ($i = 2; $i &lt;= $n / 2; $i++) {
+        if ($n % $i == 0) { return false; }
+    }
+    return true;
+}
+?&gt;
+
+&lt;form method=&quot;POST&quot;&gt;
+    Enter a number &lt;input type=&quot;number&quot; name=&quot;num&quot;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;PAL&quot;&gt;Palindrome&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;ODD&quot;&gt;Odd / Even&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;ARM&quot;&gt;Armstrong&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;PRI&quot;&gt;Prime&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&quot;bt&quot;])) {
+
+    $num = $_POST[&quot;num&quot;];
+    $bt  = $_POST[&quot;bt&quot;];
+
+    if (!is_numeric($num)) {
+        echo &quot;Please enter a number.&quot;;
+    } else if ($bt == &quot;PAL&quot;) {
+        echo isPalindromeNumber($num)
+            ? $num . &quot; is a Palindrome number&quot;
+            : $num . &quot; is NOT a Palindrome number&quot;;
+    } else if ($bt == &quot;ODD&quot;) {
+        echo isEven($num) ? $num . &quot; is an Even number&quot;
+                          : $num . &quot; is an Odd number&quot;;
+    } else if ($bt == &quot;ARM&quot;) {
+        echo isArmstrong($num) ? $num . &quot; is an Armstrong number&quot;
+                               : $num . &quot; is NOT an Armstrong number&quot;;
+    } else if ($bt == &quot;PRI&quot;) {
+        echo isPrime($num) ? $num . &quot; is a Prime number&quot;
+                           : $num . &quot; is NOT a Prime number&quot;;
+    }
+}
+?&gt;</code></pre><p class="exl">What the page prints: <span class="src">POST num=153, bt=ARM</span></p><pre class="out"><code>Enter a number
+
+    Palindrome
+    Odd / Even
+    Armstrong
+    Prime
+
+153 is an Armstrong number</code></pre><div class="marks">The digit-by-digit pattern is the same in both number functions: <b><code>% 10</code> takes the last digit, <code>(int)($n / 10)</code> throws it away</b>, repeat until nothing is left. Learn that pair and you can write either one. <code>(int)</code> matters &mdash; without it <code>$temp</code> becomes a decimal and the loop never ends. In <code>isPrime</code>, the <code>$n &lt; 2</code> line is his rule that 0 and 1 are not prime. 153 is the Armstrong example from his own hint: 1 + 125 + 27.</div></div></section>
+<footer><p><b>The rest:</b> <a href="php-basics.html">PHP basics</a> &middot; <a href="db-basics.html">Database basics</a> &middot; <a href="mock-final-d.html">Paper D</a> &middot; <a href="mock-final-e.html">Paper E</a> &middot; <a href="index.html">everything</a></p><p>Exam: Wednesday 14 January, 8:30, 90 minutes.</p></footer>
+</div></body></html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP basics, his way &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 70px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px}
+h1{font-size:27px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+nav.toc{margin:18px 0 8px;background:var(--pan);border:1px solid var(--b);
+border-radius:8px;padding:12px 16px;font-size:14px;line-height:2}
+nav.toc a{color:var(--ac);text-decoration:none;margin-right:16px;white-space:nowrap}
+nav.toc a:hover{text-decoration:underline}
+section{margin:40px 0 0}
+h2{font-size:21px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--b)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--ac)}
+h4{font-size:15px;margin:16px 0 4px;color:var(--d)}
+p.lead{color:var(--d)}
+p.exl{margin:14px 0 2px;font-size:15px}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+pre.out{border-color:#1f6f33;background:#0c1a10}
+pre.php{border-left:3px solid var(--ac)}
+pre.sql{border-left:3px solid var(--am)}
+pre.html{border-left:3px solid #a371f7}
+code{font:13.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+p code,li code,td code,h3 code,h4 code,summary code{background:#161b22;
+padding:1px 5px;border-radius:4px;font-size:13px;white-space:normal}
+table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.kv td,table.kv th{border:1px solid var(--b);padding:7px 10px;
+vertical-align:top;text-align:left}
+table.kv td:first-child{white-space:nowrap;color:var(--am);font-weight:600;width:1%}
+table.kv.plain td:first-child{color:var(--t);font-weight:400;white-space:normal}
+table.kv th{background:var(--pan);color:var(--d);font-size:13px}
+ol.steps,ul.why2{margin:8px 0 8px 20px;padding:0}
+ol.steps li,ul.why2 li{margin:5px 0}
+.task{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:2px 16px 12px;margin:18px 0}
+.task h3{margin-top:14px}
+p.ask{border-left:3px solid var(--d);padding:2px 0 2px 12px;color:var(--d);
+font-style:italic;margin:6px 0 10px}
+p.note{font-size:15px;margin:8px 0 0}
+.tip,.warn,.danger{border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+.tip{background:#0d1d2b;border:1px solid #1f4f7a}
+.warn{background:#2a2310;border:1px solid #6b5313}
+.danger{background:#2a1011;border:1px solid #6b2020}
+.tip h3,.warn h3,.danger h3{margin-top:4px;color:inherit;font-size:16px}
+details{margin:10px 0;border:1px solid var(--b);border-radius:6px;
+padding:8px 12px;background:var(--pan)}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+details[open] summary{margin-bottom:8px}
+.src{float:right;color:var(--d);font-size:12px;font-family:monospace}
+button.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;
+background:#0d1117;color:var(--t);border:1px solid var(--b);border-radius:6px;
+cursor:pointer;font:inherit}
+button.opt:hover{border-color:var(--ac)}
+button.opt.right{border-color:var(--ok);background:#0f2a16}
+button.opt.wrong{border-color:var(--no);background:#2a1011}
+.tfrow button{display:inline-block;width:auto;margin-right:8px;padding:8px 26px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);
+background:#0d1117;font-size:15px}
+.why.on{display:block}
+textarea{width:100%;background:#0d1117;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:10px;font:14px/1.5 ui-monospace,Consolas,monospace;
+resize:vertical}
+button.rev{margin-top:8px;padding:7px 16px;background:#21262d;color:var(--t);
+border:1px solid var(--b);border-radius:6px;cursor:pointer;font:inherit}
+button.rev:hover{border-color:var(--ac)}
+.ans{display:none;margin-top:10px}
+.ans.on{display:block}
+.ans pre{border-color:var(--ok)}
+.score{position:fixed;left:0;right:0;bottom:0;background:var(--pan);
+border-top:1px solid var(--b);padding:9px 18px;font-size:14px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score b{color:var(--ok)}
+.score .time{font-family:monospace;font-size:16px;color:var(--am)}
+.score button{background:#21262d;color:var(--t);border:1px solid var(--b);
+border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit}
+footer{margin-top:48px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+</style></head><body><div class="wrap">
+<header><h1>PHP basics &mdash; the way he does it</h1><p class="meta">MIT320 &middot; topics 1 to 5 of the final &middot; cut from his Lesson 3 (Introduction to PHP), Lesson 4 (Using Functions) and its problem sheet, Lesson 5 (Arrays), Problems Set I, and the login form in Lesson 7.<br>Every output below was produced by running the code on PHP 8.2 &mdash; the forms through a real server with real POST data, not typed out by hand.</p></header>
+<nav class="toc"><a href="#syntax">1 &middot; Basic PHP syntax</a>
+<a href="#control">2 &middot; Control statements and loops</a>
+<a href="#arrays">3 &middot; Arrays</a>
+<a href="#functions">4 &middot; Using functions</a>
+<a href="#forms">5 &middot; HTML forms and server-side processing</a></nav>
+<section id="syntax"><h2>1 &middot; Basic PHP syntax</h2>
+
+<p class="lead">Most of the marks lost here are lost to four characters: a
+missing <code>;</code>, a missing <code>$</code>, the wrong quote, and
+<code>=</code> where <code>==</code> belonged. His pro-tips for the final name
+the first two outright.</p>
+
+<h3>Where PHP starts and stops</h3>
+<pre class="html"><code>&lt;?php
+    echo &quot;This is PHP&quot;;
+?&gt;
+&lt;p&gt;This is plain HTML, outside the tags.&lt;/p&gt;</code></pre>
+<p class="note">The file must be saved as <code>.php</code> and opened through
+<code>localhost</code>, not double-clicked. Double-click it and the browser shows
+you the source, because nothing ran it. That is an Apache job, which is why XAMPP
+starts Apache.</p>
+
+<h3>echo, and the semicolon</h3>
+<pre class="php"><code>echo &quot;Hello&quot;;
+echo &quot; and &quot;;
+echo &quot;welcome&quot;;</code></pre><pre class="out"><code>Hello and welcome</code></pre>
+<div class="warn"><b>Every statement ends in <code>;</code>.</b> The one place
+you can leave it off is the very last statement before <code>?&gt;</code>, and
+even there, write it. A missing semicolon is a <b>parse error</b> &mdash; the
+whole file fails, not just that line, so the page comes up blank.</div>
+
+<h3>Variables</h3>
+<pre class="php"><code>$name = &quot;Fatima&quot;;
+$age  = 21;
+$mark = 17.5;
+$pass = true;
+
+echo $name;
+echo &quot;\n&quot;;
+echo $age + 1;</code></pre><pre class="out"><code>Fatima
+22</code></pre>
+<ul class="why2">
+<li>Every variable starts with <code>$</code>. No <code>$</code> means PHP thinks
+ you wrote a constant or a function name.</li>
+<li>Start with a letter or <code>_</code>, then letters, numbers, underscores. No
+ spaces, no dashes.</li>
+<li><b>Variable names are case sensitive.</b> <code>$name</code> and
+ <code>$Name</code> are two different variables. Function names are not case
+ sensitive, but write them properly anyway.</li>
+<li>No type declaration. The type comes from what you put in.</li>
+</ul>
+
+<h3>The two kinds of quote &mdash; an exam favourite</h3>
+<pre class="php"><code>$name = &quot;Fatima&quot;;
+
+echo &quot;Hello $name&quot;;
+echo &quot;\n&quot;;
+echo &#x27;Hello $name&#x27;;</code></pre><pre class="out"><code>Hello Fatima
+Hello $name</code></pre>
+<p class="note"><b>Double quotes look inside</b> for variables and replace them.
+<b>Single quotes do not</b> &mdash; they print the text exactly as written, dollar
+sign and all. If a tracing question uses single quotes, that is the reason.</p>
+
+<h3>Joining text &mdash; the dot</h3>
+<pre class="php"><code>$first = &quot;Fatima&quot;;
+$last  = &quot;Al-Helou&quot;;
+
+echo $first . &quot; &quot; . $last;
+echo &quot;\n&quot;;
+echo &quot;Total: &quot; . (5 + 3);</code></pre><pre class="out"><code>Fatima Al-Helou
+Total: 8</code></pre>
+<p class="note">PHP joins strings with <b>.</b> &mdash; not <code>+</code>.
+<code>+</code> is arithmetic only, and on PHP 8 using it on text is a fatal
+error, not a silent 0.</p>
+
+<h3>What a value turns into when you print it</h3>
+<pre class="php"><code>echo &quot;A&quot; . FALSE . &quot;B&quot;;
+echo &quot;\n&quot;;
+echo &quot;X&quot; . TRUE . &quot;Y&quot;;
+echo &quot;\n&quot;;
+echo &quot;N&quot; . NULL . &quot;M&quot;;</code></pre><pre class="out"><code>AB
+X1Y
+NM</code></pre>
+<p class="note"><b>true prints 1. false and null print nothing at all</b> &mdash;
+not the word "false", not "0", nothing. So <code>"A".FALSE."B"</code> is
+<code>AB</code>. This turns up in tracing questions constantly.</p>
+
+<h3>Comments</h3>
+<pre class="php"><code>// one line
+# also one line
+/* several
+   lines */</code></pre>
+
+<h3>Arithmetic, and the four that catch people</h3>
+<pre class="php"><code>$a = 45;
+$b = 6;
+
+echo $a / $b;      // division always gives a decimal if it does not divide evenly
+echo &quot;\n&quot;;
+echo intdiv($a, $b);  // whole-number division
+echo &quot;\n&quot;;
+echo $a % $b;      // the remainder - modulus
+echo &quot;\n&quot;;
+echo (int) 7.9;    // casting cuts the decimal off, it does not round
+echo &quot;\n&quot;;
+echo 2 ** 3;       // power</code></pre><pre class="out"><code>7.5
+7
+3
+7
+8</code></pre>
+<p class="note"><code>(int)</code> <b>truncates</b>: <code>(int) 7.9</code> is
+<b>7</b>, not 8. <code>round(7.9)</code> is 8. Know which one the question
+asked for.</p>
+
+<h3>++ before and after</h3>
+<pre class="php"><code>$x = 12;
+$y = 15 + $x++;
+echo &quot;x is $x and y is $y&quot;;</code></pre><pre class="out"><code>x is 13 and y is 27</code></pre>
+<p class="note">Read <code>$x++</code> as <i>use it, then add one</i>. So
+<code>$y</code> gets <b>15 + 12</b>, and only afterwards does <code>$x</code>
+become 13. Written <code>++$x</code> it is the other way round: add one first,
+so <code>$y</code> would be 28.</p>
+
+<h3>== against ===</h3>
+<pre class="php"><code>var_dump(5 == &quot;5&quot;);
+var_dump(5 === &quot;5&quot;);
+var_dump(&quot;abc&quot; == 0);
+var_dump(null == false);</code></pre><pre class="out"><code>bool(true)
+bool(false)
+bool(false)
+bool(true)</code></pre>
+<p class="note"><code>==</code> compares the <b>value</b> after converting types.
+<code>===</code> compares value <b>and type</b>, so it is only true if both are
+the same kind of thing. Note <code>"abc" == 0</code> is <b>false</b> on PHP 8 &mdash;
+it was true on older versions, and old slides may say otherwise.</p>
+
+<h3>isset and empty</h3>
+<pre class="php"><code>$a = 0;
+$b = &quot;0&quot;;
+$c = &quot;&quot;;
+$d = null;
+$e = &quot;hello&quot;;
+
+var_dump(isset($a), isset($d), isset($zzz));
+echo &quot;---\n&quot;;
+var_dump(empty($a), empty($b), empty($c), empty($e));</code></pre><pre class="out"><code>bool(true)
+bool(false)
+bool(false)
+---
+bool(true)
+bool(true)
+bool(true)
+bool(false)</code></pre>
+<p class="note"><b>isset</b> asks "does this exist and is it not null?" &mdash;
+so <code>isset($d)</code> on a null is <b>false</b>. <b>empty</b> asks "is this
+one of the falsy things?" and <code>0</code>, <code>"0"</code>, <code>""</code>,
+<code>null</code>, <code>false</code> and <code>[]</code> are all empty. The one
+that catches everybody: <b><code>empty("0")</code> is true</b>.</p>
+</section>
+<section id="control"><h2>2 &middot; Control statements and loops</h2>
+
+<p class="lead">Nothing here is difficult on its own. The marks go on tracing:
+counting how many times a loop runs, and spotting the loop that never stops.</p>
+
+<h3>if / else if / else</h3>
+<pre class="php"><code>$mark = 17;
+
+if ($mark &gt;= 16) {
+    echo &quot;Excellent&quot;;
+} else if ($mark &gt;= 12) {
+    echo &quot;Pass&quot;;
+} else {
+    echo &quot;Fail&quot;;
+}</code></pre><pre class="out"><code>Excellent</code></pre>
+<p class="note">Only the <b>first</b> branch that is true runs. Once one fires,
+the rest are skipped even if they are also true &mdash; which is why the order
+has to go from the hardest condition to the easiest.</p>
+
+<h3>The ternary &mdash; one line instead of four</h3>
+<pre class="php"><code>$n = 123;
+
+echo ($n &gt; 100) ? &quot;Large&quot; : &quot;Small&quot;;
+echo &quot;\n&quot;;
+echo ($n % 2 == 0) ? &quot;Even&quot; : &quot;Odd&quot;;</code></pre><pre class="out"><code>Large
+Odd</code></pre>
+<p class="note">Read it as <i>condition ? what-if-true : what-if-false</i>. He
+uses it in his slides and he can ask you to trace one.</p>
+
+<h3>switch</h3>
+<pre class="php"><code>$bt = &quot;MAX&quot;;
+
+switch ($bt) {
+    case &quot;SUM&quot;:
+        echo &quot;adding&quot;;
+        break;
+    case &quot;MAX&quot;:
+        echo &quot;largest&quot;;
+        break;
+    default:
+        echo &quot;unknown&quot;;
+}</code></pre><pre class="out"><code>largest</code></pre>
+<div class="warn">Leave out a <code>break</code> and execution <b>falls
+through</b> into the next case and keeps going. That is the classic switch
+tracing question: delete one break and ask what prints.</div>
+
+<h3>while</h3>
+<pre class="php"><code>$i = 1;
+while ($i &lt;= 5) {
+    echo $i . &quot; &quot;;
+    $i++;
+}</code></pre><pre class="out"><code>1 2 3 4 5</code></pre>
+<div class="danger"><b>The infinite loop.</b> If nothing inside the braces
+changes the variable the condition tests, the loop never ends &mdash; the page
+hangs. In a tracing question the answer is "an infinite loop", and the fix is
+<code>$i++;</code> inside the braces.</div>
+
+<h3>do &hellip; while &mdash; runs once no matter what</h3>
+<pre class="php"><code>$i = 10;
+do {
+    echo &quot;this prints once even though the condition is false&quot;;
+    $i++;
+} while ($i &lt; 5);</code></pre><pre class="out"><code>this prints once even though the condition is false</code></pre>
+
+<h3>for</h3>
+<pre class="php"><code>for ($i = 1; $i &lt;= 5; $i++) {
+    echo $i * $i;
+    echo &quot; &quot;;
+}</code></pre><pre class="out"><code>1 4 9 16 25</code></pre>
+<p class="note">Three parts, separated by semicolons: <b>start</b>;
+<b>keep going while</b>; <b>do each time round</b>. Count carefully &mdash;
+<code>$i &lt;= 5</code> runs five times, <code>$i &lt; 5</code> runs four.</p>
+
+<h3>break and continue</h3>
+<pre class="php"><code>for ($i = 1; $i &lt;= 6; $i++) {
+    if ($i == 3) { continue; }   // skip just this one
+    if ($i == 5) { break; }      // stop the loop completely
+    echo $i . &quot; &quot;;
+}</code></pre><pre class="out"><code>1 2 4</code></pre>
+
+<h3>A table built by a loop &mdash; his Set I Problem 4</h3>
+<p>His Data Science Dashboard asks for the numbers 0 to 5 with their squares and
+cubes, in an HTML5 table. The loop writes the rows:</p>
+<pre class="php"><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Number&lt;/th&gt;&lt;th&gt;Square&lt;/th&gt;&lt;th&gt;Cube&lt;/th&gt;&lt;/tr&gt;
+  &lt;?php
+  for ($i = 0; $i &lt;= 5; $i++) {
+      echo &quot;&lt;tr&gt;&quot;;
+      echo &quot;&lt;td&gt;&quot; . $i . &quot;&lt;/td&gt;&quot;;
+      echo &quot;&lt;td&gt;&quot; . $i * $i . &quot;&lt;/td&gt;&quot;;
+      echo &quot;&lt;td&gt;&quot; . $i * $i * $i . &quot;&lt;/td&gt;&quot;;
+      echo &quot;&lt;/tr&gt;&quot;;
+  }
+  ?&gt;
+&lt;/table&gt;</code></pre><pre class="out"><code>Number	Square	Cube
+
+  0	0	0
+1	1	1
+2	4	8
+3	9	27
+4	16	64
+5	25	125</code></pre>
+<p class="note">The <code>&lt;table&gt;</code> and the heading row are written
+once, in plain HTML, <b>outside</b> the loop. Only the <code>&lt;tr&gt;</code>
+goes inside. Putting the heading inside the loop and printing it six times is
+the usual mistake.</p>
+</section>
+<section id="arrays"><h2>3 &middot; Arrays</h2>
+
+<h3>The two kinds</h3>
+<pre class="php"><code>// indexed - numbered from 0
+$days = array(&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;);
+echo $days[0];
+echo &quot;\n&quot;;
+
+// associative - your own keys
+$student = array(&quot;name&quot; =&gt; &quot;Fatima&quot;, &quot;mark&quot; =&gt; 17);
+echo $student[&quot;name&quot;];
+echo &quot;\n&quot;;
+
+// the short syntax works for both
+$colours = [&quot;red&quot;, &quot;green&quot;];
+echo $colours[1];</code></pre><pre class="out"><code>Mon
+Fatima
+green</code></pre>
+<p class="note"><b>Indexed arrays start at 0</b>, so the third item is
+<code>[2]</code>. Off-by-one here is the single most common array mistake.</p>
+
+<h3>Adding, counting, printing</h3>
+<pre class="php"><code>$marks = array(12, 15, 9);
+
+$marks[] = 18;          // push onto the end
+$marks[10] = 20;        // or give it a key yourself
+
+echo count($marks);
+echo &quot;\n&quot;;
+print_r($marks);</code></pre><pre class="out"><code>5
+Array
+(
+    [0] =&gt; 12
+    [1] =&gt; 15
+    [2] =&gt; 9
+    [3] =&gt; 18
+    [10] =&gt; 20
+)</code></pre>
+<p class="note">Look at the keys: 0, 1, 2, 3, then <b>10</b>. Setting
+<code>[10]</code> does not create the gaps in between, and the next
+<code>[]</code> would be 11.</p>
+
+<h3>Walking an array</h3>
+<pre class="php"><code>$student = array(&quot;name&quot; =&gt; &quot;Fatima&quot;, &quot;mark&quot; =&gt; 17, &quot;year&quot; =&gt; 2);
+
+foreach ($student as $key =&gt; $value) {
+    echo $key . &quot; = &quot; . $value . &quot;\n&quot;;
+}
+
+$marks = array(12, 15, 9);
+$total = 0;
+foreach ($marks as $m) { $total = $total + $m; }
+echo &quot;total &quot; . $total . &quot;, average &quot; . $total / count($marks);</code></pre><pre class="out"><code>name = Fatima
+mark = 17
+year = 2
+total 36, average 12</code></pre>
+<p class="note"><code>foreach</code> for arrays, every time. A
+<code>for</code> with <code>count()</code> works on an indexed array but breaks
+the moment the keys are not 0,1,2&hellip;</p>
+
+<h3>Sorting &mdash; which one keeps the keys</h3>
+<pre class="php"><code>$days = array(&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;);
+
+$a = $days;  sort($a);   print_r($a);
+$b = $days;  rsort($b);  print_r($b);
+$c = array(&quot;name&quot; =&gt; &quot;Fatima&quot;, &quot;mark&quot; =&gt; 17, &quot;year&quot; =&gt; 2);
+asort($c);  print_r($c);
+ksort($c);  print_r($c);</code></pre><pre class="out"><code>Array
+(
+    [0] =&gt; Fri
+    [1] =&gt; Mon
+    [2] =&gt; Thu
+    [3] =&gt; Tue
+    [4] =&gt; Wed
+)
+Array
+(
+    [0] =&gt; Wed
+    [1] =&gt; Tue
+    [2] =&gt; Thu
+    [3] =&gt; Mon
+    [4] =&gt; Fri
+)
+Array
+(
+    [year] =&gt; 2
+    [mark] =&gt; 17
+    [name] =&gt; Fatima
+)
+Array
+(
+    [mark] =&gt; 17
+    [name] =&gt; Fatima
+    [year] =&gt; 2
+)</code></pre>
+<table class="kv">
+<tr><td>sort()</td><td>values ascending, <b>keys thrown away</b> and renumbered from 0</td></tr>
+<tr><td>rsort()</td><td>values descending, keys renumbered</td></tr>
+<tr><td>asort()</td><td>values ascending, <b>keys kept with their values</b></td></tr>
+<tr><td>arsort()</td><td>values descending, keys kept</td></tr>
+<tr><td>ksort()</td><td>sorted by <b>key</b>, ascending</td></tr>
+<tr><td>krsort()</td><td>sorted by key, descending</td></tr>
+</table>
+<p class="note">The letter tells you: <b>a</b> = keep the association,
+<b>k</b> = sort by key, <b>r</b> = reverse. Plain <code>sort</code> on an
+associative array destroys the keys, which is almost never what you want.</p>
+<p class="note">Sorting text is <b>alphabetical, and capitals come before
+lower case</b>, because it compares character codes. So "MIT320" sorts before
+"PHP", which sorts before "Tarraf".</p>
+
+<h3>Adding and removing at the ends</h3>
+<pre class="php"><code>$q = array(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;);
+
+array_pop($q);      print_r($q);   // takes the last one off
+array_shift($q);    print_r($q);   // takes the first one off - and renumbers
+array_push($q, &quot;z&quot;); print_r($q);
+array_unshift($q, &quot;start&quot;); print_r($q);</code></pre><pre class="out"><code>Array
+(
+    [0] =&gt; a
+    [1] =&gt; b
+    [2] =&gt; c
+)
+Array
+(
+    [0] =&gt; b
+    [1] =&gt; c
+)
+Array
+(
+    [0] =&gt; b
+    [1] =&gt; c
+    [2] =&gt; z
+)
+Array
+(
+    [0] =&gt; start
+    [1] =&gt; b
+    [2] =&gt; c
+    [3] =&gt; z
+)</code></pre>
+<p class="note"><b>array_shift renumbers</b> the remaining keys from 0;
+<b>array_pop does not need to</b>, because it took the last one. That difference
+is a tracing question.</p>
+
+<h3>Text to array and back</h3>
+<pre class="php"><code>$csv = &quot;pen,book,,bag&quot;;
+$parts = explode(&quot;,&quot;, $csv);
+print_r($parts);
+echo count($parts) . &quot; pieces\n&quot;;
+
+echo implode(&quot; - &quot;, array(&quot;2027&quot;, &quot;01&quot;, &quot;14&quot;));</code></pre><pre class="out"><code>Array
+(
+    [0] =&gt; pen
+    [1] =&gt; book
+    [2] =&gt; 
+    [3] =&gt; bag
+)
+4 pieces
+2027 - 01 - 14</code></pre>
+<p class="note">Count the pieces: <b>4</b>, not 3. Two commas together give you
+an <b>empty</b> piece, they do not get skipped.</p>
+
+<h3>Arrays of arrays</h3>
+<pre class="php"><code>$class = array(
+    array(&quot;Fatima&quot;, 17),
+    array(&quot;Omar&quot;, 14),
+    array(&quot;Lina&quot;, 19)
+);
+
+echo $class[1][0];           // row 1, column 0
+echo &quot;\n&quot;;
+foreach ($class as $row) {
+    echo $row[0] . &quot; scored &quot; . $row[1] . &quot;\n&quot;;
+}</code></pre><pre class="out"><code>Omar
+Fatima scored 17
+Omar scored 14
+Lina scored 19</code></pre>
+
+<h3>Useful array functions</h3>
+<pre class="php"><code>$m = array(12, 15, 9, 18);
+echo count($m) . &quot;\n&quot;;
+echo array_sum($m) . &quot;\n&quot;;
+echo max($m) . &quot; &quot; . min($m) . &quot;\n&quot;;
+echo in_array(15, $m) ? &quot;found\n&quot; : &quot;missing\n&quot;;
+print_r(array_reverse($m));
+print_r(array_keys(array(&quot;a&quot; =&gt; 1, &quot;b&quot; =&gt; 2)));</code></pre><pre class="out"><code>4
+54
+18 9
+found
+Array
+(
+    [0] =&gt; 18
+    [1] =&gt; 9
+    [2] =&gt; 15
+    [3] =&gt; 12
+)
+Array
+(
+    [0] =&gt; a
+    [1] =&gt; b
+)</code></pre>
+<div class="warn"><b>Read the constraint line first.</b> One of his Set I
+problems bans <code>min()</code> and <code>max()</code> outright and tells you to
+use only <code>if</code> and the comparison operators. Using the built-in there
+loses the marks even though the answer is right.</div>
+</section>
+<section id="functions"><h2>4 &middot; Using functions</h2>
+
+<p class="lead">His Lesson 4 objectives, in his order: why functions, built-in
+string and math functions, naming them, return values and arguments, call by
+value against call by reference, variable scope. Then <code>include</code>.</p>
+
+<h3>Writing one</h3>
+<pre class="php"><code>function greet() {
+    print &quot;Hello\n&quot;;
+}
+
+greet();
+greet();</code></pre><pre class="out"><code>Hello
+Hello</code></pre>
+<p class="note">Defining a function runs nothing. It only runs when you
+<b>call</b> it, by writing its name with brackets.</p>
+
+<h3>Naming rules, from his slide</h3>
+<ul class="why2">
+<li>Like variable names, but with <b>no dollar sign</b>.</li>
+<li>Start with a letter or an underscore, then letters, numbers, underscores.</li>
+<li>Avoid the names of built-in functions.</li>
+<li>Case does not matter &mdash; "but please do not take advantage of this".</li>
+</ul>
+
+<h3>return &mdash; giving a value back</h3>
+<pre class="php"><code>function greeting() {
+    return &quot;Hello&quot;;
+}
+
+print greeting() . &quot; Fatima\n&quot;;
+print greeting() . &quot; Omar\n&quot;;</code></pre><pre class="out"><code>Hello Fatima
+Hello Omar</code></pre>
+<div class="warn"><b>echo inside the function is not the same as return.</b>
+A function that echoes prints straight away and gives back nothing, so
+<code>$x = f();</code> leaves <code>$x</code> empty. A function that returns
+hands a value back for you to use. His problems almost always want
+<b>return</b>, then one echo outside.</div>
+<pre class="php"><code>function addEcho($a, $b) { echo $a + $b; }
+function addReturn($a, $b) { return $a + $b; }
+
+$x = addEcho(2, 3);
+echo &quot;\n&quot;;
+var_dump($x);
+$y = addReturn(2, 3);
+var_dump($y);</code></pre><pre class="out"><code>5
+NULL
+int(5)</code></pre>
+
+<h3>Arguments</h3>
+<pre class="php"><code>function howdy($lang) {
+    if ($lang == &quot;ar&quot;) return &quot;Marhaba&quot;;
+    if ($lang == &quot;fr&quot;) return &quot;Bonjour&quot;;
+    return &quot;Hello&quot;;
+}
+
+print howdy(&quot;ar&quot;) . &quot; Fatima\n&quot;;
+print howdy(&quot;fr&quot;) . &quot; Omar\n&quot;;
+print howdy(&quot;de&quot;) . &quot; Lina\n&quot;;</code></pre><pre class="out"><code>Marhaba Fatima
+Bonjour Omar
+Hello Lina</code></pre>
+
+<h3>Optional arguments &mdash; a default</h3>
+<pre class="php"><code>function howdy($lang = &quot;ar&quot;) {
+    if ($lang == &quot;ar&quot;) return &quot;Marhaba&quot;;
+    if ($lang == &quot;fr&quot;) return &quot;Bonjour&quot;;
+    return &quot;Hello&quot;;
+}
+
+print howdy() . &quot; Fatima\n&quot;;
+print howdy(&quot;fr&quot;) . &quot; Omar\n&quot;;</code></pre><pre class="out"><code>Marhaba Fatima
+Bonjour Omar</code></pre>
+<p class="note">Call it with nothing and the default is used. Arguments with
+defaults have to come <b>last</b> in the list.</p>
+
+<h3>Call by value against call by reference &mdash; the one he examines</h3>
+<pre class="php"><code>function doubleIt($n) {
+    $n = $n * 2;
+    return $n;
+}
+
+$val = 10;
+$got = doubleIt($val);
+echo &quot;val = $val, returned = $got\n&quot;;</code></pre><pre class="out"><code>val = 10, returned = 20</code></pre>
+<p class="note">By default the function gets a <b>copy</b>. Changing it inside
+changes nothing outside: <code>$val</code> is still 10.</p>
+<pre class="php"><code>function tripleIt(&amp;$n) {
+    $n = $n * 3;
+}
+
+$val = 10;
+tripleIt($val);
+echo &quot;val = $val\n&quot;;</code></pre><pre class="out"><code>val = 30</code></pre>
+<p class="note">Put an <b>&amp;</b> in front of the parameter and the function
+gets the real variable, not a copy &mdash; so it can change it. No return needed.
+The <code>&amp;</code> goes in the <b>definition</b>, not at the call.</p>
+
+<h3>Variable scope</h3>
+<pre class="php"><code>function tryzap() {
+    $val = 100;          // this is a different $val entirely
+}
+
+$val = 10;
+tryzap();
+echo &quot;val = $val\n&quot;;</code></pre><pre class="out"><code>val = 10</code></pre>
+<p class="note">A variable made inside a function lives only inside it, and a
+variable made outside is invisible in there. His word for it is
+<b>name spacing</b>. Pass things in as parameters and hand them back with
+<code>return</code>; <code>global</code> exists but he says use it rarely.</p>
+
+<h3>Built-in string functions</h3>
+<pre class="php"><code>$text = &quot;Hello World&quot;;
+
+echo strlen($text) . &quot;\n&quot;;
+echo strtoupper($text) . &quot;\n&quot;;
+echo strtolower($text) . &quot;\n&quot;;
+echo ucfirst(&quot;fatima&quot;) . &quot;\n&quot;;
+echo ucwords(&quot;fatima al-helou&quot;) . &quot;\n&quot;;
+echo strrev($text) . &quot;\n&quot;;
+echo str_repeat(&quot;Hip &quot;, 2) . &quot;\n&quot;;
+echo trim(&quot;   padded   &quot;) . &quot;|\n&quot;;
+echo substr($text, 0, 5) . &quot;\n&quot;;
+echo substr($text, 6) . &quot;\n&quot;;
+echo str_replace(&quot;World&quot;, &quot;Fatima&quot;, $text) . &quot;\n&quot;;</code></pre><pre class="out"><code>11
+HELLO WORLD
+hello world
+Fatima
+Fatima Al-helou
+dlroW olleH
+Hip Hip 
+padded|
+Hello
+World
+Hello Fatima</code></pre>
+<pre class="php"><code>$text = &quot;Hello World&quot;;
+
+var_dump(strpos($text, &quot;Wo&quot;));
+var_dump(strpos($text, &quot;He&quot;));
+var_dump(strpos($text, &quot;ZZ&quot;));
+var_dump(str_contains($text, &quot;lo W&quot;));
+var_dump(str_starts_with($text, &quot;Hell&quot;));
+var_dump(str_ends_with($text, &quot;rld&quot;));</code></pre><pre class="out"><code>int(6)
+int(0)
+bool(false)
+bool(true)
+bool(true)
+bool(true)</code></pre>
+<div class="warn"><b>strpos is the trap.</b> It returns the <b>position</b>,
+counting from 0 &mdash; so finding something at the very start gives <b>0</b>,
+and not finding it gives <b>false</b>. Both look false to an <code>if</code>.
+Test it with <code>!== false</code>, or use <code>str_contains</code>.</div>
+
+<h3>Built-in maths functions</h3>
+<pre class="php"><code>echo abs(-15.5) . &quot;\n&quot;;
+echo pow(2, 3) . &quot;\n&quot;;
+echo sqrt(64) . &quot;\n&quot;;
+echo fmod(5.7, 1.3) . &quot;\n&quot;;
+echo round(3.14159, 2) . &quot;\n&quot;;
+echo round(3.5) . &quot;\n&quot;;
+echo ceil(4.2) . &quot;\n&quot;;
+echo floor(4.8) . &quot;\n&quot;;
+echo min(2, 8, -4, 10) . &quot;\n&quot;;
+echo max(array(10, 45, 23)) . &quot;\n&quot;;
+echo rand(1, 1) . &quot;\n&quot;;
+echo number_format(25200, 2) . &quot;\n&quot;;
+echo round(25200, 2) . &quot;\n&quot;;</code></pre><pre class="out"><code>15.5
+8
+8
+0.5
+3.14
+4
+5
+4
+-4
+45
+1
+25,200.00
+25200</code></pre>
+<p class="note">The last two together: <code>number_format</code> is for
+<b>display</b> &mdash; it adds the thousands comma and forces two decimals.
+<code>round</code> is arithmetic &mdash; <code>round(25200, 2)</code> is just
+<code>25200</code>, because there is nothing to round. If the question says
+"display the price", he wants <code>number_format</code>.</p>
+
+<h3>include &mdash; two files, one job</h3>
+<p>His Lesson 4 Problem 4 requires it by name: "Develop two PHP files and use the
+include function for the processing stage." So the functions live in one file and
+the page that shows the form includes it.</p>
+<pre class="php"><code>include &quot;process.php&quot;;       // pull the file in here
+include_once &quot;process.php&quot;;  // pull it in unless it is already in
+require &quot;process.php&quot;;       // pull it in, and die if it is missing
+require_once &quot;process.php&quot;;</code></pre>
+<p class="note"><b>include</b> warns and carries on if the file is missing;
+<b>require</b> stops the script dead. For a file your page cannot work without,
+<code>require</code> is the honest choice &mdash; but his problem says
+<code>include</code>, so write <code>include</code>.</p>
+</section>
+<section id="forms"><h2>5 &middot; HTML forms and server-side processing</h2>
+
+<p class="lead">Topic 5 is the one with no deck of its own, so it is assembled
+from the problems he sets and the login form he writes in Lesson 7. The shape
+below is the one that answers almost every Section IV question.</p>
+
+<h3>GET or POST &mdash; his pro-tip</h3>
+<table class="kv">
+<tr><td>GET</td><td>Goes in the <b>URL</b> after a <code>?</code>. Visible,
+ bookmarkable, limited in length. Fine for a search or a filter. Read with
+ <code>$_GET['name']</code>.</td></tr>
+<tr><td>POST</td><td>Goes in the <b>body</b> of the request. Not shown in the
+ URL, no practical size limit. Use it for anything that changes data, and for
+ anything private. Read with <code>$_POST['name']</code>.</td></tr>
+</table>
+<p class="note">A login form is POST. A form that inserts into a table is POST.
+His Set I Problem 1 deliberately shows the same calculator three ways &mdash;
+hardcoded, then <code>$_GET</code> through the URL, then a <code>$_POST</code>
+form &mdash; so he can ask you to tell them apart.</p>
+
+<h3>The part that connects the two</h3>
+<pre class="html"><code>&lt;input type=&quot;text&quot; name=&quot;num1&quot;&gt;</code></pre>
+<p class="note">The <code>name</code> attribute is the link and nothing else is.
+<code>name="num1"</code> in the HTML becomes <code>$_POST['num1']</code> in the
+PHP. Spell it the same in both places, including the capitals. No
+<code>name</code>, no value &mdash; the field is simply not sent.</p>
+
+<h3>The self-posting shape &mdash; his Set I style</h3>
+<pre class="php"><code>&lt;form method=&quot;POST&quot;&gt;
+    Number 1: &lt;input type=&quot;text&quot; name=&quot;num1&quot;&gt;&lt;br&gt;
+    Number 2: &lt;input type=&quot;text&quot; name=&quot;num2&quot;&gt;&lt;br&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;ADD&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;submit&#x27;])) {
+
+    $num1 = $_POST[&#x27;num1&#x27;];
+    $num2 = $_POST[&#x27;num2&#x27;];
+
+    $result = $num1 + $num2;
+
+    echo &quot;&lt;p&gt;The result = &quot; . $result . &quot;&lt;/p&gt;&quot;;
+}
+?&gt;</code></pre><p class="exl">What she sees after clicking: <span class="src">num1 = 100, num2 = 15, submit = ADD</span></p><pre class="out"><code>Number 1:
+
+    Number 2:
+
+The result = 115</code></pre>
+<ul class="why2">
+<li><b>One file.</b> No <code>action</code>, so the form posts back to itself.</li>
+<li><b>The submit button has a <code>name</code>.</b> That is what
+ <code>isset($_POST['submit'])</code> tests. Without it you cannot tell a fresh
+ visit from a submitted one, and the page prints a result before anyone has
+ typed anything.</li>
+<li><b>Everything that uses the input lives inside the <code>if</code>.</b>
+ Outside it, <code>$_POST['num1']</code> does not exist yet and you get an
+ undefined-index warning.</li>
+</ul>
+
+<h3>Two files instead &mdash; the <code>action</code> version</h3>
+<p>The other shape he writes, in his Lesson 7 login: the form names the file
+that handles it.</p>
+<pre class="html"><code>&lt;!-- form.html --&gt;
+&lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Login Form&lt;/legend&gt;
+        &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+        &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;&lt;br&gt;
+        &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;&lt;br&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;login&quot;&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+<p class="note">Both styles are his. Match whichever the question looks like: if
+it mentions two files or an <code>include</code> for the processing stage, use
+the <code>action</code> version; if it shows one page with buttons under it, use
+the self-posting one.</p>
+
+<h3>Several buttons, one form &mdash; his Problem 4 shape</h3>
+<p>Give every button the <b>same name</b> and a <b>different value</b>. Then
+<code>$_POST['bt']</code> tells you which one was pressed.</p>
+<pre class="php"><code>&lt;form method=&quot;POST&quot;&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n1&quot;&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n2&quot;&gt;
+    &lt;input type=&quot;number&quot; step=&quot;any&quot; name=&quot;n3&quot;&gt;&lt;br&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;SUM&quot;&gt;SUM&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;MAX&quot;&gt;MAXIMUM&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;bt&quot; value=&quot;AVG&quot;&gt;AVERAGE&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;bt&#x27;])) {
+
+    $n1 = $_POST[&#x27;n1&#x27;];
+    $n2 = $_POST[&#x27;n2&#x27;];
+    $n3 = $_POST[&#x27;n3&#x27;];
+    $bt = $_POST[&#x27;bt&#x27;];
+
+    if (!is_numeric($n1) || !is_numeric($n2) || !is_numeric($n3)) {
+        echo &quot;Please enter three numbers.&quot;;
+    } else if ($bt == &quot;SUM&quot;) {
+        echo &quot;The Sum = &quot; . ($n1 + $n2 + $n3);
+    } else if ($bt == &quot;MAX&quot;) {
+        $largest = $n1;
+        if ($n2 &gt; $largest) { $largest = $n2; }
+        if ($n3 &gt; $largest) { $largest = $n3; }
+        echo &quot;The Maximum = &quot; . $largest;
+    } else if ($bt == &quot;AVG&quot;) {
+        echo &quot;The Average = &quot; . ($n1 + $n2 + $n3) / 3;
+    }
+}
+?&gt;</code></pre><p class="exl">Clicking MAXIMUM with 4, 19 and 7: <span class="src">n1 = 4, n2 = 19, n3 = 7, bt = MAX</span></p><pre class="out"><code>SUM
+    MAXIMUM
+    AVERAGE
+
+The Maximum = 19</code></pre>
+<p class="note">Notice the maximum is found with plain <code>if</code> and
+<code>&gt;</code>, not <code>max()</code>. That is the constraint one of his
+problems imposes, and it costs nothing to always write it that way.</p>
+
+<h3>Checking what came in</h3>
+<pre class="php"><code>$values = array(&quot;12.5&quot;, &quot;abc&quot;, &quot;&quot;, &quot;0&quot;, &quot;-3&quot;);
+
+foreach ($values as $v) {
+    echo &quot;&#x27;&quot; . $v . &quot;&#x27; : &quot;;
+    echo is_numeric($v) ? &quot;a number&quot; : &quot;not a number&quot;;
+    echo &quot; / &quot;;
+    echo ($v == &quot;&quot;) ? &quot;blank&quot; : &quot;filled&quot;;
+    echo &quot;\n&quot;;
+}</code></pre><pre class="out"><code>&#x27;12.5&#x27; : a number / filled
+&#x27;abc&#x27; : not a number / filled
+&#x27;&#x27; : not a number / blank
+&#x27;0&#x27; : a number / filled
+&#x27;-3&#x27; : a number / filled</code></pre>
+<p class="note"><code>is_numeric</code> accepts decimals and negatives and
+rejects text. Checking for blank with <code>== ""</code> is enough for his
+problems &mdash; watch that <code>empty()</code> would also call
+<code>"0"</code> blank, which is wrong for a number field.</p>
+
+<h3>Other field types he uses</h3>
+<pre class="html"><code>&lt;input type=&quot;text&quot;   name=&quot;username&quot;&gt;
+&lt;input type=&quot;number&quot; name=&quot;qty&quot;&gt;
+&lt;input type=&quot;number&quot; step=&quot;any&quot;  name=&quot;price&quot;&gt;   &lt;!-- allows decimals --&gt;
+&lt;input type=&quot;number&quot; step=&quot;0.01&quot; name=&quot;money&quot;&gt;
+&lt;input type=&quot;email&quot;  name=&quot;email&quot; required&gt;
+&lt;input type=&quot;password&quot; name=&quot;password&quot;&gt;
+&lt;textarea name=&quot;notes&quot;&gt;&lt;/textarea&gt;
+&lt;select name=&quot;dept&quot;&gt;
+    &lt;option value=&quot;Sales&quot;&gt;Sales&lt;/option&gt;
+    &lt;option value=&quot;IT&quot;&gt;IT&lt;/option&gt;
+&lt;/select&gt;
+&lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Send&quot;&gt;</code></pre>
+<p class="note"><code>step="any"</code> is what lets a number field take
+<code>12.5</code>. Without it the browser refuses decimals, which breaks his
+"three decimal numbers" problem.</p>
+</section>
+<footer><p><b>Next:</b> <a href="db-basics.html">the database half</a> &middot; <a href="solved.html">solved questions, all six topics</a> &middot; <a href="mock-final-d.html">Paper D</a> &middot; <a href="mock-final-e.html">Paper E</a></p><p>Exam: Wednesday 14 January, 8:30, 90 minutes.</p></footer>
+</div></body></html>
