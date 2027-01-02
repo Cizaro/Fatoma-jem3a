@@ -40,6 +40,9 @@ details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
 .nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
 border-top:1px solid var(--b)}
 .nopdf code{font-size:12.5px}
+.online{display:none}
+body.remote .online{display:block}
+body.remote .local{display:none}
 .pdflist{display:flex;flex-direction:column;gap:9px}
 .sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
 padding:14px 17px}
@@ -114,7 +117,7 @@ color:var(--d);font-size:14px}
 <nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
 
 <section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
-<div class="pdflist"><details class="pdf"><summary><span>PHP Problems Set I &mdash; the main source for this topic</span><span class="hint"></span></summary><div class="nopdf"><b>He never made a deck for forms.</b> It is a topic on his exam announcement with no lecture file behind it, so his problem sheets and his login lab are the material. <b>Problem I is the whole topic</b> &mdash; the same calculator written hardcoded, then with <code>$_GET</code>, then with <code>$_POST</code>.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/problems-set1.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/problems-set1.pdf" title="PHP Problems Set I &amp;mdash; the main source for this topic"></iframe></div></details><details class="pdf"><summary><span>Lesson 4 problems &mdash; every one is a form with fields and buttons</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-problems.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson4-problems.pdf" title="Lesson 4 problems &amp;mdash; every one is a form with fields and buttons"></iframe></div></details></div></section>
+<div class="pdflist"><details class="pdf"><summary><span>PHP Problems Set I &mdash; the main source for this topic</span><span class="hint"></span></summary><div class="nopdf"><b>He never made a deck for forms.</b> It is a topic on his exam announcement with no lecture file behind it, so his problem sheets and his login lab are the material. <b>Problem I is the whole topic</b> &mdash; the same calculator written hardcoded, then with <code>$_GET</code>, then with <code>$_POST</code>.</div><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/problems-set1.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/problems-set1.pdf" title="PHP Problems Set I &amp;mdash; the main source for this topic"></iframe></div></div></details><details class="pdf"><summary><span>Lesson 4 problems &mdash; every one is a form with fields and buttons</span><span class="hint"></span></summary><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson4-problems.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/lesson4-problems.pdf" title="Lesson 4 problems &amp;mdash; every one is a form with fields and buttons"></iframe></div></div></details></div></section>
 
 <section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
 <div class="sum">
@@ -439,15 +442,25 @@ if (isset($_POST['bt'])) {
         mysqli_close($conn);
     }
 }
-?&gt;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Form, guard, connect, insert, report:</p><pre class="out"><code>Added. New id is 8
-Rana Haddad | IT | 61000
-Rana Haddad | IT | 61000
+?&gt;</code></pre><button class="rv" id="b9" onclick="rv(9)">Show answer</button><div class="ans" id="a9"><h4>Answer</h4><p>Form, guard, connect, insert, report:</p><pre class="out"><code>Added. New id is 6
 Rana Haddad | IT | 61000</code></pre><h4 class="why">Why</h4><p><b>This is two topics in one answer</b>, and his announcement says section IV covers exactly that: <i>HTML form handling, connection Database and PHP/MySQL database integration</i>.</p><p>The order never changes: <b>guard with <code>isset</code>, validate with <code>empty</code>, connect, check the connection, run the statement, report, close.</b></p><p><b>Use a prepared statement here</b>, not string joining &mdash; this is user input going straight into the database, which is the textbook injection hole. <code>"ssi"</code> is one letter per <code>?</code>: string, string, integer, in that order.</p><p><code>mysqli_insert_id</code> gives the id the <code>AUTO_INCREMENT</code> just handed out &mdash; a good detail to include.</p></div></div><div class="q t-mcq" id="q10"><div class="qh"><span class="ttl"><span class="num">10.</span>What does action do?</span><span><span class="kind k-mcq">MCQ</span> <span class="ref">Set I p1</span></span></div><p class="ask">In <code>&lt;form action="handle.php" method="POST"&gt;</code>, what is <code>action</code> for?</p><ol class="ch" type="a"><li>The file the data is sent to for processing</li><li>What the submit button says</li><li>Whether the form uses GET or POST</li><li>The name the values arrive under in PHP</li></ol><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p><b>(a)</b> &mdash; it names the file that will receive and process the submitted data.</p><h4 class="why">Why</h4><p><code>method</code> decides GET or POST; <code>action</code> decides <b>where it goes</b>.</p><p><b>Leave <code>action</code> out and the form submits to itself</b> &mdash; the same file handles both showing the form and processing it. That is what all of his Set I problems do, which is why the form and the <code>if (isset(...))</code> block live in one file.</p></div></div></section>
 
 <footer><p><a href="ch-functions.html">&larr; Functions</a> &middot; <a href="chapters.html">all chapters</a> &middot; <a href="ch-loops.html">Control statements and loops &rarr;</a></p>
 <p>He has published no solutions to anything. Every answer here was written to
 his material, and every output shown was produced by running the code.</p></footer>
 </div><script>
+var REMOTE = location.protocol === 'http:' || location.protocol === 'https:';
+if (REMOTE && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+  document.documentElement.className += ' remote';
+  window.addEventListener('DOMContentLoaded', function(){
+    document.body.className += ' remote';
+  });
+} else {
+  window.addEventListener('DOMContentLoaded', function(){
+    var f = document.querySelectorAll('iframe[data-pdf]');
+    for (var i = 0; i < f.length; i++) { f[i].src = f[i].getAttribute('data-pdf'); }
+  });
+}
 function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
 a.classList.toggle('on');
 b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}

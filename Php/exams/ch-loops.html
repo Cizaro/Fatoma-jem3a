@@ -40,6 +40,9 @@ details.pdf:not([open])>summary .hint::after{content:" \2014 click to read"}
 .nopdf{padding:14px 16px;font-size:14.5px;color:var(--d);
 border-top:1px solid var(--b)}
 .nopdf code{font-size:12.5px}
+.online{display:none}
+body.remote .online{display:block}
+body.remote .local{display:none}
 .pdflist{display:flex;flex-direction:column;gap:9px}
 .sum{background:#0c2233;border:1px solid #1d4d73;border-radius:9px;
 padding:14px 17px}
@@ -114,7 +117,7 @@ color:var(--d);font-size:14px}
 <nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
 
 <section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
-<div class="pdflist"><details class="pdf"><summary><span>Lesson 3 &mdash; Introduction to PHP (48 pages). Control structures start at page 32.</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson3-intro.pdf#page=32" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson3-intro.pdf#page=32" title="Lesson 3 &amp;mdash; Introduction to PHP (48 pages). Control structures start at page 32."></iframe></div></details></div></section>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 3 &mdash; Introduction to PHP (48 pages). Control structures start at page 32.</span><span class="hint"></span></summary><div class="nopdf online"><b>His slides are not on the website, on purpose.</b> Every page of them carries a notice against posting them publicly, so they are kept off this public link.<br><br>They <b>are</b> on your computer. Open this same page from <code>Php\exams\</code> in your own folder and the slides appear right here, in the box below.</div><div class="local"><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson3-intro.pdf#page=32" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe data-pdf="pdf/lesson3-intro.pdf#page=32" title="Lesson 3 &amp;mdash; Introduction to PHP (48 pages). Control structures start at page 32."></iframe></div></div></details></div></section>
 
 <section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
 <div class="sum">
@@ -364,6 +367,18 @@ Average 50.174418604651</code></pre><h4 class="why">Why</h4><p><b>The trap is th
 <p>He has published no solutions to anything. Every answer here was written to
 his material, and every output shown was produced by running the code.</p></footer>
 </div><script>
+var REMOTE = location.protocol === 'http:' || location.protocol === 'https:';
+if (REMOTE && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+  document.documentElement.className += ' remote';
+  window.addEventListener('DOMContentLoaded', function(){
+    document.body.className += ' remote';
+  });
+} else {
+  window.addEventListener('DOMContentLoaded', function(){
+    var f = document.querySelectorAll('iframe[data-pdf]');
+    for (var i = 0; i < f.length; i++) { f[i].src = f[i].getAttribute('data-pdf'); }
+  });
+}
 function rv(n){var a=document.getElementById('a'+n),b=document.getElementById('b'+n);
 a.classList.toggle('on');
 b.textContent=a.classList.contains('on')?'Hide answer':'Show answer';}
