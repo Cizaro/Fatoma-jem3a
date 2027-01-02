@@ -852,7 +852,7 @@ if (isset($_POST[&#x27;bt&#x27;])) {
     $n3 = $_POST[&#x27;n3&#x27;];
     $bt = $_POST[&#x27;bt&#x27;];
 
-    if (!is_numeric($n1) || !is_numeric($n2) || !is_numeric($n3)) {
+    if ($n1 == "" || $n2 == "" || $n3 == "") {
         echo &quot;Please enter three numbers.&quot;;
     } else if ($bt == &quot;SUM&quot;) {
         echo &quot;The Sum = &quot; . ($n1 + $n2 + $n3);
@@ -892,6 +892,7 @@ foreach ($values as $v) {
 rejects text. Checking for blank with <code>== ""</code> is enough for his
 problems &mdash; watch that <code>empty()</code> would also call
 <code>"0"</code> blank, which is wrong for a number field.</p>
+<p class="note"><b>But <code>is_numeric</code> is in none of his PDFs.</b> It is shown here so you know what it does if it turns up &mdash; <b>in an exam answer, validate the way he does</b>, with <code>isset()</code>, <code>empty()</code> or <code>== ""</code>. Those are the three on his announcement and in his slides.</p>
 
 <h3>Other field types he uses</h3>
 <pre class="html"><code>&lt;input type=&quot;text&quot;   name=&quot;username&quot;&gt;

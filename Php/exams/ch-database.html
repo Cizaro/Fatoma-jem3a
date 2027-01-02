@@ -114,7 +114,136 @@ color:var(--d);font-size:14px}
 <nav class="steps"><a href="#pdf">His PDF</a><a href="#sum">Summary</a><a href="#exp">Explanation</a><a href="#ref">Where in the PDF</a><a href="#snip">Snippets</a><a href="#q">Solved questions</a></nav>
 
 <section id="pdf"><h2 class="step"><span class="n">1</span>His PDF</h2>
-<div class="pdflist"><details class="pdf"><summary><span>Lesson 6 &mdash; Database Basics with MySQL (36 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson6-database.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson6-database.pdf" title="Lesson 6 &amp;mdash; Database Basics with MySQL (36 pages)"></iframe></div></details><details class="pdf"><summary><span>MySQL Assignment I &mdash; Lab 1 and Lab 2 (6 pages)</span><span class="hint"></span></summary><div class="nopdf">Two labs in one file. Pages 1&ndash;3 are Lab 1, the Employees database. Pages 4&ndash;6 are Lab 2, the Student Enrollment System.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/mysql-labs.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/mysql-labs.pdf" title="MySQL Assignment I &amp;mdash; Lab 1 and Lab 2 (6 pages)"></iframe></div></details></div></section>
+<div class="pdflist"><details class="pdf"><summary><span>Lesson 6 &mdash; Database Basics with MySQL (36 pages)</span><span class="hint"></span></summary><div class="nopdf">If the viewer below stays blank, <a href="pdf/lesson6-database.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/lesson6-database.pdf" title="Lesson 6 &amp;mdash; Database Basics with MySQL (36 pages)"></iframe></div></details><details class="pdf"><summary><span>MySQL Assignment I &mdash; Lab 1 and Lab 2 (6 pages)</span><span class="hint"></span></summary><div class="nopdf">Two labs in one file. Pages 1&ndash;3 are Lab 1, the Employees database. Pages 4&ndash;6 are Lab 2, the Student Enrollment System.</div><div class="nopdf">If the viewer below stays blank, <a href="pdf/mysql-labs.pdf" target="_blank" rel="noopener">open it in a new tab</a> instead &mdash; some browsers will not show a PDF inside a page.</div><div class="frame"><iframe src="pdf/mysql-labs.pdf" title="MySQL Assignment I &amp;mdash; Lab 1 and Lab 2 (6 pages)"></iframe></div></details></div>
+<details class="pdf" id="vids"><summary>
+<span>His two videos &mdash; what is in them, start to finish</span>
+<span class="hint"></span></summary>
+
+<div class="nopdf"><b>Neither video is on the website</b> &mdash; they are his
+recordings. This is the write-up. <b>Both are database only</b>; there is no
+PHP in either one.</div>
+
+<div class="exp">
+
+<h3>The short one (10 min) &mdash; a deck that exists in no PDF you have</h3>
+<p>Its cover says <b>Lesson 11 &ndash; Introduction to MySQL</b> and the slides
+are headed <b>Lesson 12 &ndash; Intro to MySQL &middot; Web Server Side &ndash;
+Database</b>. <b>He never sent this file.</b> So if something in the video is
+not in Lesson 6, this is where it came from &mdash; and it is still fair game
+for the paper.</p>
+
+<p><b>Where SQL came from.</b> He credits a government and industry
+partnership, naming the National Institute of Standards and Technology. Worth
+one line if he asks a history question; nothing more.</p>
+
+<p><b>The three levels &mdash; ANSI-SPARC.</b> His architecture slide:</p>
+<ul>
+<li><b>External level</b> &mdash; the <i>Views</i>. What each user is shown.</li>
+<li><b>Conceptual level</b> &mdash; the <i>Schema</i>, which he calls the
+  community view of the database. The tables and how they relate.</li>
+<li><b>Internal level</b> &mdash; the <i>physical representation</i>. How it is
+  actually stored on disk.</li>
+</ul>
+<p>The point of splitting it in three: <b>you can change one level without
+breaking the others</b>. Reorganise the storage and the queries still work.</p>
+
+<p><b>His three pairs of words</b>, which he puts up as a table and which turn
+into easy multiple choice:</p>
+<ul>
+<li><b>Columns</b> are <b>attributes</b></li>
+<li><b>Rows</b> are <b>tuples</b></li>
+<li><b>Tables</b> are <b>relations</b></li>
+</ul>
+<p>The second word in each pair is the formal relational-model term. That is
+also why it is called a <i>relational</i> database &mdash; from relation,
+meaning table, not from tables relating to each other.</p>
+
+<p><b>Common database systems</b>, his list with his own descriptions:</p>
+<ul>
+<li><b>Oracle</b> &mdash; large, commercial, enterprise scale, very tweakable.</li>
+<li><b>MySQL</b> &mdash; <i>simple but very fast and scalable, commercial open
+  source</i>. His words, and the one you are using.</li>
+<li><b>SqlServer</b> &mdash; from Microsoft, and Access alongside it.</li>
+<li><b>HSQL, SQLite, PostgreSQL</b> &mdash; the smaller free ones.</li>
+</ul>
+
+<p><b>The three-box diagram.</b> Browser &rarr; web server (Apache: parse the
+request, build the DOM) &rarr; database server (MySQL). <b>The browser never
+talks to the database.</b> PHP on the web server is the only thing that does,
+which is the whole reason the connection code lives where it does.</p>
+
+<p><b>Data types</b>, grouped his way: text fields small and large, binary
+fields, numeric fields, and <b>AUTO_INCREMENT fields</b>.</p>
+
+<p><b>Indexes.</b> He draws keys going through a hash function into buckets.
+The idea you need: <b>an index is a lookup shortcut so the database does not
+read every row</b>. It is not the same thing as a primary key and it does not
+make values unique.</p>
+
+<h3>His SQL summary slide &mdash; learn this one</h3>
+<p>Slide 22 puts the whole language on one page. These are his own examples,
+on his Users table:</p>
+<pre><code>INSERT INTO Users (name, email) VALUES ('Ted', 'ted@umich.edu')
+
+DELETE FROM Users WHERE email='ted@umich.edu'
+
+UPDATE Users SET name='Charles' WHERE email='csev@umich.edu'
+
+SELECT * FROM Users WHERE email='csev@umich.edu'
+
+SELECT * FROM Users ORDER BY email
+
+SELECT * FROM Users WHERE name LIKE '%e%'
+
+SELECT * FROM Users ORDER BY email LIMIT 1,2
+
+SELECT COUNT(*) FROM Users WHERE email='csev@umich.edu'</code></pre>
+
+<p>Three things on that slide are <b>not</b> in Lesson 6, so they are the ones
+to look at twice:</p>
+<ul>
+<li><b><code>COUNT(*)</code></b> &mdash; returns one row with one number, how
+  many rows matched. Not a list.</li>
+<li><b><code>LIMIT 1,2</code></b> &mdash; <b>two numbers means skip then
+  take</b>. Skip 1 row, then give 2. Written with one number,
+  <code>LIMIT 2</code>, it just means the first 2. <b>This is the one people
+  get wrong</b>, because the first number is an offset, not a count.</li>
+<li><b><code>LIKE '%e%'</code></b> &mdash; <code>%</code> is <i>anything at
+  all</i>, so this finds an e <b>anywhere</b>. <code>LIKE 'J%'</code> means
+  starts with J, and <code>LIKE '%n'</code> means ends with n.</li>
+</ul>
+
+<p>His <code>DELETE</code> and <code>UPDATE</code> examples both carry a
+<code>WHERE</code>. <b>Every single time.</b> That is his third pro-tip,
+demonstrated rather than stated.</p>
+
+<h3>The long one (38 min) &mdash; him doing Lab 1 live</h3>
+<p>No slides. It is his screen in <b>phpMyAdmin</b>, working straight through
+the lab from the first click to the last, Phases 1 to 5, Tasks 1 to 10.</p>
+<ol>
+<li>Start Apache and MySQL in the XAMPP control panel, then
+  <code>localhost/phpmyadmin</code>.</li>
+<li>Create the database, then the table, with the id set to
+  <code>AUTO_INCREMENT PRIMARY KEY</code>.</li>
+<li>Insert the five employees.</li>
+<li><code>SELECT</code>, then filter with <code>WHERE</code>, then
+  <code>LIKE</code>, then <code>ORDER BY</code> with <code>LIMIT</code>.</li>
+<li><code>UPDATE</code> one row, <code>DELETE</code> one row.</li>
+<li><code>DROP TABLE</code> at the very end.</li>
+</ol>
+<p><b>The useful part is the order he works in</b>, because that is the order
+he writes exam questions in: build it, fill it, ask it questions, change it,
+remove it. Everything he runs in that video is in the questions further down
+this page, with the real output underneath each one.</p>
+
+<p><b>One habit worth copying:</b> after every statement that changes
+something, he runs a plain <code>SELECT *</code> to see what it did. Do that in
+the lab and you will never be unsure whether your <code>UPDATE</code> hit one
+row or all five.</p>
+
+</div>
+</details>
+</section>
 
 <section id="sum"><h2 class="step"><span class="n">2</span>Summary</h2>
 <div class="sum">
@@ -380,7 +509,25 @@ mysqli_close($conn);
 mysqli_stmt_bind_param($stmt, "s", $name);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);</code></pre><button class="rv" id="b10" onclick="rv(10)">Show answer</button><div class="ans" id="a10"><h4>Answer</h4><p><b>The attack:</b> typing <code>' OR '1'='1</code> closes his quote early and leaves a condition that is true for every row, so the filter stops filtering and all five come back.</p><p><b>The fix</b> &mdash; prepare, bind, execute:</p><pre class="out"><code>glued in  : 5 rows came back
-through ? : 0 rows came back</code></pre><h4 class="why">Why</h4><p><b>Three steps and their order: prepare, bind, execute.</b></p><p>The letter in <code>bind_param</code> says what type each <code>?</code> is &mdash; <code>s</code> string, <code>i</code> integer, <code>d</code> decimal, <code>b</code> blob. One letter per question mark, same order.</p><p>If he asks <i>why</i> it works, the sentence is: <b>the value is sent separately from the command, so it can never become part of the SQL</b>. If he asks for a second defence, his slides give <code>mysqli_real_escape_string()</code>.</p></div></div></section>
+through ? : 0 rows came back</code></pre><h4 class="why">Why</h4><p><b>Three steps and their order: prepare, bind, execute.</b></p><p>The letter in <code>bind_param</code> says what type each <code>?</code> is &mdash; <code>s</code> string, <code>i</code> integer, <code>d</code> decimal, <code>b</code> blob. One letter per question mark, same order.</p><p>If he asks <i>why</i> it works, the sentence is: <b>the value is sent separately from the command, so it can never become part of the SQL</b>. If he asks for a second defence, his slides give <code>mysqli_real_escape_string()</code>.</p></div></div><div class="q t-out" id="q11"><div class="qh"><span class="ttl"><span class="num">11.</span>LIMIT with two numbers</span><span><span class="kind k-out">OUT</span> <span class="ref">his video, slide 22</span></span></div><p class="ask">His five employees again, in id order. <b>Two numbers in the LIMIT</b> &mdash; what comes back?</p><pre><code>SELECT id, full_name FROM employees ORDER BY id LIMIT 1,2;</code></pre><button class="rv" id="b11" onclick="rv(11)">Show answer</button><div class="ans" id="a11"><h4>Answer</h4><p><b>Sarah Jones and Mike Brown</b> &mdash; not the first two:</p><pre class="out"><code>+----+-------------+
+| id | full_name   |
++----+-------------+
+|  2 | Sarah Jones |
+|  3 | Mike Brown  |
++----+-------------+</code></pre><h4 class="why">Why</h4><p><b>Two numbers means skip then take.</b> Skip 1 row, then give 2. So John Smith is skipped and you get rows 2 and 3.</p><p>With one number, <code>LIMIT 2</code>, you would get John Smith and Sarah Jones. <b>That difference is the question</b> &mdash; the first number is an offset, not a count.</p><p>This appears on his video slide 22 and <b>nowhere in Lesson 6</b>, which is a good reason to expect it.</p></div></div><div class="q t-out" id="q12"><div class="qh"><span class="ttl"><span class="num">12.</span>COUNT(*) against SELECT *</span><span><span class="kind k-out">OUT</span> <span class="ref">his video, slide 22</span></span></div><p class="ask">What is the difference between these two?</p><pre><code>SELECT COUNT(*) FROM employees WHERE salary &gt; 60000;
+
+SELECT full_name FROM employees WHERE salary &gt; 60000;</code></pre><button class="rv" id="b12" onclick="rv(12)">Show answer</button><div class="ans" id="a12"><h4>Answer</h4><p>One gives you a single number, the other gives you the rows:</p><pre class="out"><code>+----------+
+| COUNT(*) |
++----------+
+|        3 |
++----------+
++----------------+
+| full_name      |
++----------------+
+| Sarah Jones    |
+| Emily Davis    |
+| Jessica Wilson |
++----------------+</code></pre><h4 class="why">Why</h4><p><b><code>COUNT(*)</code> returns one row with one number.</b> It is not a list, and it does not tell you <i>who</i> &mdash; only how many.</p><p>The <code>WHERE</code> does the same job in both: it filters first, and only then does <code>COUNT</code> count what is left. Drop the <code>WHERE</code> and you get 5.</p><p>His video slide uses <code>COUNT(*)</code> with a <code>WHERE</code> exactly like this.</p></div></div></section>
 
 <footer><p><a href="chapters.html">all chapters</a> &middot; <a href="ch-arrays.html">Arrays and strings &rarr;</a></p>
 <p>He has published no solutions to anything. Every answer here was written to

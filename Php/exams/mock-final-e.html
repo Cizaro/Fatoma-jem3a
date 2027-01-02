@@ -252,7 +252,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $n3 = $_POST[&quot;n3&quot;];
     $bt = $_POST[&quot;bt&quot;];
 
-    if (!is_numeric($n1) || !is_numeric($n2) || !is_numeric($n3)) {
+    if ($n1 == "" || $n2 == "" || $n3 == "") {
         echo &quot;Please enter three numbers.&quot;;
     } else if ($bt == &quot;SUM&quot;) {
         echo &quot;The Sum = &quot; . getSum($n1, $n2, $n3);
@@ -273,7 +273,7 @@ if (isset($_POST[&#x27;submit&#x27;])) {
 
     $reading = $_POST[&#x27;reading&#x27;];
 
-    if (!is_numeric($reading)) {
+    if ($reading == "") {
         echo &quot;&lt;p&gt;Please enter a number.&lt;/p&gt;&quot;;
     } else if ($reading % 2 == 0) {
         echo &quot;&lt;p style=&#x27;color:green&#x27;&gt;&quot; . $reading . &quot; is EVEN&lt;/p&gt;&quot;;

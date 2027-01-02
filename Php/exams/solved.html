@@ -156,7 +156,7 @@ if (isset($_POST[&#x27;bt&#x27;])) {
     $num2 = $_POST[&#x27;num2&#x27;];
     $bt   = $_POST[&#x27;bt&#x27;];
 
-    if (!is_numeric($num1) || !is_numeric($num2)) {
+    if ($num1 == "" || $num2 == "") {
         echo &quot;&lt;p&gt;Please enter two numbers.&lt;/p&gt;&quot;;
     } else if ($bt == &quot;ADD&quot;) {
         echo &quot;&lt;p&gt;The result = &quot; . ($num1 + $num2) . &quot;&lt;/p&gt;&quot;;
@@ -198,8 +198,8 @@ if (isset($_POST[&#x27;submit&#x27;])) {
     $p4 = $_POST[&#x27;p4&#x27;];
     $p5 = $_POST[&#x27;p5&#x27;];
 
-    if (!is_numeric($p1) || !is_numeric($p2) || !is_numeric($p3)
-        || !is_numeric($p4) || !is_numeric($p5)) {
+    if ($p1 == "" || $p2 == "" || $p3 == ""
+        || $p4 == "" || $p5 == "") {
 
         echo &quot;&lt;p&gt;Please enter five prices.&lt;/p&gt;&quot;;
 
@@ -248,7 +248,7 @@ if (isset($_POST[&#x27;submit&#x27;])) {
 
     $day = $_POST[&#x27;day&#x27;];
 
-    if (!is_numeric($day)) {
+    if ($day == "") {
         echo &quot;&lt;p&gt;Please enter a number.&lt;/p&gt;&quot;;
     } else if ($day % 2 == 0) {
         echo &quot;&lt;p style=&#x27;color:green&#x27;&gt;Day &quot; . $day
@@ -347,7 +347,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $b = $_POST[&quot;b&quot;];
     $c = $_POST[&quot;c&quot;];
 
-    if (!is_numeric($a) || !is_numeric($b) || !is_numeric($c)) {
+    if ($a == "" || $b == "" || $c == "") {
         echo &quot;Please enter three numbers.&quot;;
     } else if ($a == 0) {
         echo &quot;This is not a quadratic equation.&quot;;
@@ -394,7 +394,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $base     = $_POST[&quot;base&quot;];
     $exponent = $_POST[&quot;exponent&quot;];
 
-    if (!is_numeric($base) || !is_numeric($exponent)) {
+    if ($base == "" || $exponent == "") {
         echo &quot;Please enter two integers.&quot;;
     } else {
         echo integerPower($base, $exponent);
@@ -426,7 +426,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $temp = $_POST[&quot;temp&quot;];
     $bt   = $_POST[&quot;bt&quot;];
 
-    if (!is_numeric($temp)) {
+    if ($temp == "") {
         echo &quot;Please enter a number.&quot;;
     } else if ($bt == &quot;F2C&quot;) {
         echo $temp . &quot;F = &quot; . round(Celsius($temp), 2) . &quot;C&quot;;
@@ -500,7 +500,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $n3 = $_POST[&quot;n3&quot;];
     $bt = $_POST[&quot;bt&quot;];
 
-    if (!is_numeric($n1) || !is_numeric($n2) || !is_numeric($n3)) {
+    if ($n1 == "" || $n2 == "" || $n3 == "") {
         echo &quot;Please enter three numbers.&quot;;
     } else if ($bt == &quot;SUM&quot;) {
         echo &quot;The Sum = &quot; . getSum($n1, $n2, $n3);
@@ -686,7 +686,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $num = $_POST[&quot;num&quot;];
     $bt  = $_POST[&quot;bt&quot;];
 
-    if (!is_numeric($num)) {
+    if ($num == "") {
         echo &quot;Please enter a number.&quot;;
     } else if ($bt == &quot;PAL&quot;) {
         echo isPalindromeNumber($num)

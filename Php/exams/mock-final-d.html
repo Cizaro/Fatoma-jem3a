@@ -292,7 +292,7 @@ if (isset($_POST[&quot;bt&quot;])) {
     $num = $_POST[&quot;num&quot;];
     $bt  = $_POST[&quot;bt&quot;];
 
-    if (!is_numeric($num)) {
+    if ($num == "") {
         echo &quot;Please enter a number.&quot;;
     } else if ($bt == &quot;ODD&quot;) {
         if (isEven($num)) {
