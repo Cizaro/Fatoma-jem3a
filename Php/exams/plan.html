@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIT320 &mdash; the Zoom plan</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ac:#58a6ff;--am:#d29922;--ok:#3fb950;--no:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:27px;margin:0 0 4px}
+.sub{color:var(--d);font-size:15px;margin:0 0 18px}
+.flag{background:#2a1215;border:1px solid #6e2329;border-radius:8px;
+padding:11px 14px;margin:0 0 20px;font-size:15px}
+.flag b{color:var(--no)}
+nav.jump{position:sticky;top:0;background:rgba(13,17,23,.96);
+backdrop-filter:blur(6px);border-bottom:1px solid var(--b);
+padding:9px 0;margin:0 0 22px;z-index:9;display:flex;gap:7px;flex-wrap:wrap}
+nav.jump a{color:var(--ac);text-decoration:none;font-size:13.5px;
+border:1px solid var(--b);border-radius:20px;padding:4px 11px;white-space:nowrap}
+nav.jump a:hover{border-color:var(--ac);background:var(--pan)}
+.ses{background:var(--pan);border:1px solid var(--b);border-left:3px solid var(--ac);
+border-radius:9px;padding:16px 18px;margin:0 0 16px}
+.ses h2{font-size:20px;margin:0 0 3px}
+.ses h2 .n{color:var(--ac);font-size:13px;display:block;letter-spacing:.06em;
+font-weight:600;margin-bottom:2px}
+.why{color:var(--d);font-size:14.5px;margin:0 0 12px}
+h3{font-size:14px;color:var(--am);margin:16px 0 6px;
+text-transform:uppercase;letter-spacing:.05em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:4px 0}
+th{text-align:left;color:var(--d);font-weight:600;font-size:12.5px;
+padding:3px 6px;border-bottom:1px solid var(--b);text-transform:uppercase;
+letter-spacing:.04em}
+td{border-bottom:1px solid #21262d;padding:5px 6px;vertical-align:top}
+td:first-child{color:var(--am);white-space:nowrap;width:1%;font-weight:600;
+font-variant-numeric:tabular-nums}
+td.skip{color:var(--d)}
+td.skip:first-child{color:var(--d)}
+.file{font-size:13.5px;color:var(--d);margin:0 0 10px;
+background:#0d1117;border:1px solid var(--b);border-radius:6px;padding:7px 10px}
+.file b{color:var(--t)}
+ul{margin:6px 0 2px 18px;padding:0}
+li{margin:4px 0;font-size:15px}
+.go{display:inline-block;margin-top:12px;background:#11301c;
+border:1px solid #2c6e3f;color:#7ee2a0;text-decoration:none;
+border-radius:7px;padding:7px 14px;font-size:14.5px;font-weight:600}
+.go:hover{border-color:var(--ok)}
+.go.todo{background:#21262d;border-color:var(--b);color:var(--d);font-weight:400}
+footer{margin-top:34px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+code{background:#0d1117;border:1px solid var(--b);padding:1px 5px;
+border-radius:4px;font:13px ui-monospace,Consolas,monospace}
+</style></head><body><div class="wrap">
+
+<h1>The Zoom plan</h1>
+<p class="sub">MIT320 &middot; five sessions, his order, his PDFs open on the
+screen &middot; every page number below is a page of <b>his</b> file</p>
+
+<div class="flag"><b>One thing to check with her first.</b> His announcement
+says <b>Wednesday 14 January</b>. In 2027, 14 January is a <b>Thursday</b> &mdash;
+Wednesday is the 13th. One of the two is a typo on his side. Ask her to confirm
+the day before you plan around it; everything here is written by session number,
+not by date, so nothing breaks either way.</div>
+
+<nav class="jump">
+<a href="#how">How to run it</a>
+<a href="#s1">1 Database</a>
+<a href="#s2">2 Arrays &amp; strings</a>
+<a href="#s3">3 Functions</a>
+<a href="#s4">4 Forms, GET &amp; POST</a>
+<a href="#s5">5 Syntax &amp; loops</a>
+<a href="#mocks">Mocks</a>
+</nav>
+
+<div class="ses" id="how">
+<h2>How to run each session</h2>
+<p class="why">Same shape every time, so neither of you has to decide anything
+on the call.</p>
+<ul>
+<li><b>Open his PDF at the pages in the table.</b> The table says what is on
+  each one, so you can skim and stop where she is unsure.</li>
+<li><b>Skip the rows marked grey.</b> They are in his deck but not on his exam
+  topic list &mdash; leave them unless there is time left over.</li>
+<li><b>Then open the session page here</b> and work the ten questions in order.
+  They run easy &rarr; hardest, so stop when she starts struggling and that is
+  the level to drill.</li>
+<li><b>Each question says which of his pages it came from</b>, so when she gets
+  one wrong you scroll straight back to the slide.</li>
+</ul>
+<p class="why">About 60&ndash;75 minutes a session. Five sessions, then the two
+mock papers with a real clock.</p>
+</div>
+
+<div class="ses" id="s1">
+<h2><span class="n">SESSION 1 &middot; EXAM TOPIC 6</span>Database and MySQL</h2>
+<p class="why">First because it is the newest material, the heaviest on the
+paper, and the part she has had least time with. Three of his files.</p>
+
+<div class="file"><b>MIT320-Coller_WDFullStack_Lesson6_Database Basics with
+MySQL.pdf</b> &mdash; 36 pages, two slides a page</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>2&ndash;4</td><td>What a database is. CRUD. Database objects. Field vs
+ record. The students-and-classes example.</td></tr>
+<tr><td>5&ndash;7</td><td>Why MySQL. The WAMP/MAMP stack, and <b>why you do not
+ install MySQL on its own</b>. Reaching phpMyAdmin on localhost.</td></tr>
+<tr><td>8</td><td><b>Activity 1 &mdash; Knowledge Check, with his answers on the
+ same page.</b> Read the question, cover the answer. This is exam-shaped.</td></tr>
+<tr><td>9&ndash;11</td><td>Creating the database. Moving around phpMyAdmin.
+ Browse / Edit / Copy / Delete.</td></tr>
+<tr><td>12&ndash;13</td><td>Planning first. The data dictionary. <b>The
+ normalization rules.</b> One-to-many, orphaned records, cascade delete.</td></tr>
+<tr><td>14</td><td><b>Data types: INT, DECIMAL, VARCHAR, DATE.</b> Primary key,
+ natural key, index &mdash; and that an index does <i>not</i> force
+ uniqueness.</td></tr>
+<tr><td>15&ndash;17</td><td>Building his two tables, column by column.</td></tr>
+<tr><td>18&ndash;20</td><td>Joining tables. The join table, and the foreign keys
+ that hold it together.</td></tr>
+<tr><td>22</td><td><b>Preventing SQL injection.</b> Short, and it is on the
+ paper.</td></tr>
+<tr><td>30&ndash;31</td><td>The ad-hoc SELECT query &mdash; this is ordinary SQL
+ and worth reading.</td></tr>
+<tr><td>34</td><td><b>Activity 2 &mdash; Knowledge Check, answers included.</b>
+ Primary key, foreign keys, true/false. Do this one out loud.</td></tr>
+<tr class="skip"><td>21, 23&ndash;29</td><td>Stored procedures. In his deck, not
+ on his topic list. Skip unless there is time.</td></tr>
+<tr class="skip"><td>32&ndash;33</td><td>Views. Know the one-line definition from
+ page 32, skip the clicking.</td></tr>
+<tr class="skip"><td>35&ndash;36</td><td>Case study and summary.</td></tr>
+</table>
+
+<div class="file"><b>MySQL - Assignment I - Introduction to Database Lifecycle
+in phpMyAdmin.pdf</b> &mdash; 6 pages, and it holds <b>two</b> labs</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>1&ndash;3</td><td><b>Lab 1 &mdash; Employees.</b> Tasks 1 to 10: create
+ the database and table, insert, select, filter, sort, update, delete. This is
+ the closest thing to a section IV question he has given.</td></tr>
+<tr><td>4&ndash;6</td><td><b>Lab 2 &mdash; Student Enrollment.</b> Thirteen
+ steps. Same ideas with <code>IS NULL</code> added.</td></tr>
+</table>
+
+<div class="file"><b>PHP_Lesson_07_Building_dynamic_PHP.pdf</b> &mdash; the PHP
+side of the database</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>7&ndash;12</td><td>Connecting PHP to MySQL, and running a query.</td></tr>
+<tr><td>16</td><td><b>The prepared statement slide</b> &mdash; prepare, bind,
+ execute.</td></tr>
+<tr><td>18&ndash;22</td><td><b>Lab 01, the login page</b> &mdash; his own full
+ worked example, object style.</td></tr>
+</table>
+<span class="go todo">Session 1 &mdash; building now</span>
+</div>
+
+<div class="ses" id="s2">
+<h2><span class="n">SESSION 2 &middot; EXAM TOPIC 3</span>Arrays and strings</h2>
+<p class="why">Arrays are a whole deck of his. Strings have no deck &mdash; they
+live on three pages inside Lesson 4, which is why they are easy to miss.</p>
+
+<div class="file"><b>MIT320 - Lesson 05 - PHP Arrays.pdf</b> &mdash; 28 pages</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>2</td><td><b>The three kinds of array</b> &mdash; indexed, associative,
+ multidimensional. One slide, and a likely MCQ.</td></tr>
+<tr><td>3&ndash;4</td><td>What arrays are for. Reading one item, adding,
+ removing.</td></tr>
+<tr><td>5&ndash;6</td><td>Adding to the end. <b>PHP lets you skip an index.</b>
+ Deleting, and <code>array_values()</code> renumbering afterwards.</td></tr>
+<tr><td>7&ndash;9</td><td>Indexed arrays. Keys default to 0, 1, 2. Don't mix
+ <code>"1"</code> with <code>1</code>. Both ways of declaring one.</td></tr>
+<tr><td>10</td><td><code>var_dump</code> and <code>bool(false)</code>.</td></tr>
+<tr><td>11&ndash;12</td><td><b>The counted loop</b>
+ <code>for($i=0; $i&lt;count($stuff); $i++)</code>, and his table of the indexed
+ functions: push, pop, shift, unshift, unset.</td></tr>
+<tr><td>13&ndash;14</td><td>Associative arrays &mdash; named keys.</td></tr>
+<tr><td>15</td><td><code>var_dump</code> versus <code>print_r</code>.</td></tr>
+<tr><td>16&ndash;17</td><td><b><code>foreach ($a as $k =&gt; $v)</code></b>, and
+ his "compare the following arrays" slide.</td></tr>
+<tr><td>18&ndash;20</td><td>Multidimensional arrays &mdash; arrays inside
+ arrays.</td></tr>
+<tr><td>22</td><td><b>count, sort, ksort, shuffle, asort.</b> Learn this
+ page.</td></tr>
+<tr><td>23&ndash;24</td><td><code>array_key_exists</code>, <code>isset</code>,
+ <code>is_array</code>.</td></tr>
+<tr><td>25</td><td><b>His sort example</b> &mdash; the same array through sort,
+ asort and ksort, printed each time. Trace it by hand.</td></tr>
+<tr><td>26</td><td><b><code>explode</code></b> &mdash; text into an array.</td></tr>
+<tr><td>27</td><td>array_rand, array_reverse, array_walk, shuffle.</td></tr>
+<tr><td>28</td><td><b>His Exercise I.</b> Do it.</td></tr>
+</table>
+
+<div class="file"><b>PHP_Lesson_04_Coller_PHP_Using_Functions.pdf</b> &mdash;
+the string pages, easy to miss</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>6&ndash;8</td><td><b>String functions.</b> strlen, strpos,
+ str_contains, str_starts_with, str_ends_with, substr, trim, ltrim, strtolower,
+ strtoupper, ucfirst, ucwords, explode, implode. <b>Every line has his expected
+ output written next to it</b> &mdash; perfect section III practice.</td></tr>
+<tr><td>9</td><td><b>Math functions.</b> abs, pow, sqrt, fmod, round, ceil,
+ floor, <b>min and max</b> &mdash; and note that min and max being here is
+ exactly why Problems Set I bans them in one question.</td></tr>
+</table>
+<span class="go todo">Session 2 &mdash; building now</span>
+</div>
+
+<div class="ses" id="s3">
+<h2><span class="n">SESSION 3 &middot; EXAM TOPIC 4</span>Functions</h2>
+<p class="why">The shortest deck and the one with the most marks per page. Seven
+of his own problems sit at the back of it.</p>
+
+<div class="file"><b>PHP_Lesson_04_Coller_PHP_Using_Functions.pdf</b> &mdash; 24
+pages</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>2&ndash;5</td><td>Why write a function. Built-in versus your own.</td></tr>
+<tr><td>6&ndash;9</td><td>The string and math pages &mdash; already covered in
+ session 2.</td></tr>
+<tr><td>10</td><td><b>Defining one.</b> <code>function greet() { }</code>,
+ called twice.</td></tr>
+<tr><td>11</td><td>Naming rules. <b><code>return</code></b>, with his
+ <code>greeting()</code> example.</td></tr>
+<tr><td>12</td><td><b>Arguments</b>, his <code>howdy($lang)</code>. Then
+ <b>default arguments</b> &mdash; <code>howdy($lang='es')</code>.</td></tr>
+<tr><td>13</td><td><b>Call by value vs call by reference</b> &mdash;
+ <code>double($alias)</code> against <code>triple(&amp;$realthing)</code>. One
+ of his favourite traps.</td></tr>
+<tr><td>14&ndash;15</td><td><b>Variable scope.</b> <code>tryzap()</code> cannot
+ see outside; <code>dozap()</code> can, because of <code>global</code>. Note his
+ line that <code>$_GET</code> is the exception.</td></tr>
+<tr><td>18&ndash;19</td><td><b><code>include</code>, <code>require</code>, and
+ the <code>_once</code> versions.</b> Needed for Problem 4.</td></tr>
+<tr><td>20</td><td>His own summary &mdash; a five-line revision list.</td></tr>
+<tr><td>21&ndash;24</td><td><b>Problems 1 to 7.</b> Quadratic, integerPower,
+ temperature, the two-file one, palindrome, password, and the four number
+ checks.</td></tr>
+<tr class="skip"><td>16</td><td>Global variables and <code>phpinfo()</code>.
+ Read the warning, skip the rest.</td></tr>
+</table>
+<span class="go todo">Session 3 &mdash; building now</span>
+</div>
+
+<div class="ses" id="s4">
+<h2><span class="n">SESSION 4 &middot; EXAM TOPIC 5</span>Forms, GET and POST</h2>
+<p class="why"><b>He never made a deck for this one</b> &mdash; it is a topic on
+his exam announcement with no lecture file behind it. So the material is his
+problem sheets and his login lab, which is all the more reason to work it
+carefully.</p>
+
+<div class="file"><b>PHP Problems Set I</b> &mdash; 3 pages, and this is the main
+source</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>1</td><td><b>Problem I, three ways.</b> Hardcoded, then
+ <code>$_GET</code> through the URL, then <code>$_POST</code> through a form
+ with four buttons. <b>Reading all three side by side is the whole topic.</b>
+ His stated output: <i>The result = 115</i>.</td></tr>
+<tr><td>2</td><td>Problem 2, five prices by POST &mdash; and the constraint
+ banning <code>min()</code> and <code>max()</code>. Problem 3, one number by
+ POST.</td></tr>
+<tr><td>2&ndash;3</td><td>Problems 4 and 5 &mdash; no input at all, a loop that
+ builds an HTML table. The other half of the topic.</td></tr>
+</table>
+
+<div class="file"><b>Lesson 4 problem sheet</b> and <b>Lesson 7</b></div>
+<table>
+<tr><th>Where</th><th>What is on it</th></tr>
+<tr><td>L4 p2&ndash;4</td><td>Problems 1 to 3 &mdash; each one is "three fields
+ and a button", which is the shape of his form questions.</td></tr>
+<tr><td>L4 p5</td><td>Problem 4 &mdash; <b>two files and an
+ <code>include</code></b>, stated as a requirement.</td></tr>
+<tr><td>L4 deck p15</td><td>His line that <code>$_GET</code> is the exception to
+ variable scope.</td></tr>
+<tr><td>L7 p18&ndash;22</td><td><b>Lab 01, the login page.</b> A real form
+ posting to real PHP, reading a real table. The whole topic in one
+ example.</td></tr>
+</table>
+<span class="go todo">Session 4 &mdash; building now</span>
+</div>
+
+<div class="ses" id="s5">
+<h2><span class="n">SESSION 5 &middot; EXAM TOPICS 1 AND 2</span>Syntax, control
+statements and loops</h2>
+<p class="why"><b>You did not list this one</b> &mdash; but it is two of his six
+topics, and it is the deck that section III draws from most, because tracing
+output is mostly loops. It is last because it is the part she already knows
+best, so it works as a revision sweep rather than new learning.</p>
+
+<div class="file"><b>PHP_Lesson_03 - Introduction to PHP.pdf</b> &mdash; 48
+pages, his longest</div>
+<table>
+<tr><th>His page</th><th>What is on it</th></tr>
+<tr><td>3&ndash;4</td><td>PHP inside HTML, and PHP from the command line.</td></tr>
+<tr><td>7&ndash;8</td><td>Keywords. <b>Variable naming rules</b> &mdash; and his
+ examples of bad ones.</td></tr>
+<tr><td>9&ndash;10</td><td><b>"Variable name weirdness"</b> &mdash; the missing
+ <code>$</code>, and what it does. One gives 5, one is a parse error. Classic
+ section III.</td></tr>
+<tr><td>11&ndash;13</td><td><b>Single quotes versus double quotes.</b> His two
+ slides sit side by side with the output written on them &mdash; read them
+ together.</td></tr>
+<tr><td>14</td><td>The three comment styles.</td></tr>
+<tr><td>15</td><td><code>echo</code> versus <code>print</code>.</td></tr>
+<tr><td>26&ndash;31</td><td>Type juggling and <code>FALSE</code> variables.
+ <b>Careful here</b> &mdash; see the warning at the bottom of this page.</td></tr>
+<tr><td>33&ndash;37</td><td><b>if / elseif / else.</b> Curly braces, and that
+ they are not always required.</td></tr>
+<tr><td>38&ndash;39</td><td><b><code>while</code> is a zero-trip loop</b>;
+ <b><code>do-while</code> is a one-trip loop.</b> His wording, and he may ask for
+ it.</td></tr>
+<tr><td>40&ndash;41</td><td><b><code>for</code></b>, with the three parts
+ labelled. His multiplication-table output.</td></tr>
+<tr><td>42&ndash;43</td><td><b><code>break</code> and <code>continue</code></b>,
+ each with the exact output printed. Free section III practice.</td></tr>
+<tr><td>46&ndash;48</td><td>His circle-area and sphere-volume exercise.</td></tr>
+</table>
+<span class="go todo">Session 5 &mdash; building now</span>
+</div>
+
+<div class="ses" id="mocks">
+<h2><span class="n">AFTER ALL FIVE</span>The mock papers</h2>
+<p class="why">Two fresh papers, every item built only from the pages listed
+above. Four sections in his order, a 90-minute clock, and each question tagged
+with the page it came from so a wrong answer sends you straight back to the
+slide.</p>
+<span class="go todo">Paper F &mdash; building now</span>
+<span class="go todo">Paper G &mdash; building now</span>
+</div>
+
+<footer>
+<p><b>Two things worth knowing before the first call.</b></p>
+<p><b>1. Two of his slides give answers PHP 8 does not.</b> Lesson 3 pages
+26&ndash;27 show <code>"sam" + 25</code> giving 25; on the machine in the lab it
+is a fatal error. Lesson 5 page 25's sort output is also off. And his prepared
+statement slide prints <code>mysqli_stmt_bindm</code>, which is not a real
+function &mdash; it is <code>mysqli_stmt_bind_param</code>. <b>He marks from his
+slide</b>, so learn his answer for the exam and know the real one for the lab.
+Those pages are flagged where they come up.</p>
+<p><b>2. He has published no solutions to anything.</b> Not the labs, not
+Problems Set I, not the Lesson 4 problems. Anything on this site that looks like
+a worked answer was written here, to his problem statement, in the style of the
+code he does show.</p>
+<p><a href="index.html">&larr; back to everything</a> &middot;
+<a href="sheet.html">the one sheet</a></p>
+</footer>
+</div></body></html>
