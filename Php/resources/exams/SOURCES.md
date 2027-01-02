@@ -1,6 +1,11 @@
 # What is actually his, and what is not
 
-Checked on 1 January 2027 by indexing every PDF, PPTX, DOCX, ZIP and RAR in
+Re-checked on 2 January 2027, when Ahmad produced `C:\Users\Alina\Downloads\php\`
+— a folder that did not exist during the earlier sweep. It held **Lesson 6** and
+the **MySQL lab sheet**, which that sweep had reported as missing. Both are his:
+PowerPoint 2016 and Word 2013, the same producers as the rest.
+
+First checked on 1 January 2027 by indexing every PDF, PPTX, DOCX, ZIP and RAR in
 the whole user profile, plus the WhatsApp transfers folder, every file ever
 uploaded to Claude, Chrome and Edge download history, and Windows Recent
 items. Provenance below is from each file's own embedded metadata, not from
@@ -16,13 +21,19 @@ its name.
 | PHP_Lesson_04_Coller_PHP_Using_Functions | 24 | PowerPoint | functions, scope, string/math built-ins |
 | PHP_Lesson_04 … _Problems | 8 | PowerPoint | his Problems 1–7 wording |
 | MIT320 Lesson 05 – PHP Arrays | 28 | PowerPoint | arrays, sorting, explode |
+| MIT320-Coller_WDFullStack_Lesson6 – Database Basics with MySQL | 36 | PowerPoint | CRUD, keys, normalization, stored procedures, ad-hoc query |
 | PHP_Lesson_07_Building_dynamic_PHP | 23 | PowerPoint | connection algorithm, Lab 01, injection |
+| MySQL – Assignment I – Database Lifecycle in phpMyAdmin | 6 | Word 2013 | **Lab 1** (employees) and **Lab 2** (students), both |
 | PHP Problems – Set I | 3 | Word 2016 | his three form approaches, his constraints |
 | MIT320 – Main Project – RT | 6 | Word 2013 | the project brief |
 | Database_MySQL_VL01.mp4 | 38 min | — | Assignment I solved live, CRUD, id vs name |
 | DataBase_MYSQL_VL02.mp4 | 10 min | — | cleanup, DROP, COUNT, what he will examine |
 
-His lesson numbering on disk runs **1, 2, 3, 4, 5, 7**.
+His lesson numbering on disk now runs **1, 2, 3, 4, 5, 6, 7** — complete.
+
+Note what Lesson 6 actually is: **Database Basics with MySQL**, not forms. The
+announcement's topic 5, *HTML Forms & Server-Side Processing*, has no deck of its
+own; topic 6 is Lesson 6 plus Lesson 7.
 
 ## NOT his — generated on this machine, do not treat as his style
 
@@ -36,17 +47,30 @@ The Solutions docx sits right beside his problem PDF and reads like an answer
 key, which makes it the easiest file on the disk to mistake for his. It is
 not. Nothing in the mock papers is sourced from it.
 
-## Genuinely missing
+## Still missing
 
-- **No Lesson 06.** His numbering skips from Arrays (5) to Building a Dynamic
-  Webpage (7), so the deck for the announced topic *HTML Forms & Server-Side
-  Processing* is not on this machine. The topic is covered instead from
-  Lesson 3 p46–47 (his circle/sphere form exercise), his Lesson 4 problems
-  ("obtains the numbers by N input fields"), Problems Set I (hardcoded vs
-  `$_GET` vs `$_POST`), and Lesson 07's `Login.html`.
-- **Lab 02 – PHP to MySQL.** A Foxit tab in VL01 shows it open. No copy here.
-- **MySQL Assignment I**, the 6-page sheet he works through in VL01. Only
-  pages 2–3 are legible on screen; tasks 4–9 come from those.
+- **No deck for HTML Forms & Server-Side Processing**, the announcement's topic 5.
+  There is no gap in his numbering, so there may never have been one. The topic is
+  built instead from Lesson 3 p46–47 (his circle/sphere form exercise), his
+  Lesson 4 problems and their answer file, Problems Set I (hardcoded vs `$_GET`
+  vs `$_POST`), and Lesson 07's `Login.html`.
+- **The INSERT for Lab 2 step 3.** His sheet says "paste the following SQL
+  command" and then no command follows — a gap in his own document, not a missing
+  file. `db-basics.html` supplies six rows that make every later step work, and
+  says so on the page.
+
+## What the lab sheet gave us
+
+One PDF, two labs:
+
+- **Lab 1 — Employees DBMS**, `company_db.employees(id, full_name, department,
+  salary)`. Tasks 1–10: create by GUI, INSERT 5 rows by SQL, then SELECT /
+  WHERE / LIKE / ORDER BY + LIMIT, then UPDATE and DELETE each with a mandatory
+  `WHERE id = …`, then DROP. This is the lab he solves on the first recording.
+- **Lab 2 — Student Enrollment System**, `school_lab_db.students(student_id,
+  first_name, last_name, enroll_year, email)`. The one he promised as "a sample
+  before the exam". Same shape, two new ideas: a **nullable** column (so
+  `IS NULL`, never `= NULL`) and a 4-digit year.
 
 ## Two of his slides are wrong on PHP 8.2
 

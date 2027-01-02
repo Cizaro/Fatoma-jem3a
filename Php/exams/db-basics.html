@@ -1,0 +1,846 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database basics, his way &mdash; MIT320</title><style>
+:root{--bg:#0d1117;--pan:#161b22;--b:#30363d;--t:#e6edf3;--d:#8b949e;
+--ok:#3fb950;--no:#f85149;--ac:#58a6ff;--am:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);
+font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header{border-bottom:2px solid var(--b);padding-bottom:16px}
+h1{font-size:27px;margin:0 0 4px}
+.meta{color:var(--d);font-size:14px}
+nav.toc{margin:18px 0 8px;background:var(--pan);border:1px solid var(--b);
+border-radius:8px;padding:12px 16px;font-size:14px;line-height:2}
+nav.toc a{color:var(--ac);text-decoration:none;margin-right:16px;white-space:nowrap}
+nav.toc a:hover{text-decoration:underline}
+section{margin:40px 0 0}
+h2{font-size:21px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--b)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--ac)}
+h4{font-size:15px;margin:16px 0 4px;color:var(--d)}
+p.lead{color:var(--d)}
+pre{background:#0d1117;border:1px solid var(--b);border-radius:6px;
+padding:11px 13px;overflow-x:auto;margin:8px 0}
+pre.out{border-color:#1f6f33;background:#0c1a10}
+pre.php{border-left:3px solid var(--ac)}
+pre.sql{border-left:3px solid var(--am)}
+code{font:13.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+p code,li code,td code,h3 code,h4 code{background:#161b22;padding:1px 5px;
+border-radius:4px;font-size:13px;white-space:normal}
+table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.kv td,table.kv th{border:1px solid var(--b);padding:7px 10px;
+vertical-align:top;text-align:left}
+table.kv td:first-child{white-space:nowrap;color:var(--am);font-weight:600;width:1%}
+table.kv.cols td:first-child{color:var(--t);font-weight:400}
+table.kv th{background:var(--pan);color:var(--d);font-size:13px}
+ol.steps{margin:8px 0 8px 20px;padding:0}
+ol.steps li{margin:4px 0}
+ol.steps.big li{margin:7px 0;font-size:16px}
+ul.why2{margin:8px 0 8px 20px;padding:0}
+ul.why2 li{margin:6px 0}
+.task{background:var(--pan);border:1px solid var(--b);border-radius:8px;
+padding:2px 16px 12px;margin:18px 0}
+.task h3{margin-top:14px}
+p.ask{border-left:3px solid var(--d);padding:2px 0 2px 12px;color:var(--d);
+font-style:italic;margin:6px 0 10px}
+p.note{font-size:15px;margin:8px 0 0}
+.tip,.warn,.danger{border-radius:8px;padding:12px 16px;margin:16px 0;font-size:15px}
+.tip{background:#0d1d2b;border:1px solid #1f4f7a}
+.warn{background:#2a2310;border:1px solid #6b5313}
+.danger{background:#2a1011;border:1px solid #6b2020}
+.tip h3,.warn h3,.danger h3{margin-top:4px;color:inherit;font-size:16px}
+footer{margin-top:48px;border-top:1px solid var(--b);padding-top:16px;
+color:var(--d);font-size:14px}
+footer a{color:var(--ac)}
+</style></head><body><div class="wrap">
+<header>
+<h1>Database basics &mdash; the way he does it</h1>
+<p class="meta">MIT320 &middot; topic 6 of the final &middot; cut from his
+Lesson 6 (Database Basics with MySQL), Lesson 7 (Building a Dynamic Webpage),
+MySQL Lab 1 and Lab 2, and the two recordings.<br>
+Every query and every PHP output on this page was run before it was written
+&mdash; against a throwaway copy of his tables, never her project database.</p>
+</header>
+<nav class="toc"><a href="#words">0 &middot; The words he asks you to define</a>
+<a href="#create">1 &middot; Creating the database and the table</a>
+<a href="#insert">2 &middot; INSERT &mdash; the C of CRUD</a>
+<a href="#select">3 &middot; SELECT &mdash; the R of CRUD</a>
+<a href="#update">4 &middot; UPDATE and DELETE &mdash; the U and D of CRUD</a>
+<a href="#drop">5 &middot; DROP &mdash; removing the structure</a>
+<a href="#lab2">6 &middot; Lab 2 &mdash; the Student Enrollment System, solved</a>
+<a href="#connect">7 &middot; Connecting PHP to the database</a>
+<a href="#read">8 &middot; Reading the results in PHP</a>
+<a href="#write">9 &middot; INSERT, UPDATE and DELETE from PHP</a>
+<a href="#prepared">10 &middot; SQL injection and prepared statements</a>
+<a href="#procs">11 &middot; Stored procedures (his Lesson 6, section 4)</a></nav>
+<section id="words"><h2>0 &middot; The words he asks you to define</h2>
+
+<p class="lead">His Lesson 6 has two <b>Knowledge Check</b> slides and a
+<b>Self-Assessment</b> slide. Those are the wording he reuses in Section I and
+Section II. Learn these as one-liners.</p>
+<table class="kv">
+<tr><td>Database</td><td>A structured set of data, composed of database objects.</td></tr>
+<tr><td>Database objects</td><td>The building blocks: <b>tables</b>, <b>views</b>,
+ <b>stored procedures</b>, <b>indexes</b>, <b>sequences</b>. Tables are the
+ foundation everything else is built on or references.</td></tr>
+<tr><td>Field</td><td>One data element &mdash; one <b>column</b> value.</td></tr>
+<tr><td>Record</td><td>A collection of fields about the same object &mdash; one <b>row</b>.</td></tr>
+<tr><td>SQL</td><td>Structured Query Language &mdash; the language the database
+ engine executes. Every query starts with an action keyword: SELECT, UPDATE, DELETE&hellip;</td></tr>
+<tr><td>CRUD</td><td><b>C</b>reate (INSERT) &middot; <b>R</b>ead (SELECT) &middot;
+ <b>U</b>pdate (UPDATE) &middot; <b>D</b>elete (DELETE).
+ Careful: the Read operation's SQL word is <b>select</b>, not "read".</td></tr>
+<tr><td>Relational database</td><td>A database composed of tables of related data.</td></tr>
+<tr><td>Primary key</td><td>The identifier for the unique data that makes one record
+ different from every other record in a table. It is a <b>constraint</b>, and it is
+ what performs the uniqueness test.</td></tr>
+<tr><td>Foreign key</td><td>A unique identifier <i>from another table</i>, used to
+ create a relationship between tables.</td></tr>
+<tr><td>Natural key</td><td>An external value that uniquely identifies a record.
+ It originates <b>outside</b> the database and <b>can change</b> &mdash; which is why
+ you add your own auto-increment number instead.</td></tr>
+<tr><td>Index</td><td>An internal identifier the DBMS uses to find and retrieve
+ records faster. It speeds up searching and sorting but
+ <b>does not</b> guarantee uniqueness.</td></tr>
+<tr><td>Constraint</td><td>A rule for the data in a table, similar to a data type.</td></tr>
+<tr><td>Data dictionary</td><td>An external document holding the plan for the whole
+ data structure: the tables, the elements and their data types, the validation
+ rules, and an ER diagram.</td></tr>
+<tr><td>Normalization</td><td>Uniform rules applied to the structure to reduce
+ redundancy: minimise redundant data, break data into its smallest useful parts,
+ give every row a unique identifier, keep one type/format per column.</td></tr>
+<tr><td>One-to-many</td><td>One record in a table is associated with one or more
+ records in another. Records in a join table can become <b>orphaned</b>; MySQL
+ prevents that with <b>cascade delete</b>.</td></tr>
+<tr><td>Join table</td><td>A third table that stores the ID numbers from two other
+ tables, so the relationship between them is independent of both.</td></tr>
+<tr><td>Ad-hoc query</td><td>Runs once or twice for one specific request.</td></tr>
+<tr><td>Stored procedure</td><td>A named block of SQL kept in the database that runs
+ repeatedly.</td></tr>
+<tr><td>View</td><td>A saved query that behaves like a read-only table. It can only
+ <b>select</b> data; a procedure can modify data.</td></tr>
+<tr><td>DBMS / RDBMS</td><td>MySQL is a relational database management system,
+ bundled into the WAMP/MAMP (XAMPP) stack. Others: Oracle, SQL Server,
+ PostgreSQL, MongoDB.</td></tr>
+</table>
+<div class="tip"><b>Why XAMPP, not MySQL on its own?</b> He asks this in
+Self-Assessment. Because installing and configuring MySQL alone is cumbersome and
+time-consuming, and you still need an IDE to talk to it. The stack bundles
+everything, including <b>phpMyAdmin</b>. You need <b>Apache running as well as
+MySQL</b>, because phpMyAdmin is itself a PHP page served by Apache.</div>
+</section>
+<section id="create"><h2>1 &middot; Creating the database and the table</h2>
+
+<p class="lead">In his Lab 1 this phase is <b>DDL via the GUI</b> &mdash; he
+point-and-clicks it in phpMyAdmin. Learn the clicks, because that is how he marks
+it, then learn the SQL underneath, because that is what a written paper can ask
+for.</p>
+
+<h3>His clicks (Lab 1, Tasks 1&ndash;2)</h3>
+<ol class="steps">
+<li>phpMyAdmin home (server level) &rarr; <b>Databases</b> tab.</li>
+<li>Under <i>Create database</i> type <code>company_db</code> &rarr; <b>Create</b>.</li>
+<li>Click <code>company_db</code> in the left sidebar to enter it.</li>
+<li>Under <i>Create table</i>: name <code>employees</code>, <b>4</b> columns &rarr; <b>Go</b>.</li>
+<li>Define the columns, then <b>Save</b>.</li>
+</ol>
+<table class="kv cols">
+<tr><th>Name</th><th>Type</th><th>Length</th><th>Index</th><th>A_I</th></tr>
+<tr><td>id</td><td>INT</td><td></td><td>PRIMARY</td><td>&#10004;</td></tr>
+<tr><td>full_name</td><td>VARCHAR</td><td>100</td><td></td><td></td></tr>
+<tr><td>department</td><td>VARCHAR</td><td>50</td><td></td><td></td></tr>
+<tr><td>salary</td><td>INT</td><td>12</td><td></td><td></td></tr>
+</table>
+<p>His note on the primary key, word for word in spirit: ticking <b>A_I</b>
+"ensures every employee has a unique, automatically generated ID number".</p>
+
+<h3>The same thing as SQL</h3>
+<pre class="sql"><code>CREATE DATABASE company_db;
+
+USE company_db;
+
+CREATE TABLE employees (
+  id          INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name   VARCHAR(100),
+  department  VARCHAR(50),
+  salary      INT(12)
+);</code></pre>
+<p>Checking the structure afterwards &mdash; <code>DESCRIBE employees;</code>:</p>
+<pre class="out"><code>+------------+--------------+------+-----+---------+----------------+
+| Field      | Type         | Null | Key | Default | Extra          |
++------------+--------------+------+-----+---------+----------------+
+| id         | int(11)      | NO   | PRI | NULL    | auto_increment |
+| full_name  | varchar(100) | YES  |     | NULL    |                |
+| department | varchar(50)  | YES  |     | NULL    |                |
+| salary     | int(12)      | YES  |     | NULL    |                |
++------------+--------------+------+-----+---------+----------------+</code></pre>
+<div class="tip"><b>Data types he names</b> (Lesson 6): <code>INT</code>,
+<code>DECIMAL</code>, <code>VARCHAR</code>, <code>DATE</code>. Pick the type that
+fits, and size the field to the data. <code>VARCHAR(100)</code> for a name,
+<code>INT</code> for a whole number, <code>DECIMAL</code> for money with cents,
+<code>DATE</code> for a date.</div>
+</section>
+<section id="insert"><h2>2 &middot; INSERT &mdash; the C of CRUD</h2>
+
+<p class="lead">Task 3 of his lab. This is the exact command he gives you, and the
+two things he points out about it are both examinable.</p>
+<pre class="sql"><code>INSERT INTO employees (full_name, department, salary)
+VALUES
+(&#x27;John Smith&#x27;, &#x27;Sales&#x27;, 55000),
+(&#x27;Sarah Jones&#x27;, &#x27;Marketing&#x27;, 72000),
+(&#x27;Mike Brown&#x27;, &#x27;Sales&#x27;, 48000),
+(&#x27;Emily Davis&#x27;, &#x27;IT&#x27;, 85000),
+(&#x27;Jessica Wilson&#x27;, &#x27;Marketing&#x27;, 68000);</code></pre>
+<p>Browse afterwards:</p>
+<pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  1 | John Smith     | Sales      |  55000 |
+|  2 | Sarah Jones    | Marketing  |  72000 |
+|  3 | Mike Brown     | Sales      |  48000 |
+|  4 | Emily Davis    | IT         |  85000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre>
+<ul class="why2">
+<li><b>The <code>id</code> column is not listed.</b> It auto-increments, so MySQL
+ fills it in. If you list it and pass a value you fight the database for no reason.</li>
+<li><b>Single quotes around text, none around numbers.</b>
+ <code>'Sales'</code> but <code>55000</code>.</li>
+<li>One <code>INSERT</code>, several rows: one <code>VALUES</code>, then
+ comma-separated bracket groups, and a single semicolon right at the end.</li>
+</ul>
+<h3>One row at a time</h3>
+<pre class="sql"><code>INSERT INTO employees (full_name, department, salary)
+VALUES (&#x27;Rana Saad&#x27;, &#x27;IT&#x27;, 61000);</code></pre>
+</section>
+<section id="select"><h2>3 &middot; SELECT &mdash; the R of CRUD</h2>
+
+<p class="lead">Tasks 4&ndash;7, solved. Each one adds a clause. The order of the
+clauses is fixed: <code>SELECT &hellip; FROM &hellip; WHERE &hellip; ORDER BY
+&hellip; LIMIT</code>.</p>
+
+<div class="task"><h3>Task 4 &mdash; names and salaries only</h3>
+<p class="ask">"Retrieve only the names and salaries of all employees (hiding their
+IDs and departments). <b>Hint: do not use the asterisk *</b>."</p>
+<pre class="sql"><code>SELECT full_name, salary FROM employees;</code></pre><pre class="out"><code>+----------------+--------+
+| full_name      | salary |
++----------------+--------+
+| John Smith     |  55000 |
+| Sarah Jones    |  72000 |
+| Mike Brown     |  48000 |
+| Emily Davis    |  85000 |
+| Jessica Wilson |  68000 |
++----------------+--------+</code></pre>
+<p class="note">Naming the columns is the whole point of the task. Five rows still
+come back &mdash; there is no <code>WHERE</code>, so no rows are filtered; only the
+<b>columns</b> are narrowed.</p></div>
+
+<div class="task"><h3>Task 5 &mdash; filtering rows with WHERE</h3>
+<p class="ask">"Selects all column data (*), but filters the results to show only
+employees who work in the 'Sales' department."</p>
+<pre class="sql"><code>SELECT * FROM employees WHERE department = &#x27;Sales&#x27;;</code></pre><pre class="out"><code>+----+------------+------------+--------+
+| id | full_name  | department | salary |
++----+------------+------------+--------+
+|  1 | John Smith | Sales      |  55000 |
+|  3 | Mike Brown | Sales      |  48000 |
++----+------------+------------+--------+</code></pre>
+<p class="note">One equals sign. <code>==</code> is PHP; SQL uses <code>=</code>.
+Text in single quotes.</p></div>
+
+<div class="task"><h3>Task 6 &mdash; pattern matching with LIKE</h3>
+<p class="ask">"Employees whose full_name starts with the letter 'J'.
+<b>Hint: use the LIKE operator and the % wildcard</b>."</p>
+<pre class="sql"><code>SELECT * FROM employees WHERE full_name LIKE &#x27;J%&#x27;;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  1 | John Smith     | Sales      |  55000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre>
+<p class="note"><b>This is the trap.</b> It is easy to answer "John Smith" and stop.
+<code>'J%'</code> means <i>J then anything</i>, so <b>Jessica Wilson</b> comes back
+too. Two rows, not one.<br>
+<code>'%J'</code> = ends with J &middot; <code>'%J%'</code> = contains J &middot;
+<code>'_a%'</code> = any one character, then <code>a</code>, then anything
+(that one matches Sarah Jones only).</p></div>
+
+<div class="task"><h3>Task 7 &mdash; sorting and limiting</h3>
+<p class="ask">"Who are the top 2 highest earners in the company?"</p>
+<pre class="sql"><code>SELECT * FROM employees ORDER BY salary DESC LIMIT 2;</code></pre><pre class="out"><code>+----+-------------+------------+--------+
+| id | full_name   | department | salary |
++----+-------------+------------+--------+
+|  4 | Emily Davis | IT         |  85000 |
+|  2 | Sarah Jones | Marketing  |  72000 |
++----+-------------+------------+--------+</code></pre>
+<p class="note"><code>DESC</code> = high to low, <code>ASC</code> = low to high
+(and ASC is the default, so leaving it out means ascending).
+<code>LIMIT 2</code> takes the first 2 rows <b>after</b> the sort &mdash; which is
+why the ORDER BY has to come first. Swap it to <code>ASC</code> and you get the two
+lowest paid instead.</p></div>
+
+<h3>Other clauses he shows</h3>
+<pre class="sql"><code>SELECT COUNT(*) FROM employees;</code></pre><pre class="out"><code>+----------+
+| COUNT(*) |
++----------+
+|        5 |
++----------+</code></pre><pre class="sql"><code>SELECT * FROM employees WHERE salary &gt; 60000 AND department = &#x27;Marketing&#x27;;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  2 | Sarah Jones    | Marketing  |  72000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre>
+<p class="note">On his second video he writes a <code>SELECT COUNT(&hellip;)</code>
+with a <code>WHERE</code> on an email column &mdash; counting matches is how a login
+check decides whether the account exists.</p>
+</section>
+<section id="update"><h2>4 &middot; UPDATE and DELETE &mdash; the U and D of CRUD</h2>
+
+<p class="lead">Tasks 8&ndash;9. He puts a <b>CRITICAL WARNING</b> box on this phase
+in both labs, and he spends five minutes on it in the recording. Expect it in
+Section II as a true/false.</p>
+
+<div class="task"><h3>Task 8 &mdash; safely updating a record</h3>
+<p class="ask">"Mike Brown (ID 3) has received a promotion and a raise. Set the
+department to 'Management', set the salary to 60000, and <b>crucially, include the
+condition WHERE id = 3 so only his record is changed</b>."</p>
+<pre class="sql"><code>UPDATE employees SET department = &#x27;Management&#x27;, salary = 60000 WHERE id = 3;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  1 | John Smith     | Sales      |  55000 |
+|  2 | Sarah Jones    | Marketing  |  72000 |
+|  3 | Mike Brown     | Management |  60000 |
+|  4 | Emily Davis    | IT         |  85000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre>
+<p class="note">One <code>SET</code>, then the columns separated by <b>commas</b>
+&mdash; not by <code>AND</code>. The <code>WHERE</code> goes last.</p></div>
+
+<div class="danger"><h3>What happens without the WHERE</h3>
+<pre class="sql"><code>UPDATE employees SET salary = 1;   -- no WHERE</code></pre><pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  1 | John Smith     | Sales      |      1 |
+|  2 | Sarah Jones    | Marketing  |      1 |
+|  3 | Mike Brown     | Sales      |      1 |
+|  4 | Emily Davis    | IT         |      1 |
+|  5 | Jessica Wilson | Marketing  |      1 |
++----+----------------+------------+--------+</code></pre>
+<p><b>Every row.</b> No warning, no undo. The same is true of
+<code>DELETE FROM employees;</code> &mdash; it empties the table.</p></div>
+
+<div class="tip"><h3>Why he says <i>id</i> and not the name</h3>
+<p>On the recording he writes Task 8 the wrong way on purpose
+(<code>WHERE full_name = '&hellip;'</code>) to show you what goes wrong. His
+reason: suppose this employee has a cousin at the same company with the same name
+&mdash; updating by name changes <b>both</b> records. He gives a second version of
+it with two students both called the same thing. His conclusion:
+<b>"always better to use the id."</b> The id is unique by construction; a name is
+a natural key and natural keys repeat and change.</p></div>
+
+<div class="task"><h3>Task 9 &mdash; safely deleting a record</h3>
+<p class="ask">"John Smith (ID 1) has left the company. Permanently remove his
+record. <b>Requirement: you must use the WHERE id = 1 clause to ensure safety.</b>
+Verify that only 4 records remain."</p>
+<pre class="sql"><code>DELETE FROM employees WHERE id = 1;</code></pre><pre class="out"><code>+----+----------------+------------+--------+
+| id | full_name      | department | salary |
++----+----------------+------------+--------+
+|  2 | Sarah Jones    | Marketing  |  72000 |
+|  3 | Mike Brown     | Sales      |  48000 |
+|  4 | Emily Davis    | IT         |  85000 |
+|  5 | Jessica Wilson | Marketing  |  68000 |
++----+----------------+------------+--------+</code></pre>
+<p class="note">Note <code>DELETE FROM employees</code> &mdash; there is no
+<code>*</code> in a DELETE. You delete whole rows, never some of the columns.</p></div>
+
+<h3>The gap never closes</h3>
+<p>Delete id 1, then insert somebody new:</p>
+<pre class="out"><code>+----+----------------+
+| id | full_name      |
++----+----------------+
+|  2 | Sarah Jones    |
+|  3 | Mike Brown     |
+|  4 | Emily Davis    |
+|  5 | Jessica Wilson |
+|  6 | New Hire       |
++----+----------------+</code></pre>
+<p class="note">The new row gets the <b>next unused</b> number. Auto-increment never
+goes back and fills a hole. This is a favourite output-tracing question.</p>
+</section>
+<section id="drop"><h2>5 &middot; DROP &mdash; removing the structure</h2>
+
+<p class="lead">Phase 5 of his lab, and the first three minutes of his second
+video. He does it through the GUI, but know the SQL.</p>
+<pre class="sql"><code>DROP TABLE employees;      -- the table and every row in it
+DROP DATABASE company_db;  -- the whole database, all tables at once</code></pre>
+<ul class="why2">
+<li><b>DELETE</b> removes <i>rows</i>; the table stays, with its columns.</li>
+<li><b>DROP TABLE</b> removes the <i>table itself</i> &mdash; structure and data.</li>
+<li><b>DROP DATABASE</b> removes <i>everything</i>.</li>
+</ul>
+<p>His clicks: open <code>company_db</code> in the left sidebar, find the
+<code>employees</code> row, click <b>Drop</b>, confirm the pop-up warning.</p>
+</section>
+<section id="lab2"><h2>6 &middot; Lab 2 &mdash; the Student Enrollment System, solved</h2>
+
+<p class="lead">This is the lab he promised would be "a sample before the exam". It
+is the same shape as Lab 1 with two new ideas: a <b>NULL</b> column and a
+<b>4-digit year</b>. Database <code>school_lab_db</code>, table
+<code>students</code>, 5 columns.</p>
+<table class="kv cols">
+<tr><th>Name</th><th>Type</th><th>Length</th><th>Index</th><th>A_I</th><th>Null</th></tr>
+<tr><td>student_id</td><td>INT</td><td></td><td>PRIMARY</td><td>&#10004;</td><td>No</td></tr>
+<tr><td>first_name</td><td>VARCHAR</td><td>50</td><td></td><td></td><td>No</td></tr>
+<tr><td>last_name</td><td>VARCHAR</td><td>50</td><td></td><td></td><td>No</td></tr>
+<tr><td>enroll_year</td><td>INT</td><td>4</td><td></td><td></td><td>No</td></tr>
+<tr><td>email</td><td>VARCHAR</td><td>100</td><td></td><td></td><td><b>Yes</b></td></tr>
+</table>
+<pre class="sql"><code>CREATE DATABASE school_lab_db;
+USE school_lab_db;
+
+CREATE TABLE students (
+  student_id  INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  first_name  VARCHAR(50)  NOT NULL,
+  last_name   VARCHAR(50)  NOT NULL,
+  enroll_year INT(4)       NOT NULL,
+  email       VARCHAR(100) NULL
+);</code></pre>
+<div class="warn"><b>Note on his sheet.</b> Step 3 says "paste the following SQL
+command" and then the command is missing from the PDF &mdash; his copy has a gap
+there. The 6 rows below are ours, chosen so that every later step has something to
+find: a <code>D</code> surname, two 2023 enrolments, and two students with no
+email. His steps then work exactly as written (John Doe is id 1, Jane Smith is
+id 2).</div>
+<pre class="sql"><code>INSERT INTO students (first_name, last_name, enroll_year, email) VALUES
+(&#x27;John&#x27;,  &#x27;Doe&#x27;,     2022, &#x27;john.doe@school.example.com&#x27;),
+(&#x27;Jane&#x27;,  &#x27;Smith&#x27;,   2023, &#x27;jane.smth@school.example.com&#x27;),
+(&#x27;Omar&#x27;,  &#x27;Darwish&#x27;, 2023, NULL),
+(&#x27;Lina&#x27;,  &#x27;Haddad&#x27;,  2024, &#x27;lina.haddad@school.example.com&#x27;),
+(&#x27;Karim&#x27;, &#x27;Daher&#x27;,   2022, &#x27;karim.daher@school.example.com&#x27;),
+(&#x27;Maya&#x27;,  &#x27;Nassar&#x27;,  2024, NULL);</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+--------------------------------+
+| student_id | first_name | last_name | enroll_year | email                          |
++------------+------------+-----------+-------------+--------------------------------+
+|          1 | John       | Doe       |        2022 | john.doe@school.example.com    |
+|          2 | Jane       | Smith     |        2023 | jane.smth@school.example.com   |
+|          3 | Omar       | Darwish   |        2023 | NULL                           |
+|          4 | Lina       | Haddad    |        2024 | lina.haddad@school.example.com |
+|          5 | Karim      | Daher     |        2022 | karim.daher@school.example.com |
+|          6 | Maya       | Nassar    |        2024 | NULL                           |
++------------+------------+-----------+-------------+--------------------------------+</code></pre>
+
+<div class="task"><h3>Step 5 &mdash; names and years only</h3>
+<pre class="sql"><code>SELECT first_name, last_name, enroll_year FROM students;</code></pre><pre class="out"><code>+------------+-----------+-------------+
+| first_name | last_name | enroll_year |
++------------+-----------+-------------+
+| John       | Doe       |        2022 |
+| Jane       | Smith     |        2023 |
+| Omar       | Darwish   |        2023 |
+| Lina       | Haddad    |        2024 |
+| Karim      | Daher     |        2022 |
+| Maya       | Nassar    |        2024 |
++------------+-----------+-------------+</code></pre></div>
+
+<div class="task"><h3>Step 6 &mdash; enrolled in 2023</h3>
+<pre class="sql"><code>SELECT * FROM students WHERE enroll_year = 2023;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+------------------------------+
+| student_id | first_name | last_name | enroll_year | email                        |
++------------+------------+-----------+-------------+------------------------------+
+|          2 | Jane       | Smith     |        2023 | jane.smth@school.example.com |
+|          3 | Omar       | Darwish   |        2023 | NULL                         |
++------------+------------+-----------+-------------+------------------------------+</code></pre>
+<p class="note"><code>2023</code> is a number, so <b>no quotes</b>.</p></div>
+
+<div class="task"><h3>Step 7 &mdash; last name starts with D</h3>
+<pre class="sql"><code>SELECT * FROM students WHERE last_name LIKE &#x27;D%&#x27;;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+--------------------------------+
+| student_id | first_name | last_name | enroll_year | email                          |
++------------+------------+-----------+-------------+--------------------------------+
+|          1 | John       | Doe       |        2022 | john.doe@school.example.com    |
+|          3 | Omar       | Darwish   |        2023 | NULL                           |
+|          5 | Karim      | Daher     |        2022 | karim.daher@school.example.com |
++------------+------------+-----------+-------------+--------------------------------+</code></pre>
+<p class="note">Two rows again, for the same reason as Task 6 in Lab 1.</p></div>
+
+<div class="task"><h3>Step 8 &mdash; no email yet</h3>
+<pre class="sql"><code>SELECT * FROM students WHERE email IS NULL;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+-------+
+| student_id | first_name | last_name | enroll_year | email |
++------------+------------+-----------+-------------+-------+
+|          3 | Omar       | Darwish   |        2023 | NULL  |
+|          6 | Maya       | Nassar    |        2024 | NULL  |
++------------+------------+-----------+-------------+-------+</code></pre>
+<p class="note"><b>The one people get wrong.</b> It is <code>IS NULL</code>, never
+<code>= NULL</code>. NULL is not a value, it is the absence of one, so nothing is
+ever equal to it &mdash; <code>email = NULL</code> returns zero rows and no error.
+The opposite is <code>IS NOT NULL</code>. And <code>email = ''</code> is different
+again: an empty string is a value.</p></div>
+
+<div class="task"><h3>Step 9 &mdash; sorted by last name A&ndash;Z</h3>
+<pre class="sql"><code>SELECT * FROM students ORDER BY last_name ASC;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+--------------------------------+
+| student_id | first_name | last_name | enroll_year | email                          |
++------------+------------+-----------+-------------+--------------------------------+
+|          5 | Karim      | Daher     |        2022 | karim.daher@school.example.com |
+|          3 | Omar       | Darwish   |        2023 | NULL                           |
+|          1 | John       | Doe       |        2022 | john.doe@school.example.com    |
+|          4 | Lina       | Haddad    |        2024 | lina.haddad@school.example.com |
+|          6 | Maya       | Nassar    |        2024 | NULL                           |
+|          2 | Jane       | Smith     |        2023 | jane.smth@school.example.com   |
++------------+------------+-----------+-------------+--------------------------------+</code></pre></div>
+
+<div class="task"><h3>Step 10 &mdash; the 2 most recent enrolments</h3>
+<pre class="sql"><code>SELECT * FROM students ORDER BY enroll_year DESC LIMIT 2;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------+--------------------------------+
+| student_id | first_name | last_name | enroll_year | email                          |
++------------+------------+-----------+-------------+--------------------------------+
+|          4 | Lina       | Haddad    |        2024 | lina.haddad@school.example.com |
+|          6 | Maya       | Nassar    |        2024 | NULL                           |
++------------+------------+-----------+-------------+--------------------------------+</code></pre></div>
+
+<div class="task"><h3>Step 11 &mdash; correcting Jane's email</h3>
+<pre class="sql"><code>UPDATE students SET email = &#x27;jane.smith@school.example.com&#x27; WHERE student_id = 2;</code></pre><pre class="out"><code>+------------+------------+-----------+-------------------------------+
+| student_id | first_name | last_name | email                         |
++------------+------------+-----------+-------------------------------+
+|          2 | Jane       | Smith     | jane.smith@school.example.com |
++------------+------------+-----------+-------------------------------+</code></pre></div>
+
+<div class="task"><h3>Step 12 &mdash; John Doe has transferred out</h3>
+<pre class="sql"><code>DELETE FROM students WHERE student_id = 1;</code></pre><pre class="out"><code>+------------+------------+-----------+
+| student_id | first_name | last_name |
++------------+------------+-----------+
+|          2 | Jane       | Smith     |
+|          3 | Omar       | Darwish   |
+|          4 | Lina       | Haddad    |
+|          5 | Karim      | Daher     |
+|          6 | Maya       | Nassar    |
++------------+------------+-----------+</code></pre>
+<p class="note">Five records remain, exactly as his sheet says to verify.</p></div>
+
+<div class="task"><h3>Step 13 &mdash; clean up</h3>
+<pre class="sql"><code>DROP TABLE students;</code></pre></div>
+</section>
+<section id="connect"><h2>7 &middot; Connecting PHP to the database</h2>
+
+<p class="lead">His Lesson 7 gives a five-step algorithm. Learn the five steps as
+words &mdash; he can ask for them with no code at all.</p>
+<ol class="steps big">
+<li><b>Connect</b> to the database.</li>
+<li><b>Handle</b> any connection errors.</li>
+<li><b>Execute</b> the SQL query.</li>
+<li><b>Process</b> the results.</li>
+<li><b>Free resources</b> and close the connection.</li>
+</ol>
+<p>Three APIs exist in PHP: <b>mysql</b> (obsolete, never use it),
+<b>mysqli</b> (improved &mdash; has a procedural <i>and</i> an object-oriented
+spelling) and <b>PDO</b>. Three ways to manage the server: the command line,
+<b>phpMyAdmin</b>, and MySQL Workbench.</p>
+
+<h3>The way he writes it in Lab 01 &mdash; object-oriented</h3>
+<pre class="php"><code>$con = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;database2&quot;);
+
+if ($con-&gt;connect_error) {
+    die(&quot;Failed to connect&quot; . $con-&gt;connect_error);
+} else {
+    // everything else goes in here
+}</code></pre><pre class="out"><code>Connected</code></pre>
+<p class="note">Four arguments, always in this order: <b>host, user, password,
+database</b>. On XAMPP that is <code>"localhost"</code>, <code>"root"</code>,
+<code>""</code> (empty &mdash; XAMPP's root has no password) and your database name.
+The arrow <code>-&gt;</code> reaches inside the object: <code>$con-&gt;connect_error</code>
+is the connection's error property.</p>
+
+<h3>The procedural spelling &mdash; same thing</h3>
+<pre class="php"><code>$conn = mysqli_connect(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;database2&quot;);
+
+if (!$conn) {
+    die(&quot;Connection failed: &quot; . mysqli_connect_error());
+}</code></pre>
+
+<h3>PDO</h3>
+<pre class="php"><code>$connectionString = &quot;mysql:host=localhost;dbname=bookcrm&quot;;
+$pdo = new PDO($connectionString, $user, $pass);</code></pre>
+
+<div class="warn"><b>A real difference on PHP 8.</b> If the database does not
+exist, PHP 8 <b>throws a fatal error</b> before your <code>if</code> ever runs, so
+the <code>die()</code> message never prints &mdash; you get
+<code>Fatal error: Uncaught mysqli_sql_exception: Unknown database</code> instead.
+Write the check anyway (he marks it), but if an output question shows a bad
+database name, the answer is the fatal error, not the friendly message.</div>
+
+<h3>Closing</h3>
+<pre class="php"><code>$con-&gt;close();        // object-oriented
+mysqli_close($conn);  // procedural</code></pre></section>
+<section id="read"><h2>8 &middot; Reading the results in PHP</h2>
+
+<p class="lead">Step 4 of his algorithm. This is where most output-tracing marks
+live, because three different things look similar and behave differently.</p>
+
+<h3>His textbook loop</h3>
+<pre class="php"><code>$sql = &quot;SELECT * FROM employees ORDER BY full_name&quot;;
+
+if ($result = mysqli_query($connection, $sql)) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        echo $row[&#x27;id&#x27;] . &quot; - &quot; . $row[&#x27;full_name&#x27;];
+        echo &quot;&lt;br/&gt;&quot;;
+    }
+}</code></pre><pre class="out"><code>4 - Emily Davis
+5 - Jessica Wilson
+1 - John Smith
+3 - Mike Brown
+2 - Sarah Jones</code></pre>
+<p class="note">Read the condition carefully: <code>$result = mysqli_query(&hellip;)</code>
+is a <b>single</b> <code>=</code>. It assigns <i>and then</i> tests. That is
+deliberate, not a typo.</p>
+
+<h3>The three you must not mix up</h3>
+<table class="kv">
+<tr><td><code>mysqli_query()</code></td><td>Sends the SQL. Gives back a
+ <b>result set</b> for a SELECT, or <code>true</code>/<code>false</code> for an
+ INSERT/UPDATE/DELETE.</td></tr>
+<tr><td><code>mysqli_num_rows()</code></td><td>How many rows came back. This is
+ what you test to find out whether anything matched.</td></tr>
+<tr><td><code>mysqli_fetch_assoc()</code></td><td>Takes the <b>next</b> row and
+ hands it to you as an array keyed by <b>column name</b>:
+ <code>$row['full_name']</code>.</td></tr>
+</table>
+
+<h3>Why it has to be a <code>while</code></h3>
+<pre class="out"><code>num_rows = 2
+first name = John Smith
+then: Mike Brown
+done</code></pre>
+<p class="note">Every <code>fetch_assoc</code> moves forward one row and returns
+<code>null</code> at the end, which is what stops the loop. Look at the last part:
+the <b>second</b> <code>while</code> prints nothing at all. The pointer is already
+at the end of the result set &mdash; you can walk a result once.</p>
+
+<h3>The empty-result trap</h3>
+<pre class="php"><code>$result = mysqli_query($conn, &quot;SELECT * FROM employees WHERE department = &#x27;Legal&#x27;&quot;);
+if ($result) { echo &quot;A&quot;; }
+if (mysqli_num_rows($result) &gt; 0) { echo &quot;B&quot;; }
+echo &quot;C&quot;;</code></pre><pre class="out"><code>AC</code></pre>
+<p class="note"><b>AC</b>, not ABC and not just C. A SELECT that matches nothing
+still <i>succeeded</i>, so <code>$result</code> is a perfectly good (empty) result
+set and therefore truthy. Only <code>num_rows</code> tells you whether there is any
+data. "Did the query work?" and "did it find anything?" are two different
+questions.</p>
+
+<div class="warn"><code>fetch_assoc</code> gives you <b>names</b>, not numbers.
+<code>$row[0]</code> after a <code>fetch_assoc</code> raises
+<i>Undefined array key 0</i> and prints nothing. Use
+<code>mysqli_fetch_row()</code> if you want <code>$row[0]</code>.</div>
+</section>
+<section id="write"><h2>9 &middot; INSERT, UPDATE and DELETE from PHP</h2>
+
+<p class="lead">Same SQL, wrapped in <code>mysqli_query</code>. There is no result
+set to loop over &mdash; you get <code>true</code> or <code>false</code>, and you
+ask the connection what it did.</p>
+<pre class="php"><code>mysqli_query($conn, &quot;INSERT INTO employees (full_name, department, salary)
+                     VALUES (&#x27;Rana Saad&#x27;, &#x27;IT&#x27;, 61000)&quot;);
+echo mysqli_insert_id($conn);       // the id MySQL just generated
+
+mysqli_query($conn, &quot;UPDATE employees SET salary = 90000 WHERE id = 4&quot;);
+echo mysqli_affected_rows($conn);   // how many rows actually changed
+
+mysqli_query($conn, &quot;DELETE FROM employees WHERE id = 2&quot;);
+echo mysqli_affected_rows($conn);</code></pre><pre class="out"><code>new id = 6
+rows updated = 1
+rows deleted = 1
+rows updated = 0</code></pre>
+<p class="note">The last line is worth noticing: the <code>UPDATE</code> on
+<code>id = 999</code> matched nothing, so <b>0 rows</b> &mdash; but the query did not
+fail. Matching nothing is not an error.</p>
+
+<h3>A form that writes to the table &mdash; the whole flow</h3>
+<p>This is the shape of a Section IV answer: one file, self-posting, guarded by
+<code>isset</code>.</p>
+<pre class="php"><code>&lt;form method=&quot;POST&quot;&gt;
+    Name:       &lt;input type=&quot;text&quot; name=&quot;full_name&quot;&gt;&lt;br&gt;
+    Department: &lt;input type=&quot;text&quot; name=&quot;department&quot;&gt;&lt;br&gt;
+    Salary:     &lt;input type=&quot;text&quot; name=&quot;salary&quot;&gt;&lt;br&gt;
+    &lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Add employee&quot;&gt;
+&lt;/form&gt;
+
+&lt;?php
+if (isset($_POST[&#x27;submit&#x27;])) {
+
+    $conn = mysqli_connect(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;company_db&quot;);
+    if (!$conn) { die(&quot;Connection failed: &quot; . mysqli_connect_error()); }
+
+    $name = $_POST[&#x27;full_name&#x27;];
+    $dept = $_POST[&#x27;department&#x27;];
+    $sal  = $_POST[&#x27;salary&#x27;];
+
+    $stmt = mysqli_prepare($conn,
+        &quot;INSERT INTO employees (full_name, department, salary) VALUES (?, ?, ?)&quot;);
+    mysqli_stmt_bind_param($stmt, &quot;ssi&quot;, $name, $dept, $sal);
+    mysqli_stmt_execute($stmt);
+
+    echo &quot;&lt;p&gt;Added. New id = &quot; . mysqli_insert_id($conn) . &quot;&lt;/p&gt;&quot;;
+    mysqli_close($conn);
+}
+?&gt;</code></pre>
+<div class="tip"><b>GET or POST?</b> He lists this as a pro-tip for the final.
+<b>GET</b> puts the data in the URL &mdash; visible, bookmarkable, length-limited,
+fine for a search. <b>POST</b> puts it in the request body &mdash; not shown in the
+URL, no practical size limit. Anything that <b>changes the database</b>, or carries
+a password, uses POST. A login form is POST; so is this one.</div>
+</section>
+<section id="prepared"><h2>10 &middot; SQL injection and prepared statements</h2>
+
+<p class="lead">His Lesson 7 spends six slides here, and Lesson 6 warns about it
+again under stored procedures. He names <b>two</b> defences &mdash; know both names
+even if you only write one.</p>
+
+<h3>The attack</h3>
+<p>The problem is gluing user input straight into the SQL text &mdash; what his
+Lesson 6 calls <b>string concatenation SQL</b> or <b>in-code SQL</b>, "an open
+invitation to create a SQL injection hack".</p>
+<pre class="php"><code>$department = $_GET[&#x27;dept&#x27;];
+$sql = &quot;SELECT * FROM employees WHERE department = &#x27;$department&#x27;&quot;;</code></pre>
+<p>Now someone passes <code>' OR '1'='1</code> as the department:</p>
+<pre class="out"><code>the query becomes:
+  SELECT * FROM employees WHERE department = &#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;
+rows returned = 5  (the table only has 5)</code></pre>
+<p class="note">Their quote closed your quote, and their <code>OR '1'='1'</code>
+became part of your condition. The whole table comes back. The same trick on a
+login form logs the attacker in without a password.</p>
+
+<h3>Defence 1 &mdash; sanitise the input</h3>
+<p>His words: each database system has a function to remove the special characters.
+In MySQL from PHP that is <code>mysqli_real_escape_string()</code>; with PDO it is
+<code>quote()</code>. His slide labels this one <b>"Quick and easy"</b>.</p>
+<pre class="php"><code>$department = mysqli_real_escape_string($conn, $_GET[&#x27;dept&#x27;]);</code></pre>
+
+<h3>Defence 2 &mdash; a prepared statement</h3>
+<p>His slide labels this one <b>"Better in general"</b>, and his wording for why:
+a prepared statement is a way to improve performance for queries run many times
+&mdash; MySQL optimises it once, like a compiler &mdash; and it <b>integrates
+sanitisation into each user input automatically</b>, which is what protects you.</p>
+
+<h4>The procedural spelling, the one on his slide</h4>
+<pre class="php"><code>// retrieve parameter value from query string
+$id = $_GET[&#x27;id&#x27;];
+
+// construct parameterized query - notice the ? parameter
+$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID=?&quot;;
+
+// create a prepared statement
+if ($statement = mysqli_prepare($connection, $sql)) {
+
+    // Bind parameters  s - string, b - blob, i - int, etc
+    mysqli_stmt_bind_param($statement, &#x27;i&#x27;, $id);
+
+    // execute query
+    mysqli_stmt_execute($statement);
+}</code></pre>
+<p>Run against his employees table, with the attack string as the input:</p>
+<pre class="php"><code>$stmt = mysqli_prepare($conn, &quot;SELECT * FROM employees WHERE department = ?&quot;);
+mysqli_stmt_bind_param($stmt, &quot;s&quot;, $department);
+mysqli_stmt_execute($stmt);
+$res = mysqli_stmt_get_result($stmt);</code></pre><pre class="out"><code>rows returned = 0
+John Smith
+Mike Brown</code></pre>
+<p class="note"><b>Zero rows.</b> The <code>?</code> is never text &mdash; the
+database receives the query and the value down separate paths, so
+<code>' OR '1'='1</code> is treated as a department name that simply does not
+exist. Below it the same code with <code>"Sales"</code> works normally, which is
+the point: nothing is broken, only the injection is.</p>
+
+<div class="warn"><b>His slide has a typo.</b> It prints
+<code>mysqli_stmt_bindm</code>. The real function is
+<code>mysqli_stmt_bind_param</code>. Write the correct one.</div>
+
+<h4>The object-oriented spelling, the one in his Lab 01</h4>
+<pre class="php"><code>$st = $con-&gt;prepare(&quot;select * from employees where department=?&quot;);
+$st-&gt;bind_param(&quot;s&quot;, $dept);
+$st-&gt;execute();
+$st_result = $st-&gt;get_result();
+
+if ($st_result-&gt;num_rows &gt; 0) {
+    while ($data = $st_result-&gt;fetch_assoc()) {
+        echo $data[&#x27;full_name&#x27;];
+    }
+}</code></pre><pre class="out"><code>Sarah Jones - 72000
+Jessica Wilson - 68000
+Rows = 2</code></pre>
+
+<h4>PDO, from the next slide</h4>
+<pre class="php"><code>/* method 1 */
+$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID = ?&quot;;
+$statement = $pdo-&gt;prepare($sql);
+$statement-&gt;bindValue(1, $id);
+$statement-&gt;execute();
+
+/* method 2 */
+$sql = &quot;SELECT Title, CopyrightYear FROM Books WHERE ID = :id&quot;;
+$statement = $pdo-&gt;prepare($sql);
+$statement-&gt;bindValue(&#x27;:id&#x27;, $id);
+$statement-&gt;execute();</code></pre>
+
+<h3>The type letters</h3>
+<table class="kv">
+<tr><td><code>s</code></td><td>string &mdash; names, emails, passwords, any text</td></tr>
+<tr><td><code>i</code></td><td>integer &mdash; ids, years, quantities</td></tr>
+<tr><td><code>d</code></td><td>double &mdash; a price, a decimal</td></tr>
+<tr><td><code>b</code></td><td>blob &mdash; binary, rare</td></tr>
+</table>
+<p class="note">The <b>number</b> of letters must equal the number of
+<code>?</code> marks, and their <b>order</b> must match the order of the variables
+that follow. Four placeholders, four letters:</p>
+<pre class="php"><code>$stmt = mysqli_prepare($conn,
+    &quot;UPDATE employees SET full_name=?, department=?, salary=? WHERE id=?&quot;);
+mysqli_stmt_bind_param($stmt, &quot;ssii&quot;, $name, $dept, $salary, $id);</code></pre>
+<div class="tip">Three steps, always the same, whichever spelling:
+<b>prepare</b> the SQL with <code>?</code> where the values go &middot;
+<b>bind</b> the variables with their type letters &middot;
+<b>execute</b>. Then, for a SELECT only, <b>get the result</b> and fetch from it
+&mdash; <code>execute</code> on its own reads nothing back.</div>
+</section>
+<section id="procs"><h2>11 &middot; Stored procedures (his Lesson 6, section 4)</h2>
+
+<p class="lead">Lesson 6 builds the CRUD operations as <b>stored procedures</b>
+inside phpMyAdmin rather than as PHP strings. He gives two reasons, and they are
+both one-line answers.</p>
+<ul class="why2">
+<li><b>Separation of concerns</b> &mdash; the code that handles the webpages stays
+ apart from the code that touches the tables.</li>
+<li><b>Security</b> &mdash; using procedures exclusively for data in and out means
+ the web application never builds SQL text, which is what stops injection.</li>
+</ul>
+<p>You make one in phpMyAdmin under <b>Routines &rarr; Add routine</b>: a routine
+name, type <code>PROCEDURE</code>, the <code>IN</code> parameters, and the body.
+His parameters are named <code>p_</code>something so they cannot collide with the
+column names.</p>
+
+<p><b>sp_update_student</b> &mdash; his Figure 11-16:</p>
+<pre class="sql"><code>UPDATE tbl_student
+SET first_name = p_first_name,
+    mi = p_mi,
+    last_name = p_last_name,
+    photo_id_number = p_photo_id_number
+WHERE id = p_id</code></pre>
+<p><b>sp_delete_student</b> &mdash; his Figure 11-17:</p>
+<pre class="sql"><code>DELETE FROM tbl_student WHERE id = p_id</code></pre>
+<p><b>sp_get_student</b> &mdash; his Figure 11-18. Note the CRUD word is Read but
+the SQL word is SELECT:</p>
+<pre class="sql"><code>SELECT first_name, mi, last_name, photo_id_number
+FROM tbl_student
+WHERE id = p_id</code></pre>
+<p><b>The ad-hoc query</b> &mdash; his Figure 11-19. This is his only join, and the
+only place he uses <b>aliases</b> (<code>s</code>, <code>sc</code>, <code>c</code>
+are shorthand for the table names, "to keep the code short and tidy"):</p>
+<pre class="sql"><code>SELECT s.first_name, s.last_name, c.class_name
+FROM tbl_student s JOIN tbl_student_class sc ON s.id = sc.student_id
+    JOIN tbl_class c ON sc.class_id = c.id
+WHERE s.last_name LIKE &#x27;C%&#x27;
+    AND c.class_name LIKE &#x27;Thermo%&#x27;;</code></pre>
+<p class="note">His three tables are <code>tbl_student</code>,
+<code>tbl_class</code> and the join table <code>tbl_student_class</code>, in a
+database called <code>taus_data</code>. The join table holds a
+<code>student_id</code> and a <code>class_id</code> &mdash; two foreign keys &mdash;
+and he adds a constraint making the <b>combination</b> unique, so the same student
+cannot be enrolled in the same class twice.</p>
+</section>
+<footer>
+<p><b>Practise on it:</b>
+<a href="../final.html#mysql">the MySQL panel and its 8 query questions</a> &middot;
+<a href="mock-final-a.html">Mock paper A</a> &middot;
+<a href="mock-final-b.html">Mock paper B</a> &middot;
+<a href="mock-final-c.html">Mock paper C</a></p>
+<p>Exam: Wednesday 14 January, 8:30, 90 minutes.</p>
+</footer>
+</div></body></html>
